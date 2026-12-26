@@ -1,0 +1,892 @@
+﻿@{
+    ViewData["Title"] = "ServisSeriNo";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<style>
+    /* GENEL RESPONSIVE CONTAINER AYARLARI */
+    .content .container-fluid {
+        padding: 2px;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* CARD AYARLARI */
+    .card {
+        margin: 0 0 10px 0;
+        border: 1px solid #dee2e6;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        border-radius: 8px;
+        width: 100%;
+    }
+
+    .card-body {
+        padding: 10px;
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .card-header {
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 8px 8px 0 0 !important;
+    }
+
+    /* DATATABLE WRAPPER AYARLARI */
+    .dataTables_wrapper {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow-x: hidden !important;
+    }
+
+    /* ANA TABLO AYARLARI */
+    #servisTable {
+        width: 100% !important;
+        table-layout: fixed !important;
+        margin: 0 !important;
+        border-collapse: collapse;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    #servisTable_wrapper {
+        width: 100% !important;
+        overflow-x: hidden !important;
+    }
+
+    /* TABLO BAŞLIK AYARLARI */
+    #servisTable thead th {
+        background-color: #bebebe !important;
+        color: black !important;
+        text-align: center;
+        vertical-align: middle;
+        font-weight: bold;
+        border: 1px solid #dee2e6;
+        white-space: normal;
+        word-wrap: break-word;
+        overflow: hidden;
+        padding: 10px 8px;
+        font-size: 14px;
+    }
+
+    /* İlk sütun özel renk */
+    #servisTable thead th:first-child {
+        background-color: red !important;
+        color: white !important;
+    }
+
+    /* TABLO HÜCRE AYARLARI */
+    #servisTable tbody td {
+        text-align: center;
+        vertical-align: middle;
+        border: 1px solid #dee2e6;
+        white-space: normal;
+        word-wrap: break-word;
+        overflow: hidden;
+        padding: 8px 6px;
+        font-size: 14px;
+    }
+
+    /* SÜTUN GENİŞLİK DAĞILIMI - DESKTOP */
+    #servisTable th:nth-child(1),
+    #servisTable td:nth-child(1) {
+        width: 8% !important;
+        min-width: 60px;
+    }
+
+    #servisTable th:nth-child(2),
+    #servisTable td:nth-child(2) {
+        width: 15% !important;
+        min-width: 100px;
+    }
+
+    #servisTable th:nth-child(3),
+    #servisTable td:nth-child(3) {
+        width: 15% !important;
+        min-width: 100px;
+    }
+
+    #servisTable th:nth-child(4),
+    #servisTable td:nth-child(4) {
+        width: 12% !important;
+        min-width: 90px;
+    }
+
+    #servisTable th:nth-child(5),
+    #servisTable td:nth-child(5) {
+        width: 12% !important;
+        min-width: 90px;
+    }
+
+    #servisTable th:nth-child(6),
+    #servisTable td:nth-child(6) {
+        width: 12% !important;
+        min-width: 90px;
+    }
+
+    #servisTable th:nth-child(7),
+    #servisTable td:nth-child(7) {
+        width: 15% !important;
+        min-width: 100px;
+    }
+
+    #servisTable th:nth-child(8),
+    #servisTable td:nth-child(8) {
+        width: 11% !important;
+        min-width: 80px;
+    }
+
+    /* BADGE STİLLERİ - RESPONSIVE */
+    .badge-servis-no {
+        background-color: #dc3545;
+        color: white;
+        font-size: 16px;
+        padding: 6px 10px;
+        border-radius: 8px;
+        font-weight: bold;
+        display: inline-block;
+        word-break: break-all;
+    }
+
+    .badge-tarih {
+        background-color: #343a40;
+        color: white;
+        font-size: 13px;
+        padding: 6px 10px;
+        border-radius: 5px;
+        font-weight: bold;
+        display: inline-block;
+        word-break: break-all;
+    }
+
+    .badge-personel {
+        background-color: #28a745;
+        color: white;
+        font-size: 15px;
+        padding: 6px 10px;
+        border-radius: 5px;
+        font-weight: bold;
+        display: inline-block;
+        word-break: break-all;
+    }
+
+    /* SERVİS DURUM STİLLERİ - RESPONSIVE */
+    .servis-durumu {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 5px;
+        font-size: 13px;
+        font-weight: bold;
+        color: white;
+        text-align: center;
+        min-width: 100px;
+        word-break: break-word;
+    }
+
+    /* Servis Durum Renkleri */
+    .durum-Bildirilen { background-color: #dc3545; color: white; }
+    .durum-Garantide { background-color: #28a745; color: white; }
+    .durum-GarantiyeGidecek { background-color: #fd7e14; color: white; }
+    .durum-Tamalandı, .durum-Hazır { background-color: #007bff; color: white; }
+    .durum-Devamediyor, .durum-İşlemde { background-color: #6f42c1; color: white; }
+    .durum-OnayBekleyen { background-color: #b8860b; color: white; }
+    .durum-ParçaBekleyen { background-color: #a0522d; color: white; }
+    .durum-TeslimEdildi { background-color: #dc143c; color: white; }
+    .durum-UzaktanYardım { background-color: #6c757d; color: white; }
+    .durum-Yerindeservis { background-color: #006400; color: white; }
+    .durum-default { background-color: #6c757d; color: white; }
+
+    /* DETAY BUTON STİLİ - RESPONSIVE */
+    .btn-detay {
+        background-color: #17a2b8;
+        border-color: #17a2b8;
+        color: white;
+        font-size: 13px;
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-weight: bold;
+        white-space: nowrap;
+    }
+
+    .btn-detay:hover {
+        background-color: #138496;
+        border-color: #117a8b;
+        color: white;
+    }
+
+    /* DATATABLE BUTONLARI - RESPONSIVE */
+    .dt-button {
+        background-color: #bebebe !important;
+        color: black !important;
+        border: none;
+        border-radius: 4px;
+        padding: 6px 12px;
+        margin: 2px;
+        font-weight: bold;
+        font-size: 12px;
+    }
+
+    .dt-button:hover {
+        background-color: #a0a0a0 !important;
+        color: black !important;
+    }
+
+    .dt-buttons {
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    /* PAGINATION STİLLERİ */
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+        background-color: #007bff !important;
+        color: white !important;
+        border: 1px solid #007bff !important;
+        border-radius: 4px;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        background-color: white !important;
+        color: #007bff !important;
+        border: 1px solid #007bff !important;
+        border-radius: 4px;
+        margin: 2px;
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+        background-color: #007bff !important;
+        color: white !important;
+    }
+
+    /* DATATABLE KONTROLLERI */
+    .dataTables_length,
+    .dataTables_filter,
+    .dataTables_info,
+    .dataTables_paginate {
+        font-size: 12px;
+    }
+
+    .dataTables_length select {
+        padding: 4px 8px;
+        border-radius: 4px;
+        border: 1px solid #ced4da;
+        font-size: 14px;
+    }
+
+    .dataTables_filter input {
+        padding: 4px 8px;
+        border-radius: 4px;
+        border: 1px solid #ced4da;
+        margin-left: 5px;
+        font-size: 14px;
+    }
+
+    /* TABLO HOVER EFEKTİ */
+    #servisTable tbody tr:nth-child(even) {
+        background-color: #f8f9fa;
+    }
+
+    #servisTable tbody tr:hover {
+        background-color: #e9ecef !important;
+    }
+
+    /* FORM STİLLERİ */
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-control {
+        font-size: 14px;
+        padding: 8px 12px;
+    }
+
+    .btn {
+        font-size: 14px;
+        padding: 8px 16px;
+    }
+
+    /* TABLE RESPONSIVE CONTAINER */
+    .table-responsive-custom {
+        width: 100%;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* TABLET RESPONSIVE (768px ve altı) */
+    @@media (max-width: 768px) {
+        .content .container-fluid {
+            padding: 1px;
+        }
+
+        .card-body {
+            padding: 8px;
+        }
+
+        .card-header {
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        #servisTable thead th {
+            font-size: 11px;
+            padding: 6px 2px;
+        }
+
+        #servisTable tbody td {
+            font-size: 10px;
+            padding: 4px 2px;
+        }
+
+        .badge-servis-no {
+            font-size: 10px !important;
+            padding: 3px 5px !important;
+        }
+
+        .badge-tarih {
+            font-size: 9px !important;
+            padding: 3px 5px !important;
+        }
+
+        .badge-personel {
+            font-size: 10px !important;
+            padding: 3px 5px !important;
+        }
+
+        .servis-durumu {
+            font-size: 9px;
+            padding: 3px 6px;
+            min-width: 60px;
+        }
+
+        .btn-detay {
+            font-size: 9px !important;
+            padding: 3px 6px !important;
+        }
+
+        .dt-button {
+            font-size: 9px !important;
+            padding: 3px 6px !important;
+        }
+
+        /* Tablet için sütun genişlikleri */
+        #servisTable th:nth-child(1),
+        #servisTable td:nth-child(1) {
+            width: 10% !important;
+            min-width: 40px;
+        }
+
+        #servisTable th:nth-child(2),
+        #servisTable td:nth-child(2) {
+            width: 14% !important;
+            min-width: 70px;
+        }
+
+        #servisTable th:nth-child(3),
+        #servisTable td:nth-child(3) {
+            width: 14% !important;
+            min-width: 70px;
+        }
+
+        #servisTable th:nth-child(4),
+        #servisTable td:nth-child(4) {
+            width: 12% !important;
+            min-width: 60px;
+        }
+
+        #servisTable th:nth-child(5),
+        #servisTable td:nth-child(5) {
+            width: 12% !important;
+            min-width: 60px;
+        }
+
+        #servisTable th:nth-child(6),
+        #servisTable td:nth-child(6) {
+            width: 12% !important;
+            min-width: 60px;
+        }
+
+        #servisTable th:nth-child(7),
+        #servisTable td:nth-child(7) {
+            width: 14% !important;
+            min-width: 70px;
+        }
+
+        #servisTable th:nth-child(8),
+        #servisTable td:nth-child(8) {
+            width: 12% !important;
+            min-width: 60px;
+        }
+
+        .dataTables_length,
+        .dataTables_filter,
+        .dataTables_info,
+        .dataTables_paginate {
+            font-size: 10px;
+        }
+
+        .dataTables_length select,
+        .dataTables_filter input {
+            font-size: 10px;
+            padding: 2px 4px;
+        }
+
+        .dataTables_paginate .paginate_button {
+            font-size: 9px !important;
+            padding: 3px 6px !important;
+        }
+
+        .form-control {
+            font-size: 12px;
+            padding: 6px 8px;
+        }
+
+        .btn {
+            font-size: 12px;
+            padding: 6px 12px;
+        }
+    }
+
+    /* MOBILE RESPONSIVE (576px ve altı) */
+    @@media (max-width: 576px) {
+        .content .container-fluid {
+            padding: 0px;
+        }
+
+        .card {
+            margin: 0 0 5px 0;
+        }
+
+        .card-body {
+            padding: 5px;
+        }
+
+        .card-header {
+            padding: 6px;
+            font-size: 12px;
+        }
+
+        .card-header h3 {
+            font-size: 14px;
+        }
+
+        #servisTable thead th {
+            font-size: 9px;
+            padding: 4px 1px;
+            line-height: 1.2;
+        }
+
+        #servisTable tbody td {
+            font-size: 8px;
+            padding: 3px 1px;
+            line-height: 1.2;
+        }
+
+        .badge-servis-no {
+            font-size: 8px !important;
+            padding: 2px 4px !important;
+        }
+
+        .badge-tarih {
+            font-size: 7px !important;
+            padding: 2px 4px !important;
+        }
+
+        .badge-personel {
+            font-size: 8px !important;
+            padding: 2px 4px !important;
+        }
+
+        .servis-durumu {
+            font-size: 7px;
+            padding: 2px 4px;
+            min-width: 40px;
+        }
+
+        .btn-detay {
+            font-size: 7px !important;
+            padding: 2px 4px !important;
+        }
+
+        .dt-button {
+            font-size: 8px !important;
+            padding: 2px 4px !important;
+            margin: 0.5px !important;
+        }
+
+        /* Mobile için sütun genişlikleri */
+        #servisTable th:nth-child(1),
+        #servisTable td:nth-child(1) {
+            width: 12% !important;
+            min-width: 35px;
+        }
+
+        #servisTable th:nth-child(2),
+        #servisTable td:nth-child(2) {
+            width: 13% !important;
+            min-width: 50px;
+        }
+
+        #servisTable th:nth-child(3),
+        #servisTable td:nth-child(3) {
+            width: 13% !important;
+            min-width: 50px;
+        }
+
+        #servisTable th:nth-child(4),
+        #servisTable td:nth-child(4) {
+            width: 12% !important;
+            min-width: 45px;
+        }
+
+        #servisTable th:nth-child(5),
+        #servisTable td:nth-child(5) {
+            width: 12% !important;
+            min-width: 45px;
+        }
+
+        #servisTable th:nth-child(6),
+        #servisTable td:nth-child(6) {
+            width: 12% !important;
+            min-width: 45px;
+        }
+
+        #servisTable th:nth-child(7),
+        #servisTable td:nth-child(7) {
+            width: 13% !important;
+            min-width: 50px;
+        }
+
+        #servisTable th:nth-child(8),
+        #servisTable td:nth-child(8) {
+            width: 13% !important;
+            min-width: 50px;
+        }
+
+        .dataTables_length,
+        .dataTables_filter,
+        .dataTables_info,
+        .dataTables_paginate {
+            font-size: 9px;
+        }
+
+        .dataTables_length select,
+        .dataTables_filter input {
+            font-size: 9px;
+            padding: 2px 3px;
+        }
+
+        .dataTables_paginate .paginate_button {
+            font-size: 8px !important;
+            padding: 2px 4px !important;
+            margin: 1px !important;
+        }
+
+        .form-group {
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            font-size: 12px;
+            padding: 4px 6px;
+        }
+
+        .btn {
+            font-size: 12px;
+            padding: 4px 8px;
+        }
+    }
+
+    /* ÇOK KÜÇÜK EKRANLAR (480px ve altı) */
+    @@media (max-width: 480px) {
+        #servisTable thead th,
+        #servisTable tbody td {
+            font-size: 7px;
+            padding: 2px 1px;
+        }
+
+        .badge-servis-no {
+            font-size: 7px !important;
+            padding: 1px 3px !important;
+        }
+
+        .badge-tarih {
+            font-size: 6px !important;
+            padding: 1px 3px !important;
+        }
+
+        .badge-personel {
+            font-size: 7px !important;
+            padding: 1px 3px !important;
+        }
+
+        .servis-durumu {
+            font-size: 6px;
+            padding: 1px 3px;
+            min-width: 30px;
+        }
+
+        .btn-detay {
+            font-size: 6px !important;
+            padding: 1px 3px !important;
+        }
+
+        .dt-button {
+            font-size: 7px !important;
+            padding: 1px 3px !important;
+        }
+    }
+
+    /* DATATABLE RESPONSİVE DEVRE DIŞI */
+    .dtr-inline.collapsed > tbody > tr > td.child,
+    .dtr-inline.collapsed > tbody > tr > th.child,
+    .dtr-inline.collapsed > tbody > tr > td.dataTables_empty {
+        display: none !important;
+    }
+
+    input:-internal-autofill-selected {
+        appearance: menulist-button;
+        background-image: none !important;
+        /* background-color: light-dark(rgb(255, 235, 153), rgba(70, 90, 126, 0.4)) !important; */
+      /*   color: fieldtext !important; */
+    }
+
+
+</style>
+
+<br />
+<section class="content">
+    <div class="container-fluid">
+
+        <!-- Arama Formu -->
+        <div class="card card-dark">
+            <div class="card-header" style="background-color:black">
+                <i class="fas fa-search mr-2"></i> Servis No/Seri No ile Arama
+            </div>
+            <div class="card-body">
+                <form id="searchForm" method="post">
+                    <div class="form-group">
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="searchBy" id="radioServisID" value="ServisID" checked>
+                            <label class="form-check-label" for="radioServisID">Servis No</label>
+                        </div><br />
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="searchBy" id="radioSeriNo" value="SeriNo">
+                            <label class="form-check-label" for="radioSeriNo">Ürün Seri No / Model</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="text" class="form-control" name="searchInput" id="searchInput" placeholder="Servis ID veya Ürün Seri No giriniz">
+                    </div>
+
+                    <button type="submit" class="btn btn-dark btn-block">Ara</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Sonuç Tablosu -->
+        <div class="card mt-3">
+            <div class="card-header text-white" style="background-color:black">
+                <h3 class="card-title">Servis Sonuçları</h3>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive-custom">
+                    <table id="servisTable" class="display table table-bordered" style="width:100%">
+                        <thead style="background-color:#bebebe;">
+                            <tr>
+                                <th class="text-center">No</th> <!-- ServisID - will be red due to CSS -->
+                                <th class="text-center">Müşteri Adı</th>
+                                <th class="text-center">Servis Konusu</th>
+                                <th class="text-center">Bildirim Tarih</th>
+                                <th class="text-center">Ürün Markası</th>
+                                <th class="text-center">Ürün Modeli</th>
+                                <th class="text-center">Servis Durumu</th>
+                                <th class="text-center">İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+    <script>
+        $(document).ready(function () {
+
+            var reportModel = {
+                copyText: '📋 Kopyala',
+                copyTitle: 'Servis Bilgileri',
+                excelText: '📊 Excel Aktar',
+                excelTitle: 'Servis Bilgileri',
+                pdfText: '📄 PDF Aktar',
+                pdfTitle: 'Servis Bilgileri',
+                printText: '🖨️ Yazdır',
+                printTitle: 'Servis Bilgileri'
+            };
+
+            var table = $('#servisTable').DataTable({
+                dom: 'Bfrtip',
+                responsive: false, // DataTable'ın kendi responsive özelliğini kapatıyoruz
+                scrollX: false, // Yatay scroll'u kapatıyoruz
+                autoWidth: false, // Otomatik genişlik hesaplamasını kapatıyoruz
+                language: {
+                    url: 'https://cdn.datatables.net/plug-ins/1.13.1/i18n/tr.json'
+                },
+                buttons: [
+                    {
+                        extend: 'copy',
+                        text: reportModel.copyText,
+                        title: reportModel.copyTitle
+                    },
+                    {
+                        extend: 'excel',
+                        text: reportModel.excelText,
+                        title: reportModel.excelTitle
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        text: reportModel.pdfText,
+                        title: reportModel.pdfTitle,
+                        exportOptions: { columns: ':visible' },
+                        customize: function (doc) {
+                            // Tablo içeriğini bul
+                            var tableIndex = doc.content.findIndex(function (item) {
+                                return item.table !== undefined;
+                            });
+                            // Sütun sayısını al
+                            var colCount = doc.content[tableIndex].table.body[0].length;
+                            // Her kolona eşit '*' genişlik ata
+                            doc.content[tableIndex].table.widths = Array(colCount).fill('*');
+                        }
+                    },
+                    {
+                        extend: 'print',
+                        text: reportModel.printText,
+                        title: reportModel.printTitle
+                    }
+                ],
+                columnDefs: [
+                    {
+                        targets: '_all',
+                        className: 'text-center'
+                    }
+                ],
+                columns: [
+                    {
+                        data: 'servisID',
+                        width: '8%',
+                        render: function (data) {
+                            return `<span class="badge badge-servis-no">${data}</span>`;
+                        }
+                    },
+                    { 
+                        data: 'musteriAdi',
+                        width: '15%'
+                    },
+                    { 
+                        data: 'servisKonusu',
+                        width: '15%'
+                    },
+                    {
+                        data: 'tarih',
+                        width: '12%',
+                        render: function (data) {
+                            return `<span class="badge badge-tarih">${data}</span>`;
+                        }
+                    },
+                    { 
+                        data: 'urunMarkasi',
+                        width: '12%'
+                    },
+                    { 
+                        data: 'urunModeli',
+                        width: '12%'
+                    },
+                    {
+                        data: 'servisDurumu',
+                        width: '15%',
+                        className: "text-center",
+                        render: function (data, type, row) {
+                            // Replace spaces in the service status string and create the corresponding class
+                            var durumClass = "durum-" + data.replace(/\s+/g, '');
+
+                            // Return the styled HTML for the status, applying the dynamic color class
+                            return `<span class="servis-durumu ${durumClass}">${data}</span>`;
+                        }
+                    },
+                    {
+                        data: 'servisID',
+                        width: '11%',
+                        render: function (data) {
+                            return `<a href="/Admin/Servis/ServisDetay/${data}" class="btn btn-sm btn-detay"><i class="fas fa-edit"></i> Detay</a>`;
+                        }
+                    }
+                ],
+                drawCallback: function() {
+                    // Her çizim sonrası tablo genişliğini yeniden ayarla
+                    $(this.api().table().container()).css('width', '100%');
+                    $(this.api().table().node()).css('width', '100%');
+                }
+            });
+
+            // Window resize eventi - tabloyu yeniden boyutlandır
+            $(window).resize(function() {
+                table.columns.adjust();
+                $('#servisTable').css('width', '100%');
+                $('#servisTable_wrapper').css('width', '100%');
+            });
+
+            // Sayfa yüklendikten sonra tablo boyutunu ayarla
+            setTimeout(function() {
+                table.columns.adjust();
+                $('#servisTable').css('width', '100%');
+                $('#servisTable_wrapper').css('width', '100%');
+            }, 100);
+
+            $('#searchForm').on('submit', function (e) {
+                e.preventDefault();
+                var searchBy = $('input[name="searchBy"]:checked').val();
+                var searchInput = $('#searchInput').val();
+                console.log("Searching by: " + searchBy + ", Value: " + searchInput);
+
+                if (searchInput.trim() === '') {
+                    toastr.error("Servis no yada ürün seri No giriniz.!");
+                    return;
+                }
+
+                // Send AJAX request to server
+                $.ajax({
+                    url: '@Url.Action("SearchServis", "Servis", new { area = "Admin" })',
+                    type: 'POST',
+                    data: JSON.stringify({
+                        searchBy: searchBy,
+                        searchInput: searchInput
+                    }),
+                    contentType: 'application/json',
+                    dataType: 'json',
+                    success: function (data) {
+                        console.log("Search results:", data);
+                        if (data && data.length > 0) {
+                            table.clear().rows.add(data).draw();
+                        } else {
+                            table.clear().draw();
+                            toastr.success("Arama kriterlerine uygun servis kaydı bulunamadı...");
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error("Error details:", xhr.responseText);
+                        toastr.error("Arama yapılırken bir hata oluştu: " + error);
+                    }
+                });
+            });
+        });
+    </script>
+}

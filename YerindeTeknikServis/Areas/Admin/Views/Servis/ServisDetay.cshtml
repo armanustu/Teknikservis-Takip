@@ -1,0 +1,2796 @@
+﻿@model YerindeTeknikServis.Models.Servis
+
+
+@{
+    ViewData["Title"] = "ServisDetay";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+    var servisTipleri = ViewData["KategoriServisTipleri"] as List<KategoriServisType>;
+    var servisDurumlari = ViewData["ServisDurumlar"] as List<ServisDurum>;
+
+}
+  @* //265test2 *@
+<link href="~/css/servis-detay.css" rel="stylesheet" />
+@* <link href="~/css/print.css" rel="stylesheet" /> *@
+<div id="servisPage">
+
+    <div class="container-fluid">
+        <div id="servisPage">
+            <nav>
+                <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                    <button class="nav-link active" id="nav-home-tab" data-toggle="tab" data-target="#nav-musteriGenelBilgiler" type="button" role="tab" aria-controls="nav-musteriGenelBilgiler" aria-selected="true">
+                        Genel Servis Bilgileri
+                    </button>
+
+                    <button class="nav-link" id="nav-profile-tab" data-toggle="tab" data-target="#nav-servisAsamalari" type="button" role="tab" aria-controls="nav-servisAsamalari" aria-selected="false">
+                        Servis Aşamaları
+                    </button>
+
+                    <button class="nav-link" id="nav-ucret-tab" data-toggle="tab" data-target="#nav-servisUcretlendirmeleri" type="button" role="tab" aria-controls="nav-servisUcretlendirmeleri" aria-selected="false">
+                        Servis Ücretlendirmeleri
+                    </button>
+
+                    <button class="nav-link" id="nav-tum-tab" data-toggle="tab" data-target="#nav-tumServisler" type="button" role="tab" aria-controls="nav-tumServisler" aria-selected="false">
+                        Tüm Servisler
+                    </button>
+
+                    <button class="nav-link" id="nav-arac-tab" data-toggle="tab" data-target="#nav-araclar" type="button" role="tab" aria-controls="nav-araclar" aria-selected="false">
+                        Araçlar
+                    </button>
+
+
+
+                    @* <button class="nav-link" id="nav-arac-tab" data-toggle="tab" data-target="#nav-araclar" type="button" role="tab" aria-controls="nav-araclar" aria-selected="false">
+                        Araçlar
+                    </button> *@
+                </div>
+            </nav>
+        </div>
+    </div>
+
+
+    <!-- NAV TABS (Sizin Verdiğiniz) -->
+    <!-- TAB CONTENT -->
+       <div class="tab-content" id="nav-tabContent">
+        <div class="tab-pane fade show active" id="nav-musteriGenelBilgiler" role="tabpanel" aria-labelledby="nav-home-tab">
+            <section class="content">
+                <div class="container-fluid">
+                    <input type="hidden" id="ServisID" name="ServisID" value="@Model.ServisID" />
+                    <br />
+                    <div class="row">
+                        <!-- left column -->
+                        <div class="col-md-6">
+                            <!-- Müşteri Genel Bilgiler -->
+                            <div class="card card-info">
+                                <div class="card-header">
+                                    <h3 class="card-title">Müşteri Genel Bilgiler</h3>
+                                </div>
+                                <form class="form-horizontal">
+                                    <div class="card-body">
+
+                                        <div class="form-group row">
+                                            <label class="col-sm-3 col-form-label">Müşteri Adı</label>
+                                            <div class="col-sm-9">
+                                                <input type="text" class="form-control" tabindex="3" id="musteriAdi"
+                                                       value="@(Model.Musteri?.MusteriAdi ?? "")" />
+                                            </div>
+                                        </div>
+
+                                        @* Müşteri Telefon - tabindex="4" *@
+                                        <div class="form-group row">
+                                            <label class="col-sm-3 col-form-label">Müşteri Telefon</label>
+                                            <div class="col-sm-9">
+                                                <input type="text" class="form-control" tabindex="4" id="musteriTelefon"
+                                                       value="@(Model.Musteri?.Telefon ?? "")" />
+                                            </div>
+                                        </div>
+
+                                        @* Müşteri GSM - tabindex="5" *@
+                                        <div class="form-group row">
+                                            <label class="col-sm-3 col-form-label">Müşteri GSM</label>
+                                            <div class="col-sm-9">
+                                                <input type="text" class="form-control" tabindex="5" id="musteriGsm"
+                                                       value="@(Model.Musteri?.Gsm ?? "")" />
+                                            </div>
+                                        </div>
+
+                                        @* Müşteri Adres - tabindex="6" *@
+                                        <div class="form-group row">
+                                            <label class="col-sm-3 col-form-label">Müşteri Adres</label>
+                                            <div class="col-sm-9">
+                                                <input type="text" class="form-control" tabindex="6" id="musteriAdres"
+                                                       value="@(Model.Musteri?.MusteriAdres ?? "")" />
+                                            </div>
+                                        </div>
+
+                                        @* Bildirim Tarihi - tabindex="1" - Düzenlenebilir hale getir *@
+                                        <div class="form-group row">
+                                            <label class="col-sm-3 col-form-label">Bildirim Tarihi</label>
+                                            <div class="col-sm-9">
+                                                <input type="datetime-local" class="form-control" tabindex="1" id="bildirimTarihi"
+                                                       value="@(Model.DateTime.HasValue ? Model.DateTime.Value.ToString("yyyy-MM-ddTHH:mm") : "")" />
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                </form>
+                            </div>
+                            <!--  Departman Bilgileri -->
+                            <div class="card card-info">
+                                <div class="card-header">
+                                    <h3 class="card-title">Departman Bilgileri</h3>
+                                </div>
+                                <form class="form-horizontal">
+                                    <div class="card-body">
+                                        <div class="form-group row">
+                                            <label class="col-sm-3 col-form-label">Departman Adı</label>
+                                            <div class="col-sm-9">
+                                                <input type="text" class="form-control" tabindex="7"
+                                                       value="@(Model.Departman?.DepartmanAdi ?? "")" />
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <label class="col-sm-3 col-form-label">Yetkili Kişi</label>
+                                            <div class="col-sm-9">
+                                                <input type="text" class="form-control" tabindex="8"
+                                                       value="@(Model.Departman?.YetkiliKisi ?? " ")" />
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <label class="col-sm-3 col-form-label">Telefon Dahili</label>
+                                            <div class="col-sm-9">
+                                                <input type="text" class="form-control" tabindex="9"
+                                                       value="@(Model.Departman?.DahiliNo ?? "")" />
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <label class="col-sm-3 col-form-label">Yetkili GSM</label>
+                                            <div class="col-sm-9">
+                                                <input type="text" class="form-control" tabindex="10"
+                                                       value="@(Model.Departman?.Gsm ?? "")" />
+                                            </div>
+                                        </div>
+                                        <input type="button" class="btn btn-block btn-dark" value="Departman Bilgisi Değiştir" data-toggle="modal" data-target="#modal-departmanBilgileri">
+                                    </div>
+
+                                </form>
+                            </div>
+                            <!-- Servis Bilgileri-->
+                            <div class="card card-info">
+                                <div class="card-header">
+                                    <h3 class="card-title">Servis Bilgileri</h3>
+                                </div>
+                                <form class="form-horizontal">
+                                    <div class="card-body">
+
+                                        <div class="form-group row">
+                                            <label class="col-sm-3 col-form-label">Servis Konusu</label>
+                                            <div class="col-sm-9">
+                                                <input type="text" class="form-control" tabindex="11"
+                                                       value="@(Model?.ServisKonusu ?? "")" />
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <label class="col-sm-3 col-form-label">Servis Açıklaması</label>
+                                            <div class="col-sm-9">
+                                                <textarea class="form-control" rows="6" tabindex="12"
+                                                          placeholder="Servis Açıklaması" style="resize: vertical;">@(Model?.ServisAciklamasi ?? "")</textarea>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </form>
+
+                            </div>
+                        </div>
+                        <!--ServisPersonel Bilgileri -->
+                        <div class="col-md-6">
+                            <div class="card card-info">
+                                <div class="card-header">
+                                    <h3 class="card-title">Servis Personel Bilgileri</h3>
+                                </div>
+                                <form class="form-horizontal">
+                                    <div class="card-body">
+                                        <div class="form-group row">
+                                            <label class="col-sm-3 col-form-label">Servisi Alan</label>
+                                            <div class="col-sm-9">
+                                                <input type="text" class="form-control" tabindex="16" value="@(Model?.ApplicationUser?.Name ?? "")" readonly />
+                                            </div>
+                                        </div>
+                                
+                                        <div class="form-group row">
+                                            <label class="col-sm-3 col-form-label">Servisi Teslim Eden</label>
+                                            <div class="col-sm-9">
+                                                <input type="text" class="form-control" id="ServisTeslimEden" name="ServisTeslimEden" tabindex="14" value="" />
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+
+                                    <input type="button" class="btn btn-block btn-dark" value="İşlem Yapan Personel Ekle" data-toggle="modal" data-target="#modal-IslemYapan">
+
+                                    <div class="callout callout-info mt-3">
+                                        <h5>İşlem Yapan Personeller</h5>
+                                        <ul class="mb-0 list-group" id="personelListesi">
+                                            <!-- AJAX ile eklenecek -->
+                                        </ul>
+                                    </div>
+                                </form>
+
+                            </div>
+                            <!--Servis Durum Bilgileri -->
+                            <div class="card card-info">
+                                <div class="card-header">
+                                    <h3 class="card-title">Servis Durum Bilgileri</h3>
+                                </div>
+                                <div class="card-body">
+                                    <form role="form">
+
+                                        <div class="form-group">
+                                            <label for="ServisTypeID">Servis Durumu</label>
+                                            @if (servisDurumlari != null && servisDurumlari.Any())
+                                            {
+                                               @*  <select class="form-control" id="ServisTypeID" name="ServisTypeID">
+                                                    <option value="">-- Seçiniz --</option>
+                                                    @foreach (var durum in servisDurumlari)
+                                                    {
+                                                        var isSelected = Model?.ServisDurumID == durum.ServisDurumID;
+                                                        <option value="@durum.ServisDurumID" selected="@(isSelected ? "selected" : null)">
+                                                            @durum.ServisDurumAdi
+                                                        </option>
+                                                    }
+                                                </select> *@
+
+                                                <select class="form-control" id="ServisDurumuSelect" name="ServisDurumuID">
+                                                    <option value="">-- Seçiniz --</option>
+                                                    @if (servisDurumlari != null && servisDurumlari.Any())
+                                                    {
+                                                        @foreach (var durum in servisDurumlari)
+                                                        {
+                                                            var isSelected = Model?.ServisDurumID == durum.ServisDurumID;
+                                                            <option value="@durum.ServisDurumID" selected="@(isSelected ? "selected" : null)">
+                                                                @durum.ServisDurumAdi
+                                                            </option>
+                                                        }
+                                                    }
+                                                </select>
+
+
+                                            }
+                                            else
+                                            {
+                                                <select class="form-control" id="ServisDurumuID">
+                                                    <option>Servis durum bulunamadı</option>
+                                                </select>
+                                            }
+                                        </div>
+                                        <!-- Servis Departmanı -->
+
+                                        <div class="form-group">
+                                            <label for="ServisTypeID">Servis Departmanı</label>
+                                            @if (servisTipleri != null && servisTipleri.Any())
+                                            {
+                                                <select class="form-control" id="ServisTypeID" name="ServisTypeID">
+                                                    <option value="">-- Seçiniz --</option>
+                                                    @foreach (var tip in servisTipleri)
+                                                    {
+                                                        var isSelected = Model?.ServisTypeID == tip.ServisTypeID;
+                                                        <option value="@tip.ServisTypeID" selected="@(isSelected ? "selected" : null)">
+                                                            @(tip.KategoriServisTypeAdi ?? "İsimsiz Kategori")
+                                                        </option>
+                                                    }
+                                                </select>
+                                            }
+                                            else
+                                            {
+                                                <select class="form-control" id="ServisTypeID" disabled>
+                                                    <option>Servis tipi bulunamadı</option>
+                                                </select>
+                                            }
+                                        </div>
+
+                                        <!-- Randevu Tarihi -->
+                                        <div class="form-group">
+                                            <label for="RandevuTarihi">Randevu Tarihi</label>
+                                            <input type="date" class="form-control" id="RandevuTarihi" name="RandevuTarihi" tabindex="16"
+                                                   value="@(Model?.DateTime?.ToString("yyyy-MM-dd"))" />
+                                        </div>
+                                    </form>
+
+                                </div>
+                            </div>   
+
+                            <div class="card card-info">
+                                <div class="card-header">
+                                    <h3 class="card-title">Servise Alınan Ürün Bilgileri1</h3>
+                                </div>
+                                <form class="form-horizontal">
+                                    <div class="card-body">
+                                        <input type="hidden" id="ServisID" name="ServisID" value="@Model.ServisID" />
+                                        <div class="form-group row">
+                                            <label class="col-sm-3 col-form-label">Alınan Ürün</label>
+                                            <div class="col-sm-9">
+                                                <input type="text" class="form-control" tabindex="11"
+                                                       value="@(Model?.Urun?.UrunMarkasi ?? "")" readonly />
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <label class="col-sm-3 col-form-label">Ürün Modeli</label>
+                                            <div class="col-sm-9">
+                                                <input type="text" class="form-control" tabindex="12"
+                                                       value="@(Model?.Urun?.UrunModeli ?? "")" readonly />
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <label class="col-sm-3 col-form-label">Ürün Seri No</label>
+                                            <div class="col-sm-9">
+                                                <input type="text" class="form-control" tabindex="13"
+                                                       value="@(Model?.Urun?.UrunSeriNo ?? "")" readonly />
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <label class="col-sm-3 col-form-label">Alınan Aksesuar</label>
+                                            <div class="col-sm-9">
+                                                <input type="text" class="form-control" tabindex="19"
+                                                       value="@(Model?.TeslimAlinanAksesuar ?? "")" />
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <label class="col-sm-3 col-form-label">Ürün İncelemesi</label>
+                                            <div class="col-sm-9">
+                                                <input type="text" class="form-control" tabindex="15"
+                                                       value="@(Model?.UrunIncelemesi ?? "")" />
+                                            </div>
+                                        </div>
+
+                                        <input type="button" class="btn btn-block btn-dark" value="Ürün Bilgisi Değiştir" data-toggle="modal" data-target="#modal-urunBilgileri">
+                                    </div>
+                                </form>
+                            </div>
+
+                        </div>
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-dark btn-lg btn-block" tabindex="22">
+                            Müşteri Bilgilerini Kayıt Et
+                        </button>
+                    </div>
+                </div>
+                <!-- Modal -->
+                
+              
+            </section>
+        </div>
+    
+       <div class="tab-pane fade" id="nav-servisAsamalari" role="tabpanel" aria-labelledby="nav-profile-tab">
+            <div class="mt-3">
+                <button type="button" class="btn btn-primary btn-block mb-3" data-toggle="modal" data-target="#modal-Asama">
+                    <i class="fas fa-plus"></i> Yeni Servis Aşaması Ekle
+                </button>
+
+                <div class="card card-info">
+                    <div class="card-header">
+                        <h3 class="card-title">Servis Aşamaları</h3>
+                    </div>
+                    <div class="card-body">
+                        <!-- Aşama listesi buraya AJAX ile yüklenecek -->
+                        <div class="text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only">Yükleniyor...</span>
+                            </div>
+                            <p>Servis aşamaları yükleniyor...</p>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div> 
+       <div class="tab-pane fade" id="nav-servisUcretlendirmeleri" role="tabpanel" aria-labelledby="nav-ucret-tab">
+            <div class="card-body">
+                <form id="tahsilatForm">
+                    <input type="hidden" id="servisID" value="@Model.ServisID" />
+                    <!-- Tahsilat Durumu -->
+                    <div class="form-group row">
+                        <label for="tahsilatDurumu" class="col-sm-4 col-md-3 col-lg-2 col-form-label">Tahsilat Durumu</label>
+                        <div class="col-sm-8 col-md-9 col-lg-10">
+                            <select id="tahsilatDurumu" class="form-control">
+                                <option value="">-- Seçiniz --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Tahsilat Açıklaması -->
+                    <div class="form-group row">
+                        <label for="tahsilatAciklama" class="col-sm-4 col-md-3 col-lg-2 col-form-label">Tahsilat Açıklaması</label>
+                        <div class="col-sm-8 col-md-9 col-lg-10">
+                            <input type="text" id="tahsilatAciklama" class="form-control" placeholder="Tahsilat Açıklaması">
+                        </div>
+                    </div>
+
+                    <!-- Kaydet Butonu -->
+                    <div class="form-group row">
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-dark btn-block">Tahsilat Durumunu Kaydet</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="card-body">
+                <div class="container mt-4">
+                    <button type="button" class="btn btn-dark btn-block" data-toggle="modal" data-target="#modal-Ucret">Yeni Ücretlendirme Ekle</button>
+                </div>
+            </div>
+            <div class="card mt-3">
+                <div class="card-header text-white" style="background-color:black">
+                    <h3 class="card-title">Servis Sonuçları</h3>
+                </div>
+                <br />
+
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="sevisUcretlendirme" class="table table-striped table-bordered table-hover" style="width:100%">
+                            <thead class="text-center" style="background-color:#bebebe;">
+                                <tr>
+                                    <th style="background-color:red;color:white">NO</th>
+                                    <th>ÜRÜN</th>
+                                    <th>ÜRÜN TANIMI</th>
+                                    <th>ÜRÜN MODELİ</th>
+                                    <th>ÜRÜN SERİ NO</th>
+                                    <th>ALIŞ FİYATI</th>
+                                    <th>SATIŞ FİYATI</th>
+                                    <th>İŞLEMLER</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Data will be populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+       <div class="tab-pane fade" id="nav-tumServisler" role="tabpanel" aria-labelledby="nav-tum-tab">
+       <div class="my-partial-scope">
+            @await Component.InvokeAsync("ServisListesi")
+       </div>
+        
+        </div>
+        <div class="tab-pane fade" id="nav-araclar" role="tabpanel" aria-labelledby="nav-arac-tab"
+             style="background-color:purple;
+        height:450px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        box-sizing: border-box;
+        overflow: hidden;">
+
+            <div class="text-center"
+                 style="display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: min(15px, 2vw);
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;">
+
+                <a href="/Admin/Servis/TeknolojikBilgisayarTeslimEtmeRaporu/@Model.ServisID"
+                   class="report-btn"
+                   style="background-color:#1E90FF;
+              color: white;
+              border: none;
+              padding: min(15px, 3vw) min(20px, 4vw);
+              border-radius: 8px;
+              cursor: pointer;
+              font-size: clamp(11px, 2.5vw, 14px);
+              transition: background-color 0.3s ease, transform 0.2s ease;
+              text-decoration: none;
+              display: inline-flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              flex: 1 1 auto;
+              min-width: min(140px, 40vw);
+              max-width: min(220px, 45vw);
+              text-align: center;
+              height: min(120px, 18vw);
+              box-sizing: border-box;
+              white-space: nowrap;
+              overflow: hidden;">
+
+                    <div class="btn-icon"
+                         style="font-size: clamp(18px, 4vw, 24px);
+                    margin-bottom: min(5px, 1vw);
+                    line-height: 1;">
+                        💻
+                    </div>
+
+                    <div class="btn-text"
+                         style="line-height: 1.1;
+                    font-size: inherit;
+                    white-space: normal;
+                    word-break: break-word;
+                    hyphens: auto;">
+                        Teknoloik Bilgisayar Teslim<br>Etme Raporu Yazdır
+                    </div>
+                </a>
+
+                <a href="/Admin/Servis/SDBilisimTeslimEtmeRaporu/@Model.ServisID"
+                   class="report-btn"
+                   style="background-color:#3CB371;
+              color: white;
+              border: none;
+              padding: min(15px, 3vw) min(20px, 4vw);
+              border-radius: 8px;
+              cursor: pointer;
+              font-size: clamp(11px, 2.5vw, 14px);
+              transition: background-color 0.3s ease, transform 0.2s ease;
+              text-decoration: none;
+              display: inline-flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              flex: 1 1 auto;
+              min-width: min(140px, 40vw);
+              max-width: min(220px, 45vw);
+              text-align: center;
+              height: min(120px, 18vw);
+              box-sizing: border-box;
+              white-space: nowrap;
+              overflow: hidden;">
+
+                    <div class="btn-icon"
+                         style="font-size: clamp(18px, 4vw, 24px);
+                    margin-bottom: min(5px, 1vw);
+                    line-height: 1;">
+                        💻
+                    </div>
+
+                    <div class="btn-text"
+                         style="line-height: 1.1;
+                    font-size: inherit;
+                    white-space: normal;
+                    word-break: break-word;
+                    hyphens: auto;">
+                        SD Bilişim Teslim<br>Etme Raporu Yazdır
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+       <div class="modal fade" id="modal-IslemYapan" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+
+                <!-- Modal Header -->
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title" id="modalLabel">İşlem Yapan Personel Ekle</h5>
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Kapat">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <form id="personelEkleForm">
+                    <input type="hidden" id="ServisID" name="ServisID" value="@Model.ServisID" />
+
+                    <div class="form-group">
+                        <label for="islemYapanPersonelID">Personel Seçiniz</label>
+                        <select class="form-control" id="islemYapanPersonelID" name="islemYapanPersonelID">
+                            <option value="">-- Seçiniz --</option>
+                            @foreach (var personel in ViewBag.IslemYapanPersoneller as List<YerindeTeknikServis.Models.ApplicationUser>)
+                            {
+                                <option value="@personel.Id">@personel.Name @personel.Surname</option>
+                            }
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-save"></i> Servise Personel Ekle
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+       <div class="modal fade" id="modal-departmanBilgileri" role="dialog" aria-labelledby="departmanModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="departmanModalLabel">Servis Yapılan Departman Kaydet</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Kapat">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" id="modalMusteriId" name="MusteriId" value="@Model.MusteriID" />
+                    <!-- Departman Seçimi -->
+                    <div class="form-group">
+                        <label for="departmanSelect">Servis Yapılacak Departmanı Seçiniz</label>
+                        <select class="form-control select2" id="departmanSelect" name="SelectedDepartmanID" style="width: 100%">
+                            <option value="" selected>Seçiniz</option>
+
+                        </select>
+                    </div>
+                    <!-- Departman Seçimi
+                    <!-- Kaydet Butonu -->
+                    <hr />
+                    <h5 class="text-primary mb-3">Yeni Departman Ekle</h5>
+
+                    <div class="form-group">
+                        <label for="DepartmanIsmi">Departman İsmi</label>
+                        <input type="text" class="form-control" id="DepartmanIsmi" name="DepartmanIsmi" placeholder="Departman İsmi">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="YetkiliKisi">Yetkili Kişi</label>
+                        <input type="text" class="form-control" id="YetkiliKisi" name="YetkiliKisi" placeholder="Yetkili Kişi">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Telefon">Telefon</label>
+                        <input type="text" class="form-control" id="Telefon" name="Telefon" placeholder="Telefon">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Dahili">Dahili</label>
+                        <input type="text" class="form-control" id="Dahili" name="Dahili" placeholder="Dahili">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Gsm">GSM</label>
+                        <input type="text" class="form-control" id="Gsm" name="Gsm" placeholder="GSM">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Email">Email</label>
+                        <input type="email" class="form-control" id="Email" name="Email" placeholder="Email">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+
+                    <button id="btnYeniDepartmanEkle" data-musteriid="@Model.MusteriID" class="btn btn-primary">Yeni Departman Ekle</button>
+                    <button type="button" id="btnDepartmaniServiseKaydet" class="btn btn-success">Departmanı Servise Kaydet</button>
+                </div>
+            </div>
+        </div>
+    </div>
+       <div class="modal fade" id="modal-urunBilgileri" role="dialog" aria-labelledby="urunModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="urunModalLabel">Servise Alınan Ürün Kaydet</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Kapat">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" id="modalMusteriIdUrun" name="MusteriId" value="@Model.MusteriID" />
+
+                    <!-- Ürün Seçimi -->
+                    <div class="form-group">
+                        <label for="urunSelect">Servise Alınacak Ürünü Seçiniz</label>
+                        <select class="form-control select2" id="urunSelect" name="SelectedUrunID" style="width: 100%">
+                            <option value="" selected>Seçiniz</option>
+                        </select>
+                    </div>
+
+                    <hr />
+                    <h5 class="text-primary mb-3">Yeni Ürün Ekle</h5>
+
+                    <div class="form-group">
+                        <label for="UrunMarkasi">Ürün Markası</label>
+                        <input type="text" class="form-control" id="UrunMarkasi" name="UrunMarkasi" placeholder="Ürün Markası">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="UrunModeli">Ürün Modeli</label>
+                        <input type="text" class="form-control" id="UrunModeli" name="UrunModeli" placeholder="Ürün Modeli">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="UrunSeriNo">Ürün Seri No</label>
+                        <input type="text" class="form-control" id="UrunSeriNo" name="UrunSeriNo" placeholder="Ürün Seri No">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" id="btnYeniUrunEkle" class="btn btn-primary" data-musteriid="@Model.MusteriID">Yeni Ürün Ekle</button>
+                    <button type="button" id="btnUrununServiseKaydet" class="btn btn-success">Ürünü Servise Kaydet</button>
+                </div>
+            </div>
+        </div>
+    </div>
+       <div class="modal fade" id="modal-Asama" tabindex="-1" role="dialog" aria-labelledby="modalAsamaLabel" aria-hidden="true">
+       
+           
+           
+           <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalAsamaLabel">Servise Yeni Aşama Kaydet / Güncelle</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Kapat">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <!-- Gizli alan: Güncellenen aşamanın ID'si (varsa) -->
+                    <input type="hidden" id="asamaIdHidden" value="" />
+
+                    <div class="form-group">
+                        <label for="Index_tbYeniServisAsamasi">Servis Aşama Açıklaması</label>
+                        <textarea class="form-control" id="Index_tbYeniServisAsamasi" rows="6" placeholder="Servis Aşama Açıklaması"></textarea>
+                    </div>
+
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="Index_cbYeniAsamaGizle">
+                        <label class="form-check-label" for="Index_cbYeniAsamaGizle">Servis Raporunda Bu Aşamayı Gizle</label>
+                    </div>
+                </div>
+                <div class="modal-footer d-flex justify-content-between">
+                    <button type="button" class="btn btn-success" id="btnAsamaKaydet">Kaydet / Güncelle</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button>
+                </div>
+            </div>
+        </div>
+   
+    </div>
+    <!-- Ücretlendirme Modalı -->
+       <div class="modal fade" id="modal-Ucret" tabindex="-1" role="dialog" aria-labelledby="modalUcretLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalUcretLabel">Servise Yeni Ücretlendirme Kaydet</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Kapat">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">                    
+                    <input type="hidden" id="hdnServisID" value="@Model.ServisID" />
+                    <div class="form-group">
+                        <label>Ürün Tipi</label>
+                        <select id="IDUrunTipi" class="form-control"></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ürün Tanımı</label>
+                        <input type="text" id="IDUrunAdi" class="form-control" placeholder="Ürün Tanımı">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label>Ürün Modeli</label>
+                            <input type="text" id="IDUrunModeli" class="form-control" placeholder="Ürün Modeli">
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Ürün Seri No</label>
+                            <input type="text" id="IDUrunSeriNo" class="form-control" placeholder="Ürün Seri No">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label>Alış Fiyatı</label>
+                            <input type="number" step="0.01" id="IDAlisFiyat" class="form-control" placeholder="Alış Fiyatı">
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Alış Para Tipi</label>
+                            <select id="IDParaAlis" class="form-control"></select>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Alış KDV Tipi</label>
+                            <select id="IDKdvAlis" class="form-control"></select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label>Satış Fiyatı</label>
+                            <input type="number" step="0.01" id="IDSatisFiyat" class="form-control" placeholder="Satış Fiyatı">
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Satış Para Tipi</label>
+                            <select id="IDParaSatis" class="form-control"></select>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Satış KDV Tipi</label>
+                            <select id="IDKdvSatis" class="form-control"></select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="IDUcretGizle">
+                            <label class="form-check-label" for="IDUcretGizle">
+                                Servis Raporunda Gösterme
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" id="IDYeniUrunKaydet" class="btn btn-success">Kaydet</button>
+                        <button type="button" id="IDYeniUrunGüncelle" class="btn btn-success">Güncelle</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+       <div class="modal fade" id="raporModal" tabindex="-1" role="dialog" aria-labelledby="raporModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                </div>
+                <div class="modal-body">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th colspan="4" class="header-main">Teknolojik Bilgisayar Teslim Etme Raporu</th>
+                            </tr>
+                            <tr>
+                                <th colspan="4" class="subheader">Teknolojik Bilgi Sistemleri Servis Teslim Etme Raporu</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="col-label">Belge Tarihi1 :</td>
+                                <td class="col-value">05 mayıs 2025 pazar 06:06:32</td>
+                                <td colspan="2" rowspan="3" class="logo-area"><img src="~/adminlte-3.0.4/dist/img/teknologo.png" /> </td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">Servis No :</td>
+                                <td class="col-value full-width-field"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" class="section-header">Müşteri Bilgileri:</td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">Müşteri No :</td>
+                                <td class="col-value full-width-field"></td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">Müşteri Adı :</td>
+                                <td class="col-value full-width-field"></td>
+                                <td class="col-label">Müşteri Telefonu :</td>
+                                <td class="col-value">05312221337</td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">Departman/Yetkili</td>
+                                <td class="col-value full-width-field"></td>
+                                <td class="col-label">Departman Telefon:</td>
+                                <td class="col-value">05312221337</td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">Vergi Dairesi :</td>
+                                <td class="col-value full-width-field"></td>
+                                <td class="col-label">Cep Telefonu:</td>
+                                <td class="col-value">05312221337</td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">Vergi No:</td>
+                                <td class="col-value full-width-field"></td>
+                                <td class="col-label">Diğer :</td>
+                                <td class="col-value">05312221337</td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">Adres :</td>
+                                <td class="col-value multi-line-field" colspan="3"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="section-header">Servis Ve Cihaz Bilgileri:</td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">Servis Konusu:</td>
+                                <td class="col-value full-width-field"></td>
+                                <td class="col-label">Ürün Adı :</td>
+                                <td class="col-value"></td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">Servis Açıklaması :</td>
+                                <td class="col-value multi-line-field"></td>
+                                <td class="col-label">Seri No :</td>
+                                <td class="col-value"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" class="section-header"></td>
+                                <td colspan="2" class="section-header" style="text-align: center;">Cihaz Bilgileri</td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">Teslim Alınan Aksesuar :</td>
+                                <td class="col-value multi-line-field" colspan="3"></td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">Servis Aşamaları :</td>
+                                <td class="col-value multi-line-field" colspan="3"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="section-header">Servis Raporu :</td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="multi-line-field"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="section-header" style="text-align: center;">Kullanılan Parça Ve Hizmetler</td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="multi-line-field"></td>
+                            </tr>
+                            <tr>
+                                <td class="section-header" style="text-align: center;" colspan="4">
+                                    <textarea rows="5" style="width: 95%; resize: vertical; margin-top: 5px;">
+                                 İşlem Yapan               Teslim Eden                     Servisi İleten
+                                </textarea>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="full-width-field"></td>
+                                <td class="full-width-field"></td>
+                                <td class="full-width-field" colspan="2"></td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        <i class="fas fa-times me-1"></i> Kapat
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="window.print()">
+                        <i class="fas fa-print me-1"></i> Yazdır
+                    </button>
+                    <button type="button" class="btn btn-success" onclick="downloadAsPDF()">
+                        <i class="fas fa-download me-1"></i> PDF İndir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+       <div class="modal fade" id="raporModal" tabindex="-1" role="dialog" aria-labelledby="raporModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="raporModalLabel">
+                        💻 SD Bilişim Teslim Etme Raporu
+                    </h5>
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th colspan="4" class="header-main">Teknolojik Bilgisayar Teslim Etme Raporu</th>
+                            </tr>
+                            <tr>
+                                <th colspan="4" class="subheader">Teknolojik Bilgi Sistemleri Servis Teslim Etme Raporu</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="col-label">Belge Tarihi1 :</td>
+                                <td class="col-value">05 mayıs 2025 pazar 06:06:32</td>
+                                <td colspan="2" rowspan="3" class="logo-area"><img src="~/adminlte-3.0.4/dist/img/teknologo.png" /> </td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">Servis No :</td>
+                                <td class="col-value full-width-field"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" class="section-header">Müşteri Bilgileri:</td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">Müşteri No :</td>
+                                <td class="col-value full-width-field"></td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">Müşteri Adı :</td>
+                                <td class="col-value full-width-field"></td>
+                                <td class="col-label">Müşteri Telefonu :</td>
+                                <td class="col-value">05312221337</td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">Departman/Yetkili</td>
+                                <td class="col-value full-width-field"></td>
+                                <td class="col-label">Departman Telefon:</td>
+                                <td class="col-value">05312221337</td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">Vergi Dairesi :</td>
+                                <td class="col-value full-width-field"></td>
+                                <td class="col-label">Cep Telefonu:</td>
+                                <td class="col-value">05312221337</td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">Vergi No:</td>
+                                <td class="col-value full-width-field"></td>
+                                <td class="col-label">Diğer :</td>
+                                <td class="col-value">05312221337</td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">Adres :</td>
+                                <td class="col-value multi-line-field" colspan="3"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="section-header">Servis Ve Cihaz Bilgileri:</td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">Servis Konusu:</td>
+                                <td class="col-value full-width-field"></td>
+                                <td class="col-label">Ürün Adı :</td>
+                                <td class="col-value"></td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">Servis Açıklaması :</td>
+                                <td class="col-value multi-line-field"></td>
+                                <td class="col-label">Seri No :</td>
+                                <td class="col-value"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" class="section-header"></td>
+                                <td colspan="2" class="section-header" style="text-align: center;">Cihaz Bilgileri</td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">Teslim Alınan Aksesuar :</td>
+                                <td class="col-value multi-line-field" colspan="3"></td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">Servis Aşamaları :</td>
+                                <td class="col-value multi-line-field" colspan="3"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="section-header">Servis Raporu :</td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="multi-line-field"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="section-header" style="text-align: center;">Kullanılan Parça Ve Hizmetler</td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="multi-line-field"></td>
+                            </tr>
+                            <tr>
+                                <td class="section-header" style="text-align: center;" colspan="4">                                   
+                                    <textarea rows="5" style="width: 95%; resize: vertical; margin-top: 5px;">
+                                     İşlem Yapan          Teslim Eden    Servisi İleten
+                                    </textarea>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="full-width-field"></td>
+                                <td class="full-width-field"></td>
+                                <td class="full-width-field" colspan="2"></td>
+                            </tr>
+                               
+                        </tbody>                                                              
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        <i class="fas fa-times me-1"></i> Kapat
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="window.print()">
+                        <i class="fas fa-print me-1"></i> Yazdır
+                    </button>
+                    <button type="button" class="btn btn-success" onclick="downloadAsPDF()">
+                        <i class="fas fa-download me-1"></i> PDF İndir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  </div>
+
+    
+@section Scripts {
+ 
+  <script>
+     
+        var servisID = '@Model.ServisID';
+        var musteriID = @Model.MusteriID;
+        var loadingData = false;
+        var dataLoaded = false;
+        $(document).ready(function () {
+            // Sayfa yüklendiğinde giriş yapan kullanıcının bilgilerini getir
+            // getCurrentUserInfo();
+
+            // Form submit işlemi
+            $('.btn-dark.btn-lg.btn-block').click(function (e) {
+                e.preventDefault();
+                updateServisDetay();
+            });
+        });
+        function downloadAsPDF() {
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> PDF Hazırlanıyor...';
+            btn.disabled = true;
+
+            // ÇÖZÜM 1: html2pdf.js kullanarak (daha stabil)
+            if (typeof html2pdf !== 'undefined') {
+                try {
+                    const element = document.querySelector('#raporModal .modal-body');
+                    const opt = {
+                        margin: [10, 10, 10, 10],
+                        filename: `SD_Bilisim_Servis_Raporu_${new Date().toISOString().slice(0, 10)}.pdf`,
+                        image: { type: 'jpeg', quality: 0.98 },
+                        html2canvas: {
+                            scale: 2,
+                            useCORS: true,
+                            allowTaint: true,
+                            backgroundColor: '#ffffff'
+                        },
+                        jsPDF: {
+                            unit: 'mm',
+                            format: 'a4',
+                            orientation: 'portrait'
+                        }
+                    };
+
+                    html2pdf().set(opt).from(element).save().then(function () {
+                        btn.innerHTML = originalText;
+                        btn.disabled = false;
+                        showNotification('PDF başarıyla indirildi!', 'success');
+                    }).catch(function (error) {
+                        console.error('html2pdf hatası:', error);
+                        // Hata durumunda alternatif çözüme geç
+                        downloadAsPDF_Alternative();
+                    });
+                } catch (error) {
+                    console.error('html2pdf çalışmıyor, alternatif çözüme geçiliyor:', error);
+                    downloadAsPDF_Alternative();
+                }
+            } else {
+                // html2pdf yüklenmediyse alternatif çözüm
+                downloadAsPDF_Alternative();
+            }
+
+            // ÇÖZÜM 2: Manuel jsPDF + html2canvas
+            function downloadAsPDF_Alternative() {
+                try {
+                    // Kütüphanelerin yüklenip yüklenmediğini kontrol et
+                    if (typeof html2canvas === 'undefined') {
+                        console.error('html2canvas kütüphanesi yüklenemedi');
+                        downloadAsPDF_Simple();
+                        return;
+                    }
+
+                    if (typeof window.jspdf === 'undefined') {
+                        console.error('jsPDF kütüphanesi yüklenemedi');
+                        downloadAsPDF_Simple();
+                        return;
+                    }
+
+                    const element = document.querySelector('#raporModal .modal-body');
+
+                    html2canvas(element, {
+                        scale: 1.5,
+                        useCORS: true,
+                        allowTaint: true,
+                        backgroundColor: '#ffffff',
+                        height: element.scrollHeight,
+                        width: element.scrollWidth
+                    }).then(function (canvas) {
+                        const imgData = canvas.toDataURL('image/png');
+                        const { jsPDF } = window.jspdf;
+                        const pdf = new jsPDF('p', 'mm', 'a4');
+
+                        const pageWidth = pdf.internal.pageSize.getWidth();
+                        const pageHeight = pdf.internal.pageSize.getHeight();
+                        const imgWidth = pageWidth - 20;
+                        const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+                        let position = 10;
+
+                        if (imgHeight > pageHeight - 20) {
+                            const ratio = (pageHeight - 20) / imgHeight;
+                            pdf.addImage(imgData, 'PNG', 10, position, imgWidth * ratio, (pageHeight - 20));
+                        } else {
+                            pdf.addImage(imgData, 'PNG', 10, position, imgWidth, imgHeight);
+                        }
+
+                        const fileName = `SD_Bilisim_Servis_Raporu_${new Date().toISOString().slice(0, 10)}.pdf`;
+                        pdf.save(fileName);
+
+                        btn.innerHTML = originalText;
+                        btn.disabled = false;
+                        showNotification('PDF başarıyla indirildi!', 'success');
+                    }).catch(function (error) {
+                        console.error('html2canvas hatası:', error);
+                        downloadAsPDF_Simple();
+                    });
+                } catch (error) {
+                    console.error('Alternative PDF hatası:', error);
+                    downloadAsPDF_Simple();
+                }
+            }
+
+            // ÇÖZÜM 3: Basit window.print() ile PDF
+            function downloadAsPDF_Simple() {
+                try {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+
+                    // Kullanıcıya açıklama ver
+                    if (confirm('PDF kütüphaneleri yüklenemedi. Yazdırma penceresini açalım mı? Oradan "PDF olarak kaydet" seçeneğini kullanabilirsiniz.')) {
+                        printReport();
+                    } else {
+                        showNotification('PDF indirme işlemi iptal edildi. Yazdır butonunu kullanarak PDF oluşturabilirsiniz.', 'warning');
+                    }
+                } catch (error) {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    showNotification('PDF oluşturulamadı. Lütfen yazdır butonunu kullanın.', 'error');
+                }
+            }
+        }
+
+        // Yazdırma Fonksiyonu
+        function printReport() {
+            try {
+                // Yazdırma öncesi modal'ı tam ekran yap
+                const modal = document.getElementById('raporModal');
+                const originalClass = modal.querySelector('.modal-dialog').className;
+
+                // Print edilecek içeriği hazırla
+                const printContent = document.querySelector('#raporModal .modal-body').innerHTML;
+                const originalContent = document.body.innerHTML;
+
+                // Sadece rapor içeriğini göster
+                document.body.innerHTML = `
+                               <div style="width: 100%; padding: 20px;">
+                                   ${printContent}
+                               </div>
+                           `;
+
+                // Yazdır
+                window.print();
+
+                // Orijinal içeriği geri yükle
+                document.body.innerHTML = originalContent;
+
+                // Event listener'ları yeniden bağla
+                bindEventListeners();
+
+                showNotification('Yazdırma işlemi başlatıldı!', 'success');
+            } catch (error) {
+                console.error('Yazdırma hatası:', error);
+                showNotification('Yazdırma işlemi başarısız!', 'error');
+            }
+        }
+
+        // Bildirim gösterme fonksiyonu
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type === 'success' ? 'success' : 'danger'} alert-dismissible fade show`;
+            notification.style.cssText = `
+                           position: fixed;
+                           top: 20px;
+                           right: 20px;
+                           z-index: 9999;
+                           min-width: 300px;
+                       `;
+            notification.innerHTML = `
+                           <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'} me-2"></i>
+                           ${message}
+                           <button type="button" class="close" data-dismiss="alert">
+                               <span>&times;</span>
+                           </button>
+                       `;
+
+            document.body.appendChild(notification);
+
+            // 5 saniye sonra otomatik kapat
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 5000);
+        }
+
+        // Event listener'ları bağlama fonksiyonu
+        function bindEventListeners() {
+            // Tab switching enhancement
+            $('#nav-tab button').off('click').on('click', function () {
+                // Mobile scroll to top when tab changes
+                if ($(window).width() < 768) {
+                    $('html, body').animate({
+                        scrollTop: $('#nav-tab').offset().top - 20
+                    }, 300);
+                }
+            });
+
+            // Modal show enhancement
+            $('#raporModal').off('shown.bs.modal').on('shown.bs.modal', function () {
+                $(this).find('.modal-body').focus();
+            });
+
+            // Modal açma butonu
+            $('[data-target="#raporModal"]').off('click').on('click', function () {
+                $('#raporModal').modal('show');
+            });
+        }
+
+        // Sayfa yüklendiğinde - Kütüphane kontrolü
+        $(document).ready(function () {
+            bindEventListeners();
+
+            // Bootstrap tooltip'leri aktifleştir
+            $('[data-toggle="tooltip"]').tooltip();
+
+            // Kütüphane kontrolü yap
+            setTimeout(function () {
+                checkLibraries();
+            }, 1000);
+
+            console.log('SD Bilişim Servis Raporu sistemi hazır!');
+        });
+
+        // Kütüphanelerin yüklenip yüklenmediğini kontrol et
+        function checkLibraries() {
+            const missingLibs = [];
+
+            if (typeof $ === 'undefined') missingLibs.push('jQuery');
+            if (typeof html2canvas === 'undefined') missingLibs.push('html2canvas');
+            if (typeof window.jspdf === 'undefined') missingLibs.push('jsPDF');
+            if (typeof html2pdf === 'undefined') missingLibs.push('html2pdf');
+
+            if (missingLibs.length > 0) {
+                console.warn('Eksik kütüphaneler:', missingLibs);
+
+                // Alternatif kütüphaneleri yükle
+                loadAlternativeLibraries();
+            } else {
+                console.log('Tüm PDF kütüphaneleri başarıyla yüklendi!');
+            }
+        }
+
+        // Alternatif kütüphaneleri yükle
+        function loadAlternativeLibraries() {
+            // html2pdf alternatif yükleme
+            if (typeof html2pdf === 'undefined') {
+                const script1 = document.createElement('script');
+                script1.src = 'https://raw.githack.com/eKoopmans/html2pdf/master/dist/html2pdf.bundle.js';
+                script1.onload = function () {
+                    console.log('html2pdf alternatif yüklendi');
+                };
+                script1.onerror = function () {
+                    console.warn('html2pdf alternatif yüklenemedi');
+                };
+                document.head.appendChild(script1);
+            }
+
+            // jsPDF alternatif yükleme
+            if (typeof window.jspdf === 'undefined') {
+                const script2 = document.createElement('script');
+                script2.src = 'https://unpkg.com/jspdf@latest/dist/jspdf.umd.min.js';
+                script2.onload = function () {
+                    console.log('jsPDF alternatif yüklendi');
+                };
+                script2.onerror = function () {
+                    console.warn('jsPDF alternatif yüklenemedi');
+                };
+                document.head.appendChild(script2);
+            }
+
+            // html2canvas alternatif yükleme
+            if (typeof html2canvas === 'undefined') {
+                const script3 = document.createElement('script');
+                script3.src = 'https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js';
+                script3.onload = function () {
+                    console.log('html2canvas alternatif yüklendi');
+                };
+                script3.onerror = function () {
+                    console.warn('html2canvas alternatif yüklenemedi');
+                };
+                document.head.appendChild(script3);
+            }
+        }
+
+        // Print media query listener
+        window.matchMedia('print').addListener(function (mql) {
+            if (mql.matches) {
+                // Yazdırma başladığında
+                console.log('Yazdırma başladı');
+            } else {
+                // Yazdırma bitti
+                console.log('Yazdırma tamamlandı');
+            }
+        });
+
+        // JavaScript/jQuery kodu - Sayfa yüklendiğinde çalışacak
+        $(document).ready(function () {
+            // Servis ID'sini almak için (örneğin URL'den veya hidden field'dan)
+            var servisId = $('#ServisID').val(); // ServisID'nin bulunduğu input'tan al
+
+            if (servisID) {
+                getTeslimEdenBilgisi(servisId);
+            }
+        });
+
+        function getTeslimEdenBilgisi(servisId) {
+            $.ajax({
+                url: '/Admin/Servis/GetTeslimEdenBilgisi', // Controller ve Action adını kendi yapınıza göre ayarlayın
+                type: 'GET',
+                data: { servisId: servisId },
+                success: function (response) {
+                    if (response.success && response.teslimEdenAdi) {
+                        $('#ServisTeslimEden').val(response.teslimEdenAdi);
+                    } else {
+                        $('#ServisTeslimEden').val(''); // Boş bırak
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.log('Hata: ' + error);
+                    $('#ServisTeslimEden').val('');
+                }
+            });
+        }
+
+        $(document).ready(function () {
+            $('#ServisDurumuSelect').change(function () {
+                var selectedText = $(this).find('option:selected').text().trim();
+
+                if (selectedText === 'Tamalandı') { // 'Tamalandı' -> 'Tamamlandı' (yazım hatası?)
+                    $.ajax({
+                        url: '@Url.Action("GetCurrentUserName", "Servis", new { area = "Admin" })',
+                        type: 'GET',
+                        success: function (response) {
+                            if (response.success) {
+                                // ID ile seçici kullan - daha güvenilir
+                                $('#ServisTeslimEden').val(response.userName);
+                                // Alternatif olarak tabindex ile:
+                                // $('input[tabindex="14"]').val(response.userName);
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            console.log('Kullanıcı adı alınırken hata oluştu:', error);
+                        }
+                    });
+                } else {
+                    $('#ServisTeslimEden').val('');
+                }
+            });
+        });
+
+        // Servis detay güncelleme
+        function updateServisDetay() {
+            // Form verilerini topla
+            var formData = {
+                servisId: $('#ServisID').val() || @Model.ServisID,
+                servisKonusu: $('input[tabindex="11"]').val(),
+                servisAciklamasi: $('textarea[tabindex="12"]').val(),
+                servisDurumId: $('#ServisDurumuSelect').val() || null,
+                servisTypeId: $('#ServisTypeID').val() || null,
+                randevuTarihi: $('#RandevuTarihi').val() || null,
+                servisDateTime: $('input[tabindex="1"]').val() || null, // Bildirim tarihi
+                // Müşteri bilgileri
+                musteriAdi: $('input[tabindex="3"]').val(),
+                musteriTelefon: $('input[tabindex="4"]').val(),
+                musteriGsm: $('input[tabindex="5"]').val(),
+                musteriAdres: $('input[tabindex="6"]').val(),
+                // Departman bilgileri
+                departmanAdi: $('input[tabindex="7"]').val(),
+                yetkiliKisi: $('input[tabindex="8"]').val(),
+                dahiliNo: $('input[tabindex="9"]').val(),
+                yetkilikGsm: $('input[tabindex="10"]').val(),
+                // Ürün bilgileri (readonly alanlardan)
+                urunMarkasi: $('input[tabindex="11"]:last').val(),
+                urunModeli: $('input[tabindex="12"]:last').val(),
+                urunSeriNo: $('input[tabindex="13"]').val(),
+                alinanAksesuar: $('input[tabindex="19"]:last').val(),
+                urunIncelemesi: $('input[tabindex="15"]').val()
+            };
+
+            // AJAX ile güncelleme isteği gönder
+            $.ajax({
+                url: '@Url.Action("UpdateServisDetay", "Servis")',
+                type: 'POST',
+                data: formData,
+                success: function (response) {
+                    if (response.success) {
+                        // Başarılı mesajı göster
+                        toastr.success(response.message, 'Başarılı');
+                    } else {
+                        // Hata mesajı göster
+                        toastr.error(response.message, 'Hata');
+                    }
+                },
+                error: function (xhr, status, error) {
+                    toastr.error('Güncelleme işlemi sırasında bir hata oluştu: ' + error, 'Hata');
+                    console.error('AJAX Hatası:', error);
+                }
+            });
+        }
+
+      $(document).ready(function() {
+    // Dropdown değişikliğini dinle
+            $('#ServisDurumuSelect').change(function () {
+        var selectedText = $(this).find('option:selected').text().trim();
+        
+        // Seçilen değer "Tamamlandı" ise
+        if (selectedText === 'Tamalandı') {
+            // AJAX ile kullanıcı adını al
+            $.ajax({
+                        url: '@Url.Action("GetCurrentUserName", "Servis", new { area = "Admin" })',
+                type: 'GET',
+                success: function(response) {
+                    if (response.success) {
+                        // Input alanına kullanıcı adını yaz
+                        $('input[tabindex="14"]').val(response.userName);
+                    }
+                },
+                error: function() {
+                    console.log('Kullanıcı adı alınırken hata oluştu.');
+                }
+            });
+        } else {
+            // Tamamlandı seçili değilse input'u temizle
+            $('input[tabindex="14"]').val('');
+        }
+    });
+});
+
+        $(document).ready(function () {
+            // Report model for export buttons
+            var reportModel = {
+                copyText: '📋 Kopyala',
+                copyTitle: 'Tüm Servisler Listesi',
+                excelText: '📊 Excel Aktar',
+                excelTitle: 'Tüm Servisler Listesi',
+                pdfText: '📄 PDF Aktar',
+                pdfTitle: 'Tüm Servisler Listesi',
+                printText: '🖨️ Yazdır',
+                printTitle: 'Tüm Servisler Listesi'
+            };
+
+            // Initialize DataTable
+            $('#TumServislerListe').DataTable({
+                "ajax": {
+                    "url": "/Admin/Servis/GetTumServislerList", // You'll need to create this action method
+                    "type": "GET",
+                    "datatype": "json"
+                },
+                "columns": [
+                    {
+                        "data": "servisID",
+                        "className": "text-center",
+                        "render": function (data, type, row, meta) {
+                            return '<span class="badge badge-servis-no">' + data + '</span>';
+                        }
+                    },
+                    {
+                        "data": "servisKonusu",
+                        "className": "text-left",
+                        "render": function (data, type, row) {
+                            return '<div style="max-width: 200px; word-wrap: break-word;">' +
+                                (data || 'Belirtilmemiş') + '</div>';
+                        }
+                    },
+                    {
+                        "data": "dateTime",
+                        "className": "text-center",
+                        "render": function (data, type, row) {
+                            if (data) {
+                                var date = new Date(data);
+                                var formattedDate = date.toLocaleDateString('tr-TR') + ' ' +
+                                    date.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+                                return '<span class="badge badge-tarih">' + formattedDate + '</span>';
+                            }
+                            return '<span class="badge badge-tarih">Belirtilmemiş</span>';
+                        }
+                    },
+                    {
+                        "data": "musteriAdi",
+                        "className": "text-left",
+                        "render": function (data, type, row) {
+                            return '<strong>' + (data || 'Belirtilmemiş') + '</strong>';
+                        }
+                    },
+                    {
+                        "data": "departmanAdi",
+                        "className": "text-center",
+                        "render": function (data, type, row) {
+                            return data || 'Belirtilmemiş';
+                        }
+                    },
+                    // {
+                    //     "data": "urunMarkasi",
+                    //     "className": "text-center",
+                    //     "render": function (data, type, row) {
+                    //         return data || 'Belirtilmemiş';
+                    //     }
+                    // },
+                    {
+                        "data": "kategoriServisTypeAdi",
+                        "className": "text-center",
+                        "render": function (data, type, row) {
+                            return data || 'Belirtilmemiş';
+                        }
+                    },
+                    {
+                        "data": "servisDurumAdi",
+                        "className": "text-center",
+                        "render": function (data, type, row) {
+                            if (data) {
+                                // Convert service status to CSS class name
+                                var durumSinif = "durum-" + data.replace(/\s+/g, '').replace(/ğ/g, 'g')
+                                    .replace(/ü/g, 'u').replace(/ş/g, 's')
+                                    .replace(/ı/g, 'i').replace(/ö/g, 'o')
+                                    .replace(/ç/g, 'c');
+                                return '<span class="servis-durumu ' + durumSinif + '">' + data + '</span>';
+                            }
+                            return '<span class="servis-durumu durum-default">Belirtilmemiş</span>';
+                        }
+                    },
+                    // {teslim alan personel
+                    //     "data": "name",
+                    //     "className": "text-center",
+                    //     "render": function (data, type, row) {
+                    //         if (data) {
+                    //             return '<span class="badge badge-personel">' + data + '</span>';
+                    //         }
+                    //         return '<span class="badge badge-secondary">Atanmamış</span>';
+                    //     }
+                    // },
+                    {
+                        "data": null,
+                        "className": "text-center",
+                        "orderable": false,
+                        "render": function (data, type, row) {
+                         
+                            return `<a href="/Admin/Servis/ServisDetay/${row.servisID}" class="btn btn-info btn-sm" style="font-size:15px"><i class="fas fa-edit"></i>  Detay</a>`;
+
+                        }
+                    }
+                ],
+                "dom": 'Bfrtip',
+                "buttons": [
+                    {
+                        extend: 'copy',
+                        text: reportModel.copyText,
+                        title: reportModel.copyTitle,
+                        className: 'dt-button'
+                    },
+                    {
+                        extend: 'excel',
+                        text: reportModel.excelText,
+                        title: reportModel.excelTitle,
+                        className: 'dt-button'
+                    },
+                    {
+                        extend: 'pdf',
+                        text: reportModel.pdfText,
+                        title: reportModel.pdfTitle,
+                        orientation: 'landscape',
+                        pageSize: 'A3',
+                        className: 'dt-button'
+                    },
+                    {
+                        extend: 'print',
+                        text: reportModel.printText,
+                        title: reportModel.printTitle,
+                        className: 'dt-button'
+                    }
+                ],
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/1.10.25/i18n/Turkish.json"
+                },
+                "pageLength": 25,
+                "lengthMenu": [[10, 25, 50, 100, -1], [10, 25, 50, 100, "Tümü"]],
+                "order": [[0, "desc"]], // Order by ServisID descending (newest first)
+                "responsive": true,
+                "processing": true,
+                "deferRender": true
+            });
+
+            // Tab click event handler
+            $('#nav-tum-tab').on('click', function (e) {
+                e.preventDefault();
+
+                // Show the tab content
+                $('.tab-pane').removeClass('show active');
+                $('#nav-tumServisler').addClass('show active');
+
+                // Update nav-link active state
+                $('.nav-link').removeClass('active');
+                $(this).addClass('active');
+
+                // Reload DataTable data
+                var table = $('#TumServislerListe').DataTable();
+                table.ajax.reload();
+            });
+        });
+
+        $(document).ready(function () {
+            init();
+            registerEvents();
+            initializeDepartmanModule();
+            initializeUrunModule();
+        });
+
+        function init() {
+            personelListesiYukle();
+            tumPersonelleriGetir();
+            tahsilatDurumTipleriYukle();
+        }
+
+        // Departman modülü başlatma
+        function initializeDepartmanModule() {
+            // Select2 ayarları - Departman
+            $('#departmanSelect').select2({
+                placeholder: "Departman Seçiniz",
+                allowClear: true,
+                width: '100%',
+                minimumResultsForSearch: 0,
+                dropdownParent: $('#modal-departmanBilgileri')
+            });
+
+            // Fix Select2 searchbox focus issue that sometimes occurs in modals
+            $(document).on('select2:open', () => {
+                document.querySelector('.select2-search__field').focus();
+            });
+
+            // Modal açıldığında müşteri departmanlarını yükle
+            $('#modal-departmanBilgileri').on('show.bs.modal', function () {
+                var musteriId = $('#musteriId').val() || musteriID;
+                $('#modalMusteriId').val(musteriId);
+                loadMusteriDepartmanlari(musteriId);
+            });
+
+            // Yeni departman ekleme
+            $('#btnYeniDepartmanEkle').click(function () {
+                if (!validateDepartmanForm()) {
+                    return;
+                }
+                
+                var musteriId = $(this).data('musteriid') || musteriID;
+                var formData = {
+                    DepartmanAdi: $('#DepartmanIsmi').val(),
+                    YetkiliKisi: $('#YetkiliKisi').val(),
+                    Telefon: $('#Telefon').val(),
+                    DahiliNo: $('#Dahili').val(),
+                    Gsm: $('#Gsm').val(),
+                    Email: $('#Email').val(),
+                    MusteriID: musteriId
+                };
+
+                $.ajax({
+                    url: '/Admin/Servis/ServiseYeniDepartmanEkle',
+                    method: 'POST',
+                    data: formData,
+                    success: function (data) {
+                        if (data.success) {
+                            let yeniDepartman = data.departman;
+                            var optionText = `Departman: ${yeniDepartman.departmanAdi} | Yetkili: ${yeniDepartman.yetkiliKisi}`;
+                            var newOption = new Option(optionText, yeniDepartman.departmanID, true, true);
+                            $('#departmanSelect').append(newOption).trigger('change');
+                            
+                            toastr.success('Departman başarıyla eklendi.');
+                            clearDepartmanForm();
+                        } else {
+                            toastr.error(data.message || 'Departman eklenirken hata oluştu.');
+                        }
+                    },
+                    error: function (xhr) {
+                        let errorMessage = 'Departman eklenirken sistem hatası oluştu.';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMessage = xhr.responseJSON.message;
+                        }
+                        toastr.error(errorMessage);
+                    }
+                });
+            });
+
+            // Departmanı servise kaydetme
+            $('#btnDepartmaniServiseKaydet').click(function () {
+                var selectedDepartmanId = $('#departmanSelect').val();
+
+                if (!selectedDepartmanId) {
+                    toastr.warning('Lütfen bir departman seçiniz.');
+                    return;
+                }
+
+                var servisId = servisID;
+
+                $.ajax({
+                    url: '/Admin/Servis/ServiseDepartmaniKaydet',
+                    type: 'POST',
+                    data: {
+                        servisId: servisId,
+                        departmanId: selectedDepartmanId
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            $('#servisDepartmanAlani').text(response.departmanAdi);
+                            toastr.success('Departman servise başarıyla atandı.');
+                            $('#modal-departmanBilgileri').modal('hide');
+
+                            // Departman detaylarını al ve inputları güncelle
+                            $.ajax({
+                                url: '/Admin/Servis/GetDepartmanDetails',
+                                type: 'GET',
+                                data: { departmanId: selectedDepartmanId },
+                                success: function (detailResponse) {
+                                    if (detailResponse.success) {
+                                        $('input[tabindex="7"]').val(detailResponse.departman.departmanAdi);
+                                        $('input[tabindex="8"]').val(detailResponse.departman.yetkiliKisi);
+                                        $('input[tabindex="9"]').val(detailResponse.departman.dahiliNo);
+                                        $('input[tabindex="10"]').val(detailResponse.departman.gsm);
+                                    } else {
+                                        toastr.warning('Departman bilgileri alınamadı: ' + detailResponse.message);
+                                    }
+                                },
+                                error: function () {
+                                    toastr.warning('Departman bilgileri alınırken bir hata oluştu.');
+                                }
+                            });
+                        } else {
+                            toastr.error(response.message || 'Departman servise atanamadı.');
+                        }
+                    },
+                    error: function (xhr) {
+                        let errorMessage = 'Departman kaydedilirken hata oluştu.';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMessage = xhr.responseJSON.message;
+                        }
+                        toastr.error(errorMessage);
+                    }
+                });
+            });
+        }
+
+        // Ürün modülü başlatma
+        function initializeUrunModule() {
+            // Select2 ayarları - Ürün
+            $('#urunSelect').select2({
+                placeholder: "Ürün Seçiniz",
+                allowClear: true,
+                width: '100%',
+                minimumResultsForSearch: 0,
+                dropdownParent: $('#modal-urunBilgileri')
+            });
+
+            // Ürün modalı açıldığında müşteri ürünlerini yükle
+            $('#modal-urunBilgileri').on('show.bs.modal', function () {
+                var musteriId = $('#modalMusteriIdUrun').val() || musteriID;
+                loadMusteriUrunleri(musteriId);
+            });
+
+            // Yeni ürün ekleme
+            $('#btnYeniUrunEkle').click(function () {
+                if (!validateUrunForm()) {
+                    return;
+                }
+
+                var musteriId = $(this).data('musteriid') || musteriID;
+                var formData = {
+                    UrunMarkasi: $('#UrunMarkasi').val(),
+                    UrunModeli: $('#UrunModeli').val(),
+                    UrunSeriNo: $('#UrunSeriNo').val(),
+                    MusteriID: musteriId
+                };
+
+                $.ajax({
+                    url: '/Admin/Servis/ServiseYeniUrunEkle',
+                    method: 'POST',
+                    data: formData,
+                    success: function (data) {
+                        if (data.success) {
+                            let yeniUrun = data.urun;
+                            var optionText = `Ürün Markası: ${yeniUrun.urunMarkasi} | Model: ${yeniUrun.urunModeli} | Seri No: ${yeniUrun.urunSeriNo}`;
+                            var newOption = new Option(optionText, yeniUrun.urunID, true, true);
+                            $('#urunSelect').append(newOption).trigger('change');
+
+                            toastr.success('Ürün başarıyla eklendi.');
+                            clearUrunForm();
+                        } else {
+                            toastr.error(data.message || 'Ürün eklenirken hata oluştu.');
+                        }
+                    },
+                    error: function (xhr) {
+                        let errorMessage = 'Ürün eklenirken sistem hatası oluştu.';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMessage = xhr.responseJSON.message;
+                        }
+                        toastr.error(errorMessage);
+                    }
+                });
+            });
+
+            // Ürünü servise kaydetme
+            $('#btnUrununServiseKaydet').click(function () {
+                var selectedUrunId = $('#urunSelect').val();
+
+                if (!selectedUrunId) {
+                    toastr.warning('Lütfen bir ürün seçiniz.');
+                    return;
+                }
+
+                var servisId = servisID;
+
+                $.ajax({
+                    url: '/Admin/Servis/ServiseYeniUrunKaydet',
+                    type: 'POST',
+                    data: {
+                        servisId: servisId,
+                        urunId: selectedUrunId
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            toastr.success('Ürün servise başarıyla atandı.');
+                            $('#modal-urunBilgileri').modal('hide');
+
+                            $.ajax({
+                                url: '/Admin/Servis/GetUrunDetails',
+                                type: 'GET',
+                                data: { urunId: selectedUrunId },
+                                success: function (detailResponse) {
+                                    if (detailResponse.success) {
+                                        $('input[tabindex="11"]').val(detailResponse.urun.urunMarkasi);
+                                        $('input[tabindex="12"]').val(detailResponse.urun.urunModeli);
+                                        $('input[tabindex="13"]').val(detailResponse.urun.urunSeriNo);
+                                    } else {
+                                        toastr.warning('Ürün bilgileri alınamadı: ' + detailResponse.message);
+                                    }
+                                },
+                                error: function () {
+                                    toastr.warning('Ürün bilgileri alınırken bir hata oluştu.');
+                                }
+                            });
+                        } else {
+                            toastr.error(response.message || 'Ürün servise atanamadı.');
+                        }
+                    },
+                    error: function (xhr) {
+                        let errorMessage = 'Ürün kaydedilirken hata oluştu.';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMessage = xhr.responseJSON.message;
+                        }
+                        toastr.error(errorMessage);
+                    }
+                });
+            });
+        }
+
+        // Müşteri departmanlarını yükleme fonksiyonu - AJAX
+        function loadMusteriDepartmanlari(musteriId) {
+            if (!musteriId) {
+                console.log('Müşteri ID bulunamadı');
+                return;
+            }
+
+            // Loading göstergesi
+            $('#departmanSelect').empty().append('<option value="">Yükleniyor...</option>');
+
+            $.ajax({
+                url: '/Admin/Servis/GetMusteriDepartmanlari',
+                method: 'GET',
+                data: { musteriId: musteriId },
+                success: function (data) {
+                    if (data.success) {
+                        // Dropdown'ı temizle ve varsayılan seçeneği ekle
+                        $('#departmanSelect').empty().append('<option value="">Seçiniz</option>');
+
+                        // Departmanları dropdown'a ekle
+                        data.departmanlar.forEach(function (departman) {
+                            var optionText = `Departman: ${departman.departmanAdi} | Yetkili: ${departman.yetkiliKisi}`;
+                            $('#departmanSelect').append(new Option(optionText, departman.departmanID));
+                        });
+
+                        // Serviste mevcut departman varsa seç
+                        var mevcutDepartmanId = @(Model.DepartmanID ?? 0);
+                        if (mevcutDepartmanId > 0) {
+                            $('#departmanSelect').val(mevcutDepartmanId).trigger('change');
+                        }
+
+                        console.log(`${data.departmanlar.length} departman yüklendi`);
+                    } else {
+                        $('#departmanSelect').empty().append('<option value="">Departman bulunamadı</option>');
+                        toastr.error(data.message || 'Departmanlar yüklenirken hata oluştu.');
+                    }
+                },
+                error: function (xhr, status, error) {
+                    $('#departmanSelect').empty().append('<option value="">Yükleme hatası</option>');
+                    console.error('Departman yükleme hatası:', error);
+                    toastr.error('Departmanlar yüklenirken sistem hatası oluştu.');
+                }
+            });
+        }
+
+        // Müşteri ürünlerini yükleme fonksiyonu - AJAX
+        function loadMusteriUrunleri(musteriId) {
+            if (!musteriId) {
+                console.log('Müşteri ID bulunamadı');
+                return;
+            }
+
+            // Loading göstergesi
+            $('#urunSelect').empty().append('<option value="">Yükleniyor...</option>');
+
+            $.ajax({
+                url: '/Admin/Servis/GetMusteriUrunleri',
+                method: 'GET',
+                data: { musteriId: musteriId },
+                success: function (data) {
+                    if (data.success) {
+                        $('#urunSelect').empty().append('<option value="">Seçiniz</option>');
+
+                        data.urunler.forEach(function (urun) {
+                            var optionText = `Ürün Markası: ${urun.urunMarkasi} | Model: ${urun.urunModeli} | Seri No: ${urun.urunSeriNo}`;
+                            $('#urunSelect').append(new Option(optionText, urun.urunID));
+                        });
+
+                        var mevcutUrunId = @(Model.UrunID ?? 0);
+                        if (mevcutUrunId > 0) {
+                            $('#urunSelect').val(mevcutUrunId).trigger('change');
+                        }
+
+                        console.log(`${data.urunler.length} ürün yüklendi`);
+                    } else {
+                        $('#urunSelect').empty().append('<option value="">Ürün bulunamadı</option>');
+                        toastr.error(data.message || 'Ürünler yüklenirken hata oluştu.');
+                    }
+                },
+                error: function (xhr, status, error) {
+                    $('#urunSelect').empty().append('<option value="">Yükleme hatası</option>');
+                    console.error('Ürün yükleme hatası:', error);
+                    toastr.error('Ürünler yüklenirken sistem hatası oluştu.');
+                }
+            });
+        }
+
+        // Form validasyon fonksiyonları
+        function validateDepartmanForm() {
+            let isValid = true;
+            $('.validation-error').remove();
+
+            const fields = [
+                { id: '#DepartmanIsmi', name: 'Departman Adı' },
+                { id: '#YetkiliKisi', name: 'Yetkili Kişi' },
+                { id: '#Gsm', name: 'GSM' }
+            ];
+
+            fields.forEach(f => {
+                if ($(f.id).val().trim() === '') {
+                    isValid = false;
+                    $(f.id).after(`<span class="validation-error" style="color: red; font-size: 0.9em;">${f.name} zorunludur.</span>`);
+                }
+            });
+
+            return isValid;
+        }
+
+        function validateUrunForm() {
+            let isValid = true;
+            $('.validation-error-urun').remove();
+
+            const fields = [
+                { id: '#UrunMarkasi', name: 'Ürün Markası' },
+                { id: '#UrunModeli', name: 'Ürün Modeli' },
+                { id: '#UrunSeriNo', name: 'Ürün Seri No' }
+            ];
+
+            fields.forEach(f => {
+                if ($(f.id).val().trim() === '') {
+                    isValid = false;
+                    $(f.id).after(`<span class="validation-error-urun" style="color: red; font-size: 0.9em;">${f.name} zorunludur.</span>`);
+                }
+            });
+
+            return isValid;
+        }
+
+        // Form temizleme fonksiyonları
+        function clearDepartmanForm() {
+            $('#DepartmanIsmi').val('');
+            $('#YetkiliKisi').val('');
+            $('#Telefon').val('');
+            $('#Dahili').val('');
+            $('#Gsm').val('');
+            $('#Email').val('');
+            $('.validation-error').remove();
+        }
+
+        function clearUrunForm() {
+            $('#UrunMarkasi').val('');
+            $('#UrunModeli').val('');
+            $('#UrunSeriNo').val('');
+            $('.validation-error-urun').remove();
+        }
+
+        function registerEvents() {
+            // Tab değişiminde ücretlendirme tabına gelindiğinde reload yap
+            var ucretlendirmeTableInitialized = false;
+
+            $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+                var target = $(e.target).attr("href");
+                if (target === '#nav-servisUcretlendirmeleri') {
+                    if (!ucretlendirmeTableInitialized) {
+                        initUcretlendirmeTable();
+                        ucretlendirmeTableInitialized = true;
+                    } else {
+                        $('#sevisUcretlendirme').DataTable().ajax.reload();
+                    }
+                }
+            });
+
+            $('#tahsilatForm').submit(function (e) {
+                e.preventDefault();
+
+                const tahsilatAciklama = $('#tahsilatAciklama').val().trim();
+                const tahsilatDurumID = $('#tahsilatDurumu').val();
+                const servisID = $('#servisID').val(); // servisID'nin form içinde bir input olarak geldiğini varsaydım.
+
+                if (!tahsilatDurumID) {
+                    Swal.fire('Uyarı', 'Lütfen Tahsilat Durumu seçiniz!', 'warning');
+                    return;
+                }
+
+                if (!servisID) {
+                    Swal.fire('Uyarı', 'Servis bilgisi bulunamadı!', 'warning');
+                    return;
+                }
+
+                // Butonu disable et (opsiyonel ama kullanıcı deneyimi için faydalıdır)
+                const submitButton = $(this).find('button[type="submit"]');
+                submitButton.prop('disabled', true).text('Kaydediliyor...');
+                
+                $.ajax({
+                    url: '/Admin/Servis/AddTahsilat',
+                    method: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        TahsilatAciklamasi: tahsilatAciklama,
+                        TahsilatDurumID: tahsilatDurumID,
+                        ServisID: servisID
+                    }),
+                    success: function (response) {
+                        if (response.success) {
+                            Swal.fire('Başarılı', response.message, 'success');
+                            $('#tahsilatAciklama').val('');
+                            $('#tahsilatDurumu').val('');
+                        } else {
+                            Swal.fire('Hata', response.message, 'error');
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        Swal.fire('Hata', 'İşlem sırasında bir hata oluştu. Lütfen tekrar deneyiniz.', 'error');
+                        console.error('AJAX Error:', error);
+                    },
+                    complete: function () {
+                        // Butonu eski haline getir
+                        submitButton.prop('disabled', false).text('Kaydet');
+                    }
+                });
+            });
+
+         
+            // Ücretlendirme modal açıldığında dropdown verileri yükle
+            $('#modal-Ucret').on('show.bs.modal', function () {
+                if (!dataLoaded && !loadingData) {
+                    loadDropdownData();
+                }
+            });
+
+         
+            // Personel ekleme
+            $('#personelEkleForm').submit(function (e) {
+                e.preventDefault();
+                addIslemYapanPersonel();
+            });
+
+            // Personel silme
+            $(document).on('click', '.btnSil', function (e) {
+                e.preventDefault();
+                var personelId = $(this).data('id');
+                deleteIslemYapanPersonel(personelId);
+            });
+        }
+
+        $(document).ready(function () {
+            var servisId = $('#servisID').val();
+            $('#sevisUcretlendirme').DataTable({
+                responsive: true,
+                "ajax": {
+                    "url": "/Admin/Servis/GetUcretlendirmeList",
+                    "type": "GET",
+                    "data": { "servisId": servisId },
+                    "dataSrc": "data"
+                },
+                "columns": [
+
+                    {
+                        "data": "ucretlendirmeID",
+                        "render": function (data, type, row) {
+                            return `<span class="badge bg-danger text-white" style="font-size: 13px;">${data}</span>`;
+                        }
+                    },
+                    { "data": "urunTipAdi" },
+                    { "data": "urunTanimi" },
+                    { "data": "urunModeli" },
+                    { "data": "urunSeriNo" },
+                    { "data": "alisFiyati" },
+                    // { "data": "alisParaTipiAdi" },
+                    // { "data": "alisKdvTipAdi" },
+                    { "data": "satisFiyati" },
+                    // { "data": "satisParaTipAdi" },
+                    // { "data": "satisKdvTipAdi" },
+                    // { "data": "servisRaporundaGizle" },
+                    {
+                        "data": null,
+                        "render": function (data, type, row) {
+                            return `
+                                                <div class="btn-group" role="group">
+
+                                                            <button class="btn btn-info btn-sm " onclick="editUcretlendirme(${data.ucretlendirmeID})">
+                                <i class="fas fa-edit"></i> Güncelle
+                            </button>
+                                                    <button class="btn btn-danger btn-sm me-5" onclick="deleteUcretlendirme(${data.ucretlendirmeID})">
+                                                        <i class="fas fa-trash"></i> Sil
+                                                    </button>
+                                                </div>
+                                            `;
+                        },
+                        "orderable": false,
+                        "searchable": false
+                    }
+                ],
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/1.10.21/i18n/Turkish.json"
+                }
+            });
+        });
+
+        function loadDropdownData() {
+            loadingData = true;
+            $.ajax({
+                url: '/Admin/Servis/GetUcretlendirmeData',
+                type: 'GET',
+                dataType: 'json',
+                success: function (data) {
+                    populateDropdown('#IDUrunTipi', data.urunTipler);
+                    populateDropdown('#IDParaAlis', data.paraTipler);
+                    populateDropdown('#IDParaSatis', data.paraTipler);
+                    populateDropdown('#IDKdvAlis', data.kdvTipler);
+                    populateDropdown('#IDKdvSatis', data.kdvTipler);
+
+                    dataLoaded = true;
+                    loadingData = false;
+                },
+                error: function () {
+                    loadingData = false;
+                    Swal.fire('Hata', 'Dropdown verileri yüklenemedi.', 'error');
+                }
+            });
+        }
+
+        function populateDropdown(selector, items) {
+            var dropdown = $(selector).empty().append('<option value="">Seçiniz</option>');
+            $.each(items, function (i, item) {
+                dropdown.append($('<option></option>').val(item.id).text(item.text));
+            });
+        }
+
+        function personelListesiYukle() {
+            $.get(`/Admin/Servis/GetIslemYapanPersoneller/${servisID}`, function (data) {
+                const list = $('#personelListesi').empty();
+                if (data.length === 0) {
+                    list.append('<li class="list-group-item">Henüz personel eklenmedi.</li>');
+                } else {
+                    data.forEach(item => {
+                        list.append(`
+                                                <li id="personel-${item.id}" class="list-group-item d-flex justify-content-between align-items-center">
+                                                    ${item.personelAdi}
+                                                    <button class="btn btn-sm btn-danger btnSil" data-id="${item.id}">
+                                                        <i class="fas fa-trash-alt"></i>
+                                                    </button>
+                                                </li>
+                                            `);
+                    });
+                }
+            });
+        }
+        function addIslemYapanPersonel() {
+            var personelId = $('#islemYapanPersonelID').val();
+            if (!personelId) {
+                Swal.fire('Uyarı', 'Lütfen bir personel seçiniz!', 'warning');
+                return;
+            }
+
+            $.post('/Admin/Servis/EkleIslemYapanPersonel', { ServisID: servisID, islemYapanPersonelID: personelId }, function (response) {
+                if (response.success) {
+                    $('#modal-IslemYapan').modal('hide');
+                    personelListesiYukle();
+                    Swal.fire('Başarılı', 'Personel eklendi.', 'success');
+                } else {
+                    Swal.fire('Hata', response.message ?? 'Ekleme başarısız!', 'error');
+                }
+            });
+        }
+
+        function deleteIslemYapanPersonel(personelId) {
+            Swal.fire({
+                title: 'Emin misiniz?',
+                text: "Bu işlem yapan personel listeden silinecek!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Evet, Sil',
+                cancelButtonText: 'Vazgeç',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.post('/Admin/Servis/SilIslemYapanPersonel', { id: personelId }, function (response) {
+                        if (response.success) {
+                            toastr.success('Personel başarıyla silindi.', 'Başarılı');
+                            personelListesiYukle();
+                        } else {
+                            toastr.error(response.message || 'Silme başarısız.', 'Hata');
+                        }
+                    }).fail(() => {
+                        toastr.error('Silme işlemi sırasında bir hata oluştu.', 'Hata');
+                    });
+                }
+            });
+        }
+
+        function tumPersonelleriGetir() {
+            $.get('/Admin/Servis/GetTumPersoneller', function (data) {
+                const select = $('#islemYapanPersonelID').empty().append('<option value="">-- Seçiniz --</option>');
+                data.forEach(item => {
+                    select.append(`<option value="${item.id}">${item.adsoyad}</option>`);
+                });
+            });
+        }
+
+        function tahsilatDurumTipleriYukle() {
+            $.ajax({
+                url: '/Admin/Servis/GetTahsilatDurumTipleri',
+                type: 'GET',
+                dataType: 'json',
+                success: function (data) {
+                    var tahsilatDurumuDropdown = $('#tahsilatDurumu').empty().append('<option value="">-- Seçiniz --</option>');
+                    $.each(data, function (i, item) {
+                        tahsilatDurumuDropdown.append($('<option></option>').val(item.id).text(item.text));
+                    });
+                },
+                error: function () {
+                    toastr.error('Tahsilat durum tipleri yüklenemedi.', 'Hata');
+                }
+            });
+        }
+
+        function urunleriYukle() {
+            $.get(`/Admin/Servis/GetServisUrunleri/${servisID}`, function (data) {
+                const select = $('#IDServisUrunleri').empty().append('<option value="">-- Seçiniz --</option>');
+                data.forEach(item => {
+                    select.append(`<option value="${item.id}">Ürün Markası: ${item.urunMarkasi} - Ürün Modeli: ${item.urunModeli} - Ürün Seri No: ${item.urunSeriNo}</option>`);
+
+                });
+            });
+        }
+
+        // Ücretlendirme güncelleme fonksiyonu
+        function editUcretlendirme(ucretlendirmeID) {
+            // Önce modalı sıfırlayalım
+            resetModal();
+
+            // AJAX ile ücretlendirme verilerini çekelim
+            $.ajax({
+                url: "/Admin/Servis/GetUcretlendirmeById",
+                type: "GET",
+                data: { id: ucretlendirmeID },
+                success: function (response) {
+                    if (response.success) {
+                        var data = response.data;
+
+                        // Hidden field ekleyelim (güncelleme için ID'yi saklayacağız)
+                        if ($("#UcretlendirmeID").length === 0) {
+                            $("#ServisID").after('<input type="hidden" id="UcretlendirmeID" value="' + ucretlendirmeID + '" />');
+                        } else {
+                            $("#UcretlendirmeID").val(ucretlendirmeID);
+                        }
+
+                        // Modal alanlarını doldur
+                        $("#IDUrunTipi").val(data.urunTipID);
+                        $("#IDUrunAdi").val(data.urunTanimi);
+                        $("#IDUrunModeli").val(data.urunModeli);
+                        $("#IDUrunSeriNo").val(data.urunSeriNo);
+                        $("#IDAlisFiyat").val(data.alisFiyati);
+                        $("#IDParaAlis").val(data.alisParaTipID);
+                        $("#IDKdvAlis").val(data.alisKdvTipID);
+                        $("#IDSatisFiyat").val(data.satisFiyati);
+                        $("#IDParaSatis").val(data.satisParaTipID);
+                        $("#IDKdvSatis").val(data.satisKdvTipID);
+                        $("#IDUcretGizle").prop('checked', data.servisRaporundaGizle);
+
+                        // Kaydet butonunu gizle, Güncelle butonunu göster
+                        $("#IDYeniUrunKaydet").hide();
+                        $("#IDYeniUrunGüncelle").show();
+
+                        // Modalı göster
+                        $("#modal-Ucret").modal('show');
+                    } else {
+                        toastr.error("Ücretlendirme bilgileri yüklenemedi!");
+                    }
+                },
+                error: function () {
+                    toastr.error("Sunucu hatası! Ücretlendirme bilgileri yüklenemedi.");
+                }
+            });
+        }
+
+        // Güncelleme işlemi tamamlandığında
+        $(document).ready(function () {
+            // Modal açıldığında varsayılan olarak kaydet butonu görünsün, güncelle butonu gizlensin
+            $("#modal-Ucret").on('show.bs.modal', function () {
+                if (!$("#UcretlendirmeID").val()) {
+                    $("#IDYeniUrunKaydet").show();
+                    $("#IDYeniUrunGüncelle").hide();
+                }
+            });
+
+            // Güncelleme işlemi
+            $("#IDYeniUrunGüncelle").click(function () {
+                var ucretlendirmeID = $("#UcretlendirmeID").val();
+                var servisID = $("#ServisID").val();
+
+                // Form verilerinin geçerliliğini kontrol et
+                if (!validateForm()) {
+                    return false;
+                }
+
+                var ucretlendirmeData = {
+                    UcretlendirmeID: ucretlendirmeID,
+                    ServisID: servisID,
+                    UrunTipID: $("#IDUrunTipi").val(),
+                    UrunTanimi: $("#IDUrunAdi").val(),
+                    UrunModeli: $("#IDUrunModeli").val(),
+                    UrunSeriNo: $("#IDUrunSeriNo").val(),
+                    AlisFiyati: $("#IDAlisFiyat").val(),
+                    AlisParaTipID: $("#IDParaAlis").val(),
+                    AlisKdvTipID: $("#IDKdvAlis").val(),
+                    SatisFiyati: $("#IDSatisFiyat").val(),
+                    SatisParaTipID: $("#IDParaSatis").val(),
+                    SatisKdvTipID: $("#IDKdvSatis").val(),
+                    ServisRaporundaGizle: $("#IDUcretGizle").is(":checked")
+                };
+
+                $.ajax({
+                    url: "/Admin/Servis/UpdateUcretlendirme",
+                    type: "POST",
+                    data: ucretlendirmeData,
+                    success: function (response) {
+                        if (response.success) {
+                            // Güncelleme başarılı ise modalı kapat
+                            $("#modal-Ucret").modal('hide');
+
+                            // DataTable'ı yenile
+                            $('#sevisUcretlendirme').DataTable().ajax.reload();
+
+                            // Başarılı mesajı göster
+                            toastr.success("Ücretlendirme başarıyla güncellendi!");
+
+                            // Modalı sıfırla
+                            resetModal();
+                        } else {
+                            toastr.error(response.message || "Güncelleme işlemi başarısız!");
+                        }
+                    },
+                    error: function () {
+                        toastr.error("Sunucu hatası! Güncelleme işlemi gerçekleştirilemedi.");
+                    }
+                });
+            });
+
+            // Modal kapatıldığında resetle
+            $("#modal-Ucret").on('hidden.bs.modal', function () {
+                resetModal();
+            });
+        });
+
+        // Modal içeriğini sıfırla
+        function resetModal() {
+            // Form elemanlarını temizle
+            $("#UcretlendirmeID").remove();
+            $("#IDUrunTipi").val('');
+            $("#IDUrunAdi").val('');
+            $("#IDUrunModeli").val('');
+            $("#IDUrunSeriNo").val('');
+            $("#IDAlisFiyat").val('');
+            $("#IDParaAlis").val('');
+            $("#IDKdvAlis").val('');
+            $("#IDSatisFiyat").val('');
+            $("#IDParaSatis").val('');
+            $("#IDKdvSatis").val('');
+            $("#IDUcretGizle").prop('checked', false);
+
+            // Kaydet butonunu göster, Güncelle butonunu gizle
+            $("#IDYeniUrunKaydet").show();
+            $("#IDYeniUrunGüncelle").hide();
+        }
+
+        // Silme işlemi için fonksiyon
+        function deleteUcretlendirme(ucretlendirmeID) {
+            if (confirm("Bu ücretlendirme kaydını silmek istediğinize emin misiniz?")) {
+                $.ajax({
+                    url: "/Admin/Servis/DeleteUcretlendirme",
+                    type: "POST",
+                    data: { id: ucretlendirmeID },
+                    success: function (response) {
+                        if (response.success) {
+                            // DataTable'ı yenile
+                            $('#sevisUcretlendirme').DataTable().ajax.reload();
+
+                            // Başarılı mesajı göster
+                            toastr.success("Ücretlendirme başarıyla silindi!");
+                        } else {
+                            toastr.error(response.message || "Silme işlemi başarısız!");
+                        }
+                    },
+                    error: function () {
+                        toastr.error("Sunucu hatası! Silme işlemi gerçekleştirilemedi.");
+                    }
+                });
+            }
+        }
+
+        // Sayfa yüklendiğinde dropdown listeleri doldur
+        $(document).ready(function () {
+        
+            loadDropdownData();
+            // Kaydet butonu için event handler
+            $("#IDYeniUrunKaydet").click(function () {
+                // Form verilerinin geçerliliğini kontrol et
+                if (!validateForm()) {
+                    return false;
+                }
+
+                var servisID = $("#ServisID").val();
+
+                var ucretlendirmeData = {
+                    ServisID: servisID,
+                    UrunTipID: $("#IDUrunTipi").val(),
+                    UrunTanimi: $("#IDUrunAdi").val(),
+                    UrunModeli: $("#IDUrunModeli").val(),
+                    UrunSeriNo: $("#IDUrunSeriNo").val(),
+                    AlisFiyati: $("#IDAlisFiyat").val(),
+                    AlisParaTipID: $("#IDParaAlis").val(),
+                    AlisKdvTipID: $("#IDKdvAlis").val(),
+                    SatisFiyati: $("#IDSatisFiyat").val(),
+                    SatisParaTipID: $("#IDParaSatis").val(),
+                    SatisKdvTipID: $("#IDKdvSatis").val(),
+                    ServisRaporundaGizle: $("#IDUcretGizle").is(":checked")
+                };
+
+                $.ajax({
+                    url: "/Admin/Servis/AddUcretlendirme",
+                    type: "POST",
+                 
+                    data: ucretlendirmeData,
+                    success: function (response) {
+                        if (response.success) {
+                            // Kayıt başarılı ise modalı kapat
+                            $("#modal-Ucret").modal('hide');
+
+                            // DataTable'ı yenile
+                            $('#sevisUcretlendirme').DataTable().ajax.reload();
+
+                            // Başarılı mesajı göster
+                            toastr.success("Ücretlendirme başarıyla eklendi!");
+
+                            // Modalı sıfırla
+                            resetModal();
+                        } else {
+                            toastr.error(response.message || "Kayıt işlemi başarısız!");
+                        }
+                    },
+                    error: function () {
+                        toastr.error("Sunucu hatası! Kayıt işlemi gerçekleştirilemedi.");
+                    }
+                });
+            });
+
+            // Diğer event handler'lar
+        });
+
+        // Form validasyonu cretlendiirme
+        function validateForm() {
+            var isValid = true;
+            var errorMessage = "";
+
+            // Ürün Tanımı zorunlu
+            if (!$("#IDUrunAdi").val()) {
+                errorMessage += "Ürün Tanımı girilmelidir.<br>";
+                isValid = false;
+            }
+
+            // Ürün Tipi zorunlu
+            if (!$("#IDUrunTipi").val()) {
+                errorMessage += "Ürün adı seçilmelidir1.<br>";
+                isValid = false;
+            }
+
+            var satisFiyat = $("#IDSatisFiyat").val().trim();
+            if (satisFiyat !== "" && !$.isNumeric(satisFiyat)) {
+                errorMessage += "• Satış Fiyatı sayısal bir değer olmalıdır.\n";
+                isValid = false;
+            }
+            else if (satisFiyat !== "") {
+                $("#IDSatisFiyat").val(parseFloat(satisFiyat).toFixed(2));
+            }
+            var alisFiyat = $("#IDAlisFiyat").val().trim();
+
+            if (alisFiyat !== "" && !$.isNumeric(alisFiyat)) {
+                errorMessage += "• Alış fiyatı sayısal bir değer girilmelidir.\n";
+                isValid = false;
+            }
+            else if (satisFiyat !== "") {
+                $("#IDSatisFiyat").val(parseFloat(satisFiyat).toFixed(2));
+            }
+            // Satış Para Tipi seçili olmalı
+            if ($("#IDSatisFiyat").val() && !$("#IDParaSatis").val()) {
+                errorMessage += "Satış para birimi seçilmelidir.<br>";
+                isValid = false;
+            }
+
+            if (!isValid) {
+                toastr.error(errorMessage);
+            }
+
+            return isValid;
+        }
+
+        $(document).ready(function () {
+            // Servis ID'sini URL'den alma
+            var servisId = getServisIdFromUrl();
+
+            // Sayfa yüklendiğinde servis aşamalarını yükle
+            loadServisAsamalari();
+
+            // "Servis Aşamaları" sekmesine tıklandığında aşamaları yükle
+            $("#nav-profile-tab").click(function () {
+                loadServisAsamalari();
+            });
+
+            // Aşama kaydetme/güncelleme butonu tıklaması
+            $("#btnAsamaKaydet").click(function () {
+                saveAsama();
+            });
+
+            // Modalı temizleme - Modal her açıldığında
+            $('#modal-Asama').on('show.bs.modal', function () {
+                clearAsamaModal();
+            });
+
+        });
+
+        // URL'den Servis ID'sini çıkarma
+        function getServisIdFromUrl() {
+            // URL'den son kısmı al (örn: /Admin/Servis/ServisDetay/2 -> 2)
+            var pathArray = window.location.pathname.split('/');
+            return pathArray[pathArray.length - 1];
+        }
+
+        // Servis aşamalarını yükleme
+        function loadServisAsamalari() {
+            var servisId = getServisIdFromUrl();
+
+            $.ajax({
+                url: '/Admin/Asama/GetServisAsamalari',
+                type: 'GET',
+                data: { servisId: servisId },
+                success: function (result) {
+                    // Aşama listesini güncelle
+                    $("#nav-servisAsamalari .card-body").html(result);
+                },
+                error: function (err) {
+                    toastr.error("Servis aşamaları yüklenirken bir hata oluştu.", "Hata");
+                    console.error(err);
+                }
+            });
+        }
+
+        // Aşama kaydet/güncelle
+        function saveAsama() {
+            var asamaId = $("#asamaIdHidden").val();
+            var servisId = getServisIdFromUrl();
+            var asamaAciklama = $("#Index_tbYeniServisAsamasi").val();
+            var gizle = $("#Index_cbYeniAsamaGizle").is(":checked");
+
+            // Boş alan kontrolü
+            if (!asamaAciklama) {
+                toastr.warning("Lütfen aşama açıklaması giriniz.", "Uyarı");
+                return;
+            }
+
+            // Yeni aşama mı yoksa güncelleme mi?
+            var url = asamaId ? '/Admin/Asama/UpdateAsama' : '/Admin/Asama/AddAsama';
+            var data = asamaId
+                ? { asamaId: asamaId, asamaAciklama: asamaAciklama, gizle: gizle }
+                : { servisId: servisId, asamaAciklama: asamaAciklama, gizle: gizle };
+
+            $.ajax({
+                url: url,
+                type: 'POST',
+                data: data,
+                success: function (result) {
+                    if (result.success) {
+                        // İşlem başarılı
+                        toastr.success(asamaId ? "Aşama başarıyla güncellendi." : "Yeni aşama başarıyla eklendi.", "Başarılı");
+
+                        // Modalı kapat
+                        $('#modal-Asama').modal('hide');
+
+                        // Aşama listesini yenile
+                        loadServisAsamalari();
+                    }
+                },
+                error: function (err) {
+                    toastr.error("İşlem sırasında bir hata oluştu.", "Hata");
+                    console.error(err);
+                }
+            });
+        }
+
+        // Aşama modalını temizle
+        function clearAsamaModal() {
+            $("#asamaIdHidden").val("");
+            $("#Index_tbYeniServisAsamasi").val("");
+            $("#Index_cbYeniAsamaGizle").prop("checked", false);
+        }
+
+        // Aşama düzenleme
+        function editAsama(asamaId, asamaAciklama, gizle) {
+            // Modalı aç
+            $('#modal-Asama').modal('show');
+
+            // Modal değerlerini doldur
+            $("#asamaIdHidden").val(asamaId);
+            $("#Index_tbYeniServisAsamasi").val(asamaAciklama);
+            $("#Index_cbYeniAsamaGizle").prop("checked", gizle);
+        }
+
+        // Aşama silme
+        function deleteAsama(asamaId) {
+            if (confirm("Bu aşamayı silmek istediğinize emin misiniz?")) {
+                $.ajax({
+                    url: '/Admin/Asama/DeleteAsama',
+                    type: 'POST',
+                    data: { asamaId: asamaId },
+                    success: function (result) {
+                        if (result.success) {
+                            toastr.success("Aşama başarıyla silindi.", "Başarılı");
+
+                            // Aşama listesini yenile
+                            loadServisAsamalari();
+                        }
+                    },
+                    error: function (err) {
+                        toastr.error("Silme işlemi sırasında bir hata oluştu.", "Hata");
+                        console.error(err);
+                    }
+                });
+            }
+        }
+
+
+  </script>
+}

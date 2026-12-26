@@ -1,0 +1,683 @@
+﻿
+
+.my-partial-scope .content .container-fluid {
+    padding: 2px;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.my-partial-scope .card {
+    margin: 0 0 10px 0;
+    border: 1px solid #dee2e6;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    width: 100%;
+}
+
+.my-partial-scope .card-body {
+    padding: 10px;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.my-partial-scope .card-header {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 8px 8px 0 0 !important;
+}
+
+.my-partial-scope .dataTables_wrapper {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden !important;
+}
+
+.my-partial-scope #TumServislerListesi {
+    width: 100% !important;
+    table-layout: fixed !important;
+    margin: 0 !important;
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.my-partial-scope #TumServislerListesi_wrapper {
+    width: 100% !important;
+    overflow-x: hidden !important;
+}
+
+.my-partial-scope #TumServislerListesi thead th {
+    background-color: #bebebe !important;
+    color: black !important;
+    text-align: center;
+    vertical-align: middle;
+    font-weight: bold;
+    border: 1px solid #dee2e6;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow: hidden;
+    padding: 10px 8px;
+    font-size: 14px;
+}
+
+    /* İlk sütun özel renk */
+    .my-partial-scope #TumServislerListesi thead th:first-child {
+        background-color: red !important;
+        color: white !important;
+    }
+
+.my-partial-scope #TumServislerListesi tbody td {
+    text-align: center;
+    vertical-align: middle;
+    border: 1px solid #dee2e6;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow: hidden;
+    padding: 8px 6px;
+    font-size: 14px;
+}
+
+/* SÜTUN GENİŞLİK DAĞILIMI - DESKTOP */
+.my-partial-scope #TumServislerListesi th:nth-child(1),
+.my-partial-scope #TumServislerListesi td:nth-child(1) {
+    width: 8% !important;
+    min-width: 60px;
+}
+
+.my-partial-scope #TumServislerListesi th:nth-child(2),
+.my-partial-scope #TumServislerListesi td:nth-child(2) {
+    width: 15% !important;
+    min-width: 100px;
+}
+
+.my-partial-scope #TumServislerListesi th:nth-child(3),
+.my-partial-scope #TumServislerListesi td:nth-child(3) {
+    width: 15% !important;
+    min-width: 100px;
+}
+
+.my-partial-scope #TumServislerListesi th:nth-child(4),
+.my-partial-scope #TumServislerListesi td:nth-child(4) {
+    width: 12% !important;
+    min-width: 90px;
+}
+
+.my-partial-scope #TumServislerListesi th:nth-child(5),
+.my-partial-scope #TumServislerListesi td:nth-child(5) {
+    width: 12% !important;
+    min-width: 90px;
+}
+
+.my-partial-scope #TumServislerListesi th:nth-child(6),
+.my-partial-scope #TumServislerListesi td:nth-child(6) {
+    width: 12% !important;
+    min-width: 90px;
+}
+
+.my-partial-scope #TumServislerListesi th:nth-child(7),
+.my-partial-scope #TumServislerListesi td:nth-child(7) {
+    width: 15% !important;
+    min-width: 100px;
+}
+
+.my-partial-scope #TumServislerListesi th:nth-child(8),
+.my-partial-scope #TumServislerListesi td:nth-child(8) {
+    width: 11% !important;
+    min-width: 80px;
+}
+
+.my-partial-scope .badge-servis-no {
+    background-color: #dc3545;
+    color: white;
+    font-size: 16px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    display: inline-block;
+    word-break: break-all;
+}
+
+.my-partial-scope .badge-tarih {
+    background-color: #343a40;
+    color: white;
+    font-size: 13px;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    display: inline-block;
+    word-break: break-all;
+}
+
+.my-partial-scope .badge-personel {
+    background-color: #28a745;
+    color: white;
+    font-size: 15px;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    display: inline-block;
+    word-break: break-all;
+}
+
+/* SERVİS DURUM STİLLERİ - RESPONSIVE */
+.my-partial-scope .servis-durumu {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+    min-width: 100px;
+    word-break: break-word;
+}
+
+.my-partial-scope .durum-Bildirilen {
+    background-color: #dc3545;
+    color: white;
+}
+
+.my-partial-scope .durum-Garantide {
+    background-color: #28a745;
+    color: white;
+}
+
+.my-partial-scope .durum-GarantiyeGidecek {
+    background-color: #fd7e14;
+    color: white;
+}
+
+.my-partial-scope .durum-Tamalandı, .my-partial-scope .durum-Hazır {
+    background-color: #007bff;
+    color: white;
+}
+
+.my-partial-scope .durum-DevamEdiyor, .my-partial-scope .durum-İşlemde {
+    background-color: #6f42c1;
+    color: white;
+}
+
+.my-partial-scope .durum-OnayBekleyen {
+    background-color: #b8860b;
+    color: white;
+}
+
+.my-partial-scope .durum-ParçaBekleyen {
+    background-color: #a0522d;
+    color: white;
+}
+
+.my-partial-scope .durum-TeslimEdildi {
+    background-color: #dc143c;
+    color: white;
+}
+
+.my-partial-scope .durum-UzaktanYardım {
+    background-color: #6c757d;
+    color: white;
+}
+
+.my-partial-scope .durum-Yerindeservis {
+    background-color: #006400;
+    color: white;
+}
+
+.my-partial-scope .durum-default {
+    background-color: #6c757d;
+    color: white;
+}
+
+.my-partial-scope .btn-detay {
+    background-color: #17a2b8;
+    border-color: #17a2b8;
+    color: white;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+    .my-partial-scope .btn-detay:hover {
+        background-color: #138496;
+        border-color: #117a8b;
+        color: white;
+    }
+
+.my-partial-scope .dt-button {
+    background-color: #bebebe !important;
+    color: black !important;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+    margin: 2px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+    .my-partial-scope .dt-button:hover {
+        background-color: #a0a0a0 !important;
+        color: black !important;
+    }
+
+.my-partial-scope .dt-buttons {
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.my-partial-scope .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background-color: #007bff !important;
+    color: white !important;
+    border: 1px solid #007bff !important;
+    border-radius: 4px;
+}
+
+.my-partial-scope .dataTables_wrapper .dataTables_paginate .paginate_button {
+    background-color: white !important;
+    color: #007bff !important;
+    border: 1px solid #007bff !important;
+    border-radius: 4px;
+    margin: 2px;
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+    .my-partial-scope .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+        background-color: #007bff !important;
+        color: white !important;
+    }
+
+.my-partial-scope .dataTables_length,
+.my-partial-scope .dataTables_filter,
+.my-partial-scope .dataTables_info,
+.my-partial-scope .dataTables_paginate {
+    font-size: 12px;
+}
+
+    .my-partial-scope .dataTables_length select {
+        padding: 4px 8px;
+        border-radius: 4px;
+        border: 1px solid #ced4da;
+        font-size: 14px;
+    }
+
+    .my-partial-scope .dataTables_filter input {
+        padding: 4px 8px;
+        border-radius: 4px;
+        border: 1px solid #ced4da;
+        margin-left: 5px;
+        font-size: 14px;
+    }
+
+.my-partial-scope #TumServislerListesi tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+.my-partial-scope #TumServislerListesi tbody tr:hover {
+    background-color: #e9ecef !important;
+}
+
+.my-partial-scope .form-group {
+    margin-bottom: 15px;
+}
+
+.my-partial-scope .form-control {
+    font-size: 14px;
+    padding: 8px 12px;
+}
+
+.my-partial-scope .btn {
+    font-size: 14px;
+    padding: 8px 16px;
+}
+
+.my-partial-scope .table-responsive-custom {
+    width: 100%;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ARAMA KUTUSU KONUMU - SAĞ ÜSTTE KALSIN */
+.my-partial-scope .dataTables_filter {
+    text-align: right !important;
+    float: right !important;
+}
+
+/* DROPDOWN SOL ALTTA KALSIN */
+.my-partial-scope .dataTables_length {
+    text-align: left !important;
+    float: left !important;
+}
+
+/* MOBİL RESPONSIVE AYARLARI */
+@media (max-width: 768px) {
+    .my-partial-scope .content .container-fluid {
+        padding: 1px;
+    }
+
+    .my-partial-scope .card-body {
+        padding: 8px;
+    }
+
+    .my-partial-scope .card-header {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    .my-partial-scope #TumServislerListesi thead th {
+        font-size: 11px;
+        padding: 6px 2px;
+    }
+
+    .my-partial-scope #TumServislerListesi tbody td {
+        font-size: 10px;
+        padding: 4px 2px;
+    }
+
+    .my-partial-scope .badge-servis-no {
+        font-size: 10px !important;
+        padding: 3px 5px !important;
+    }
+
+    .my-partial-scope .badge-tarih {
+        font-size: 9px !important;
+        padding: 3px 5px !important;
+    }
+
+    .my-partial-scope .badge-personel {
+        font-size: 10px !important;
+        padding: 3px 5px !important;
+    }
+
+    .my-partial-scope .servis-durumu {
+        font-size: 9px;
+        padding: 3px 6px;
+        min-width: 60px;
+    }
+
+    .my-partial-scope .btn-detay {
+        font-size: 9px !important;
+        padding: 3px 6px !important;
+    }
+
+    .my-partial-scope .dt-button {
+        font-size: 9px !important;
+        padding: 3px 6px !important;
+    }
+
+    .my-partial-scope #TumServislerListesi th:nth-child(1),
+    .my-partial-scope #TumServislerListesi td:nth-child(1) {
+        width: 10% !important;
+        min-width: 40px;
+    }
+
+    .my-partial-scope #TumServislerListesi th:nth-child(2),
+    .my-partial-scope #TumServislerListesi td:nth-child(2) {
+        width: 14% !important;
+        min-width: 70px;
+    }
+
+    .my-partial-scope #TumServislerListesi th:nth-child(3),
+    .my-partial-scope #TumServislerListesi td:nth-child(3) {
+        width: 14% !important;
+        min-width: 70px;
+    }
+
+    .my-partial-scope #TumServislerListesi th:nth-child(4),
+    .my-partial-scope #TumServislerListesi td:nth-child(4) {
+        width: 12% !important;
+        min-width: 60px;
+    }
+
+    .my-partial-scope #TumServislerListesi th:nth-child(5),
+    .my-partial-scope #TumServislerListesi td:nth-child(5) {
+        width: 12% !important;
+        min-width: 60px;
+    }
+
+    .my-partial-scope #TumServislerListesi th:nth-child(6),
+    .my-partial-scope #TumServislerListesi td:nth-child(6) {
+        width: 12% !important;
+        min-width: 60px;
+    }
+
+    .my-partial-scope #TumServislerListesi th:nth-child(7),
+    .my-partial-scope #TumServislerListesi td:nth-child(7) {
+        width: 14% !important;
+        min-width: 70px;
+    }
+
+    .my-partial-scope #TumServislerListesi th:nth-child(8),
+    .my-partial-scope #TumServislerListesi td:nth-child(8) {
+        width: 12% !important;
+        min-width: 60px;
+    }
+
+    .my-partial-scope .dataTables_length,
+    .my-partial-scope .dataTables_filter,
+    .my-partial-scope .dataTables_info,
+    .my-partial-scope .dataTables_paginate {
+        font-size: 10px;
+    }
+
+        .my-partial-scope .dataTables_length select,
+        .my-partial-scope .dataTables_filter input {
+            font-size: 10px;
+            padding: 2px 4px;
+        }
+
+        .my-partial-scope .dataTables_paginate .paginate_button {
+            font-size: 9px !important;
+            padding: 3px 6px !important;
+        }
+
+    .my-partial-scope .form-control {
+        font-size: 12px;
+        padding: 6px 8px;
+    }
+
+    .my-partial-scope .btn {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+}
+
+@media (max-width: 576px) {
+    .my-partial-scope .content .container-fluid {
+        padding: 0px;
+    }
+
+    .my-partial-scope .card {
+        margin: 0 0 5px 0;
+    }
+
+    .my-partial-scope .card-body {
+        padding: 5px;
+    }
+
+    .my-partial-scope .card-header {
+        padding: 6px;
+        font-size: 12px;
+    }
+
+        .my-partial-scope .card-header h3 {
+            font-size: 14px;
+        }
+
+    .my-partial-scope #TumServislerListesi thead th {
+        font-size: 9px;
+        padding: 4px 1px;
+        line-height: 1.2;
+    }
+
+    .my-partial-scope #TumServislerListesi tbody td {
+        font-size: 8px;
+        padding: 3px 1px;
+        line-height: 1.2;
+    }
+
+    .my-partial-scope .badge-servis-no {
+        font-size: 8px !important;
+        padding: 2px 4px !important;
+    }
+
+    .my-partial-scope .badge-tarih {
+        font-size: 7px !important;
+        padding: 2px 4px !important;
+    }
+
+    .my-partial-scope .badge-personel {
+        font-size: 8px !important;
+        padding: 2px 4px !important;
+    }
+
+    .my-partial-scope .servis-durumu {
+        font-size: 7px;
+        padding: 2px 4px;
+        min-width: 40px;
+    }
+
+    .my-partial-scope .btn-detay {
+        font-size: 7px !important;
+        padding: 2px 4px !important;
+    }
+
+    .my-partial-scope .dt-button {
+        font-size: 8px !important;
+        padding: 2px 4px !important;
+        margin: 0.5px !important;
+    }
+
+    .my-partial-scope #TumServislerListesi th:nth-child(1),
+    .my-partial-scope #TumServislerListesi td:nth-child(1) {
+        width: 12% !important;
+        min-width: 35px;
+    }
+
+    .my-partial-scope #TumServislerListesi th:nth-child(2),
+    .my-partial-scope #TumServislerListesi td:nth-child(2) {
+        width: 13% !important;
+        min-width: 50px;
+    }
+
+    .my-partial-scope #TumServislerListesi th:nth-child(3),
+    .my-partial-scope #TumServislerListesi td:nth-child(3) {
+        width: 13% !important;
+        min-width: 50px;
+    }
+
+    .my-partial-scope #TumServislerListesi th:nth-child(4),
+    .my-partial-scope #TumServislerListesi td:nth-child(4) {
+        width: 12% !important;
+        min-width: 45px;
+    }
+
+    .my-partial-scope #TumServislerListesi th:nth-child(5),
+    .my-partial-scope #TumServislerListesi td:nth-child(5) {
+        width: 12% !important;
+        min-width: 45px;
+    }
+
+    .my-partial-scope #TumServislerListesi th:nth-child(6),
+    .my-partial-scope #TumServislerListesi td:nth-child(6) {
+        width: 12% !important;
+        min-width: 45px;
+    }
+
+    .my-partial-scope #TumServislerListesi th:nth-child(7),
+    .my-partial-scope #TumServislerListesi td:nth-child(7) {
+        width: 13% !important;
+        min-width: 50px;
+    }
+
+    .my-partial-scope #TumServislerListesi th:nth-child(8),
+    .my-partial-scope #TumServislerListesi td:nth-child(8) {
+        width: 13% !important;
+        min-width: 50px;
+    }
+
+    .my-partial-scope .dataTables_length,
+    .my-partial-scope .dataTables_filter,
+    .my-partial-scope .dataTables_info,
+    .my-partial-scope .dataTables_paginate {
+        font-size: 9px;
+    }
+
+        .my-partial-scope .dataTables_length select,
+        .my-partial-scope .dataTables_filter input {
+            font-size: 9px;
+            padding: 2px 3px;
+        }
+
+        .my-partial-scope .dataTables_paginate .paginate_button {
+            font-size: 8px !important;
+            padding: 2px 4px !important;
+            margin: 1px !important;
+        }
+
+    .my-partial-scope .form-group {
+        margin-bottom: 8px;
+    }
+
+    .my-partial-scope .form-control {
+        font-size: 12px;
+        padding: 4px 6px;
+    }
+
+    .my-partial-scope .btn {
+        font-size: 12px;
+        padding: 4px 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .my-partial-scope #TumServislerListesi thead th,
+    .my-partial-scope #TumServislerListesi tbody td {
+        font-size: 7px;
+        padding: 2px 1px;
+    }
+
+    .my-partial-scope .badge-servis-no {
+        font-size: 7px !important;
+        padding: 1px 3px !important;
+    }
+
+    .my-partial-scope .badge-tarih {
+        font-size: 6px !important;
+        padding: 1px 3px !important;
+    }
+
+    .my-partial-scope .badge-personel {
+        font-size: 7px !important;
+        padding: 1px 3px !important;
+    }
+
+    .my-partial-scope .servis-durumu {
+        font-size: 6px;
+        padding: 1px 3px;
+        min-width: 30px;
+    }
+
+    .my-partial-scope .btn-detay {
+        font-size: 6px !important;
+        padding: 1px 3px !important;
+    }
+
+    .my-partial-scope .dt-button {
+        font-size: 7px !important;
+        padding: 1px 3px !important;
+    }
+}
+
+/* DATATABLE RESPONSİVE DEVRE DIŞI */
+.my-partial-scope .dtr-inline.collapsed > tbody > tr > td.child,
+.my-partial-scope .dtr-inline.collapsed > tbody > tr > th.child,
+.my-partial-scope .dtr-inline.collapsed > tbody > tr > td.dataTables_empty {
+    display: none !important;
+}
+
+
+
+

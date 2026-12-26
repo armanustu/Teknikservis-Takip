@@ -1,0 +1,904 @@
+﻿ @{
+    ViewData["Title"] = "OdemeDurumuFaturaEdilecekListe";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+
+
+  <style>
+        .no-wrap {
+            white-space: nowrap !important;
+        }
+        
+        .content .container-fluid {
+            padding: 2px;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        
+        .card {
+            margin: 0 0 10px 0;
+            border: 1px solid #dee2e6;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            width: 100%;
+        }
+        
+        .card-body {
+            padding: 10px;
+            width: 100%;
+            overflow-x: hidden;
+        }
+        
+        .card-header {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 8px 8px 0 0 !important;
+        }
+        
+        .dataTables_wrapper {
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow-x: auto !important;
+        }
+        
+        #OdemeDurumuFaturaEdilecekListe {
+            width: 100% !important;
+            table-layout: auto !important;
+            margin: 0 !important;
+            border-collapse: collapse;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            min-width: 800px; /* Minimum genişlik belirlendi */
+        }
+        
+        #OdemeDurumuFaturaEdilecekListe_wrapper {
+            width: 100% !important;
+            overflow-x: auto !important;
+        }
+        
+        #OdemeDurumuFaturaEdilecekListe thead th {
+            background-color: #bebebe !important;
+            color: black !important;
+            text-align: center;
+            vertical-align: middle;
+            font-weight: bold;
+            border: 1px solid #dee2e6;
+            white-space: nowrap;
+            word-wrap: break-word;
+            overflow: hidden;
+            padding: 10px 8px;
+            font-size: 14px;
+            line-height: 1.2;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        #OdemeDurumuFaturaEdilecekListe thead th:first-child {
+            background-color: red !important;
+            color: white !important;
+        }
+        
+        #OdemeDurumuFaturaEdilecekListe tbody td {
+            text-align: center;
+            vertical-align: middle;
+            border: 1px solid #dee2e6;
+            white-space: nowrap;
+            word-wrap: break-word;
+            overflow: hidden;
+            padding: 8px 6px;
+            font-size: 14px;
+        }
+        
+        /* Sütun genişlikleri - Desktop */
+        #OdemeDurumuFaturaEdilecekListe th:nth-child(1),
+        #OdemeDurumuFaturaEdilecekListe td:nth-child(1) {
+            width: 80px !important;
+            min-width: 80px;
+        }
+        
+        #OdemeDurumuFaturaEdilecekListe th:nth-child(2),
+        #OdemeDurumuFaturaEdilecekListe td:nth-child(2) {
+            width: 150px !important;
+            min-width: 150px;
+        }
+        
+        #OdemeDurumuFaturaEdilecekListe th:nth-child(3),
+        #OdemeDurumuFaturaEdilecekListe td:nth-child(3) {
+            width: 200px !important;
+            min-width: 200px;
+        }
+        
+        #OdemeDurumuFaturaEdilecekListe th:nth-child(4),
+        #OdemeDurumuFaturaEdilecekListe td:nth-child(4) {
+            width: 130px !important;
+            min-width: 130px;
+        }
+        
+        #OdemeDurumuFaturaEdilecekListe th:nth-child(5),
+        #OdemeDurumuFaturaEdilecekListe td:nth-child(5) {
+            width: 130px !important;
+            min-width: 130px;
+        }
+        
+        #OdemeDurumuFaturaEdilecekListe th:nth-child(6),
+        #OdemeDurumuFaturaEdilecekListe td:nth-child(6) {
+            width: 120px !important;
+            min-width: 120px;
+        }
+        
+        #OdemeDurumuFaturaEdilecekListe th:nth-child(7),
+        #OdemeDurumuFaturaEdilecekListe td:nth-child(7) {
+            width: 100px !important;
+            min-width: 100px;
+        }
+        
+        .badge-fatura-no {
+            background-color: #dc3545;
+            color: white;
+            font-size: 16px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: inline-block;
+            word-break: break-all;
+        }
+        
+        .badge-tarih {
+            background-color: #343a40;
+            color: white;
+            font-size: 13px;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+            word-break: break-all;
+        }
+        
+        .badge-personel {
+            background-color: #28a745;
+            color: white;
+            font-size: 15px;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+            word-break: break-all;
+        }
+        
+        .servis-durumu {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+            min-width: 100px;
+            word-break: break-word;
+        }
+        
+        .durum-Bildirilen {
+            background-color: #dc3545;
+            color: white;
+        }
+        
+        .durum-Garantide {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .durum-GarantiyeGidecek {
+            background-color: #fd7e14;
+            color: white;
+        }
+        
+        .durum-Tamalandı, .durum-Hazır {
+            background-color: #007bff;
+            color: white;
+        }
+        
+        .durum-DevamEdiyor, .durum-İşlemde {
+            background-color: #6f42c1;
+            color: white;
+        }
+        
+        .durum-OnayBekleyen {
+            background-color: #b8860b;
+            color: white;
+        }
+        
+        .durum-ParçaBekleyen {
+            background-color: #a0522d;
+            color: white;
+        }
+        
+        .durum-TeslimEdildi {
+            background-color: #dc143c;
+            color: white;
+        }
+        
+        .durum-UzaktanYardım {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .durum-Yerindeservis {
+            background-color: #006400;
+            color: white;
+        }
+        
+        .durum-default {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .btn-detay {
+            background-color: #17a2b8;
+            border-color: #17a2b8;
+            color: white;
+            font-size: 13px;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        
+        .btn-detay:hover {
+            background-color: #138496;
+            border-color: #117a8b;
+            color: white;
+        }
+        
+        .dt-button {
+            background-color: #bebebe !important;
+            color: black !important;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 12px;
+            margin: 2px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        
+        .dt-button:hover {
+            background-color: #a0a0a0 !important;
+            color: black !important;
+        }
+        
+        .dt-buttons {
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+            background-color: #007bff !important;
+            color: white !important;
+            border: 1px solid #007bff !important;
+            border-radius: 4px;
+        }
+        
+        .dataTables_wrapper .dataTables_paginate .paginate_button {
+            background-color: white !important;
+            color: #007bff !important;
+            border: 1px solid #007bff !important;
+            border-radius: 4px;
+            margin: 2px;
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+        
+        .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+            background-color: #007bff !important;
+            color: white !important;
+        }
+        
+        .dataTables_length,
+        .dataTables_filter,
+        .dataTables_info,
+        .dataTables_paginate {
+            font-size: 12px;
+        }
+        
+        .dataTables_length select {
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid #ced4da;
+            font-size: 14px;
+        }
+        
+        .dataTables_filter input {
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid #ced4da;
+            margin-left: 5px;
+            font-size: 14px;
+        }
+        
+        #OdemeDurumuFaturaEdilecekListe tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        #OdemeDurumuFaturaEdilecekListe tbody tr:hover {
+            background-color: #e9ecef !important;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-control {
+            font-size: 14px;
+            padding: 8px 12px;
+        }
+        
+        .btn {
+            font-size: 14px;
+            padding: 8px 16px;
+        }
+        
+        .table-responsive-custom {
+            width: 100%;
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        /* Tablet görünümü - 768px ve altı */
+        @@media (max-width: 768px) {
+            .content .container-fluid {
+                padding: 1px;
+            }
+            
+            .card-body {
+                padding: 8px;
+            }
+            
+            .card-header {
+                padding: 8px;
+                font-size: 14px;
+            }
+            
+            #OdemeDurumuFaturaEdilecekListe {
+                min-width: 650px;
+            }
+            
+            #OdemeDurumuFaturaEdilecekListe thead th {
+                font-size: 12px;
+                padding: 8px 4px;
+            }
+            
+            #OdemeDurumuFaturaEdilecekListe tbody td {
+                font-size: 11px;
+                padding: 6px 3px;
+            }
+            
+            .badge-fatura-no {
+                font-size: 11px !important;
+                padding: 4px 6px !important;
+            }
+            
+            .badge-tarih {
+                font-size: 10px !important;
+                padding: 4px 6px !important;
+            }
+            
+            .badge-personel {
+                font-size: 11px !important;
+                padding: 4px 6px !important;
+            }
+            
+            .servis-durumu {
+                font-size: 10px;
+                padding: 4px 8px;
+                min-width: 80px;
+            }
+            
+            .btn-detay {
+                font-size: 10px !important;
+                padding: 4px 8px !important;
+            }
+            
+            .dt-button {
+                font-size: 10px !important;
+                padding: 4px 8px !important;
+            }
+            
+            /* Tablet sütun genişlikleri */
+            #OdemeDurumuFaturaEdilecekListe th:nth-child(1),
+            #OdemeDurumuFaturaEdilecekListe td:nth-child(1) {
+                width: 60px !important;
+                min-width: 60px;
+            }
+            
+            #OdemeDurumuFaturaEdilecekListe th:nth-child(2),
+            #OdemeDurumuFaturaEdilecekListe td:nth-child(2) {
+                width: 100px !important;
+                min-width: 100px;
+            }
+            
+            #OdemeDurumuFaturaEdilecekListe th:nth-child(3),
+            #OdemeDurumuFaturaEdilecekListe td:nth-child(3) {
+                width: 130px !important;
+                min-width: 130px;
+            }
+            
+            #OdemeDurumuFaturaEdilecekListe th:nth-child(4),
+            #OdemeDurumuFaturaEdilecekListe td:nth-child(4) {
+                width: 90px !important;
+                min-width: 90px;
+            }
+            
+            #OdemeDurumuFaturaEdilecekListe th:nth-child(5),
+            #OdemeDurumuFaturaEdilecekListe td:nth-child(5) {
+                width: 90px !important;
+                min-width: 90px;
+            }
+            
+            #OdemeDurumuFaturaEdilecekListe th:nth-child(6),
+            #OdemeDurumuFaturaEdilecekListe td:nth-child(6) {
+                width: 100px !important;
+                min-width: 100px;
+            }
+            
+            #OdemeDurumuFaturaEdilecekListe th:nth-child(7),
+            #OdemeDurumuFaturaEdilecekListe td:nth-child(7) {
+                width: 80px !important;
+                min-width: 80px;
+            }
+            
+            .dataTables_length,
+            .dataTables_filter,
+            .dataTables_info,
+            .dataTables_paginate {
+                font-size: 11px;
+            }
+            
+            .dataTables_length select,
+            .dataTables_filter input {
+                font-size: 11px;
+                padding: 3px 6px;
+            }
+            
+            .dataTables_paginate .paginate_button {
+                font-size: 10px !important;
+                padding: 4px 8px !important;
+            }
+            
+            .form-control {
+                font-size: 12px;
+                padding: 6px 8px;
+            }
+            
+            .btn {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+        }
+        
+        /* Mobil görünümü - 576px ve altı */
+        @@media (max-width: 576px) {
+            .content .container-fluid {
+                padding: 0px;
+            }
+            
+            .card {
+                margin: 0 0 5px 0;
+                border-radius: 4px;
+            }
+            
+            .card-body {
+                padding: 5px;
+            }
+            
+            .card-header {
+                padding: 6px;
+                font-size: 12px;
+            }
+            
+            .card-header h3 {
+                font-size: 14px;
+            }
+            
+            #OdemeDurumuFaturaEdilecekListe {
+                min-width: 500px;
+            }
+            
+            #OdemeDurumuFaturaEdilecekListe thead th {
+                font-size: 9px;
+                padding: 6px 2px;
+                line-height: 1.1;
+            }
+            
+            #OdemeDurumuFaturaEdilecekListe tbody td {
+                font-size: 8px;
+                padding: 4px 2px;
+                line-height: 1.1;
+            }
+            
+            .badge-fatura-no {
+                font-size: 8px !important;
+                padding: 3px 4px !important;
+            }
+            
+            .badge-tarih {
+                font-size: 7px !important;
+                padding: 3px 4px !important;
+            }
+            
+            .badge-personel {
+                font-size: 8px !important;
+                padding: 3px 4px !important;
+            }
+            
+            .servis-durumu {
+                font-size: 7px;
+                padding: 3px 5px;
+                min-width: 50px;
+            }
+            
+            .btn-detay {
+                font-size: 7px !important;
+                padding: 3px 5px !important;
+            }
+            
+            .dt-button {
+                font-size: 8px !important;
+                padding: 3px 5px !important;
+                margin: 1px !important;
+            }
+            
+            /* Mobil sütun genişlikleri */
+            #OdemeDurumuFaturaEdilecekListe th:nth-child(1),
+            #OdemeDurumuFaturaEdilecekListe td:nth-child(1) {
+                width: 40px !important;
+                min-width: 40px;
+            }
+            
+            #OdemeDurumuFaturaEdilecekListe th:nth-child(2),
+            #OdemeDurumuFaturaEdilecekListe td:nth-child(2) {
+                width: 70px !important;
+                min-width: 70px;
+            }
+            
+            #OdemeDurumuFaturaEdilecekListe th:nth-child(3),
+            #OdemeDurumuFaturaEdilecekListe td:nth-child(3) {
+                width: 90px !important;
+                min-width: 90px;
+            }
+            
+            #OdemeDurumuFaturaEdilecekListe th:nth-child(4),
+            #OdemeDurumuFaturaEdilecekListe td:nth-child(4) {
+                width: 70px !important;
+                min-width: 70px;
+            }
+            
+            #OdemeDurumuFaturaEdilecekListe th:nth-child(5),
+            #OdemeDurumuFaturaEdilecekListe td:nth-child(5) {
+                width: 70px !important;
+                min-width: 70px;
+            }
+            
+            #OdemeDurumuFaturaEdilecekListe th:nth-child(6),
+            #OdemeDurumuFaturaEdilecekListe td:nth-child(6) {
+                width: 80px !important;
+                min-width: 80px;
+            }
+            
+            #OdemeDurumuFaturaEdilecekListe th:nth-child(7),
+            #OdemeDurumuFaturaEdilecekListe td:nth-child(7) {
+                width: 60px !important;
+                min-width: 60px;
+            }
+            
+            .dataTables_length,
+            .dataTables_filter,
+            .dataTables_info,
+            .dataTables_paginate {
+                font-size: 9px;
+            }
+            
+            .dataTables_length select,
+            .dataTables_filter input {
+                font-size: 9px;
+                padding: 2px 4px;
+            }
+            
+            .dataTables_paginate .paginate_button {
+                font-size: 8px !important;
+                padding: 3px 6px !important;
+                margin: 1px !important;
+            }
+            
+            .form-group {
+                margin-bottom: 8px;
+            }
+            
+            .form-control {
+                font-size: 12px;
+                padding: 4px 6px;
+            }
+            
+            .btn {
+                font-size: 12px;
+                padding: 4px 8px;
+            }
+        }
+        
+        /* Çok küçük ekranlar - 480px ve altı */
+        @@media (max-width: 480px) {
+            #OdemeDurumuFaturaEdilecekListe {
+                min-width: 450px;
+            }
+            
+            #OdemeDurumuFaturaEdilecekListe thead th,
+            #OdemeDurumuFaturaEdilecekListe tbody td {
+                font-size: 6px;
+                padding: 2px 1px;
+            }
+            
+            .badge-fatura-no {
+                font-size: 6px !important;
+                padding: 2px 3px !important;
+            }
+            
+            .badge-tarih {
+                font-size: 6px !important;
+                padding: 2px 3px !important;
+            }
+            
+            .badge-personel {
+                font-size: 6px !important;
+                padding: 2px 3px !important;
+            }
+            
+            .servis-durumu {
+                font-size: 6px;
+                padding: 2px 4px;
+                min-width: 35px;
+            }
+            
+            .btn-detay {
+                font-size: 6px !important;
+                padding: 2px 4px !important;
+            }
+            
+            .dt-button {
+                font-size: 7px !important;
+                padding: 2px 4px !important;
+            }
+        }
+        
+        /* DataTable responsive çözümü */
+        .dtr-inline.collapsed > tbody > tr > td.child,
+        .dtr-inline.collapsed > tbody > tr > th.child,
+        .dtr-inline.collapsed > tbody > tr > td.dataTables_empty {
+            display: none !important;
+        }
+        
+        /* Auto-fill düzeltmesi */
+        input:-internal-autofill-selected {
+            appearance: menulist-button;
+            background-image: none !important;
+        }
+        
+        /* Horizontal scroll indicator */
+        .table-responsive-custom::-webkit-scrollbar {
+            height: 8px;
+        }
+        
+        .table-responsive-custom::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        
+        .table-responsive-custom::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        
+        .table-responsive-custom::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="card">
+            <div class="card card-dark">
+                <div class="card-header" style="background-color: black">
+                    <h3 class="card-title"><i class="fas fa-list"></i> Ödeme Durumu Fatura Edilecek Listesi</h3>
+                </div>
+            </div>
+            <!-- /.card-header -->
+            <div class="card-body">
+                <div class="table-responsive-custom">
+                    <table id="OdemeDurumuFaturaEdilecekListe" class="display table table-bordered" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th class="text-center">No</th>
+                                <th class="text-center">Müşteri Adı</th>
+                                <th class="text-center">Servis Konusu</th>
+                                <th class="text-center">Bildirim Randevu Tarihi</th>
+                                <th class="text-center no-wrap">İlgilenen Personel</th>
+                                <th class="text-center no-wrap">Servis Durumu</th>
+                                <th class="text-center">İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- /.card-body -->
+        </div>
+    </div>
+</section>
+@section Scripts {
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            var reportModel = {
+                copyText: '📋 Kopyala',
+                copyTitle: 'Fatura Edilecek Tahsilatlar',
+                excelText: '📊 Excel Aktar',
+                excelTitle: 'Fatura Edilecek Tahsilatlar',
+                pdfText: '📄 PDF Aktar',
+                pdfTitle: 'Fatura Edilecek Tahsilatlar',
+                printText: '🖨️ Yazdır',
+                printTitle: 'Fatura Edilecek Tahsilatlar'
+            };
+
+            var table = $('#OdemeDurumuFaturaEdilecekListe').DataTable({
+                "ajax": {
+                    "url": "/Admin/Servis/GetFaturaEdilecekList",
+                    "type": "GET",
+                    "datatype": "json",
+                    "error": function (xhr, error, code) {
+                        console.log("AJAX Error: ", error);
+                        console.log("Response: ", xhr.responseText);
+                    }
+                },
+                "dom": 'Bfrtip',
+                responsive: true,
+                scrollX: false,
+                autoWidth: false,
+                "columnDefs": [
+                    {
+                        "targets": [0, 1, 2, 3, 4, 5, 6],
+                        "className": "all"
+                    }
+                ],
+                "columns": [
+                    {
+                        "data": "tahsilatID",
+                        "className": "text-center",
+                        "width": "8%",
+                        "render": function (data, type, row, meta) {
+                            return '<span class="badge badge-fatura-no">' + data + '</span>';
+                        }
+                    },
+                    {
+                        "data": "musteriAdi",
+                        "className": "text-center",
+                        "width": "18%"
+                    },
+                    {
+                        "data": "servisKonusu",
+                        "className": "text-center",
+                        "width": "22%"
+                    },
+                    {
+                        "data": "servisTarihi",
+                        "width": "20%",
+                        render: function (data) {
+                            return `<span class="badge badge-tarih">${data}</span>`;
+                        }
+                    },
+                    {
+                        "data": "ilgilenenPersonel",
+                        "className": "text-center",
+                        "width": "16%",
+                        "render": function (data) {
+                            // Handle both string and array data
+                            var formattedData = '';
+                            if (Array.isArray(data)) {
+                                // If it's an array, join with comma and add line breaks
+                                formattedData = data.join(',<br>');
+                            } else {
+                                // If it's already a string, replace commas with line breaks
+                                formattedData = data ? data.replace(/,\s*/g, ',<br>') : '';
+                            }
+                            return `<span class="badge badge-personel">${formattedData}</span>`;
+                        }
+                    },
+                    {
+                        "data": "servisDurumu",
+                        "className": "text-center",
+                        "width": "14%",
+                        "render": function (data, type, row) {
+                            if (typeof data !== "string") return ''; // boş string döndür
+
+                            var durumSinif = "durum-" + data.replace(/\s+/g, '');
+                            return `<span class="servis-durumu ${durumSinif}" style="white-space:nowrap;">${data}</span>`;
+                        }
+                    },
+                    {
+                        "data": null,
+                        "className": "text-center",
+                        "width": "10%",
+                        "render": function (data, type, row) {
+                            return `<a href="/Admin/Servis/ServisDetay/${row.servisID}" class="btn btn-sm btn-detay"><i class="fas fa-edit"></i> Detay</a>`;
+                        }
+                    }
+                ],
+                "buttons": [
+                    {
+                        extend: 'copy',
+                        text: reportModel.copyText,
+                        title: reportModel.copyTitle
+                    },
+                    {
+                        extend: 'excel',
+                        text: reportModel.excelText,
+                        title: reportModel.excelTitle
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        text: reportModel.pdfText,
+                        title: reportModel.pdfTitle,
+                        orientation: 'landscape',
+                        pageSize: 'A4',
+                        exportOptions: { columns: ':visible' },
+                        customize: function (doc) {
+                            // Tablo içeriğini bul
+                            var tableIndex = doc.content.findIndex(function (item) {
+                                return item.table !== undefined;
+                            });
+                            // Sütun sayısını al
+                            var colCount = doc.content[tableIndex].table.body[0].length;
+                            // Her kolona eşit '*' genişlik ata
+                            doc.content[tableIndex].table.widths = Array(colCount).fill('*');
+                        }
+                    },
+                    {
+                        extend: 'print',
+                        text: reportModel.printText,
+                        title: reportModel.printTitle
+                    }
+                ],
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/1.10.25/i18n/Turkish.json"
+                },
+                "initComplete": function () {
+                    console.log("DataTable initialized successfully");
+                },
+                drawCallback: function () {
+                    // Her çizim sonrası tablo genişliğini yeniden ayarla
+                    $(this.api().table().container()).css('width', '100%');
+                    $(this.api().table().node()).css('width', '100%');
+                }
+            });
+
+            // Window resize eventi - tabloyu yeniden boyutlandır
+            $(window).resize(function () {
+                table.columns.adjust();
+                $('#OdemeDurumuFaturaEdilecekListe').css('width', '100%');
+                $('#OdemeDurumuFaturaEdilecekListe_wrapper').css('width', '100%');
+            });
+
+            // Sayfa yüklendikten sonra tablo boyutunu ayarla
+            setTimeout(function () {
+                table.columns.adjust();
+                $('#OdemeDurumuFaturaEdilecekListe').css('width', '100%');
+                $('#OdemeDurumuFaturaEdilecekListe_wrapper').css('width', '100%');
+            }, 100);
+        });
+    </script>
+}
+
+
+
+

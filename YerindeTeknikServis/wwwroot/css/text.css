@@ -1,0 +1,541 @@
+﻿  <style >
+
+        * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+           
+}
+
+
+
+        body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+                padding: 20px;
+                min-height: 100vh;
+           
+}
+
+
+
+        .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                background: white;
+                border-radius: 10px;
+                box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+                overflow: hidden;
+                animation: fadeIn 0.8s ease-out;
+           
+}
+
+
+
+        @keyframes fadeIn {
+                from
+
+{
+                    opacity: 0;
+                    transform: translateY(20px);
+               
+}
+
+            to {
+                    opacity: 1;
+                    transform: translateY(0);
+               
+}
+
+       
+}
+
+
+
+        .main-table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 14px;
+           
+}
+
+
+
+       
+/* Başlık Stilleri */
+        .header-row {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+           
+}
+
+
+
+        .header-row th {
+                padding: 20px;
+                text-align: center;
+                font-size: 18px;
+                font-weight: 600;
+                text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+                border: 2px solid #5a67d8;
+           
+}
+
+
+
+        .sub-header-row {
+                background: linear-gradient(135deg, #4c63d2 0%, #6b46c1 100%);
+                color: white;
+           
+}
+
+
+
+            .sub-header-row th {
+                    padding: 15px;
+                    text-align: center;
+                    font-size: 16px;
+                    font-weight: 500;
+                    border: 2px solid #4338ca;
+               
+    }
+
+
+
+       
+/* Tarih Satırı */
+        .date-row td {
+                padding: 12px 15px;
+                background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+                font-weight: 600;
+                color: #2d3748;
+                border: 2px solid #cbd5e0;
+           
+}
+
+
+
+       
+/* Veri Satırları */
+        .data-row td {
+                padding: 12px 15px;
+                border: 2px solid #e2e8f0;
+                vertical-align: top;
+                transition: all 0.3s ease;
+           
+}
+
+
+
+        .data-row:hover td {
+                background: linear-gradient(135deg, #f7fafc, #edf2f7);
+                transform: scale(1.01);
+           
+}
+
+
+
+       
+/* Sol Sütun (Etiketler) */
+        .label-cell {
+                background: linear-gradient(135deg, #edf2f7, #e2e8f0);
+                font-weight: 600;
+                color: #2d3748;
+                width: 25%;
+                position: relative;
+           
+}
+
+
+
+        .label-cell::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 0;
+                bottom: 0;
+                width: 4px;
+                background: linear-gradient(135deg, #667eea, #764ba2);
+           
+}
+
+
+
+       
+/* Değer Hücreleri */
+        .value-cell {
+                background: white;
+                color: #4a5568;
+                width: 25%;
+           
+}
+
+
+
+       
+/* Logo Alanı */
+        .logo-cell {
+                background: linear-gradient(135deg, #f7fafc, #edf2f7);
+                text-align: center;
+                vertical-align: middle;
+                font-size: 16px;
+                font-weight: 600;
+                color: #718096;
+                position: relative;
+                min-height: 120px;
+                border: 3px solid #4299e1;
+           
+}
+
+
+
+        .logo-cell::before {
+                content: '🏢';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                font-size: 3rem;
+                opacity: 0.3;
+                animation: pulse 2s ease-in-out infinite;
+           
+}
+
+
+
+        @keyframes pulse {
+                0%, 100%
+
+{
+    transform: translate(-50%, -50%) scale(1);
+}
+
+            50% {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+       
+}
+
+
+
+       
+/* Özel Değerler */
+        .phone-value {
+                color: #3182ce;
+                font-weight: 600;
+                background: linear-gradient(135deg, #e6fffa, #b2f5ea);
+                padding: 5px 10px;
+                border-radius: 15px;
+                display: inline-block;
+           
+}
+
+
+
+        .empty-value {
+                color: #a0aec0;
+                font-style: italic;
+           
+}
+
+
+
+       
+/* Hover Efektleri */
+        .data-row:hover .label-cell {
+                background: linear-gradient(135deg, #e2e8f0, #cbd5e0);
+           
+}
+
+
+
+        .data-row:hover .value-cell {
+                background: linear-gradient(135deg, #f7fafc, #edf2f7);
+           
+}
+
+
+
+       
+/* Mobil Responsive */
+        @media (max-width: 768px) {
+                body
+
+{
+                    padding: 10px;
+               
+}
+
+
+
+            .main-table {
+                    font-size: 12px;
+               
+}
+
+
+
+            .header-row th {
+                    padding: 15px 10px;
+                    font-size: 16px;
+               
+}
+
+
+
+            .sub-header-row th {
+                    padding: 12px 8px;
+                    font-size: 14px;
+               
+}
+
+
+
+            .data-row td,
+            .date-row td {
+                    padding: 10px 8px;
+               
+}
+
+
+
+            .label-cell,
+            .value-cell {
+                    width: auto;
+               
+}
+
+
+
+            .logo-cell {
+                    min-height: 80px;
+               
+}
+
+
+
+                .logo-cell::before {
+                        font-size: 2rem;
+                   
+    }
+
+       
+}
+
+
+
+        @media (max-width: 480px) {
+                .main-table
+
+{
+                    font-size: 11px;
+               
+}
+
+
+
+            .header-row th {
+                    padding: 12px 5px;
+                    font-size: 14px;
+               
+}
+
+
+
+            .sub-header-row th {
+                    padding: 10px 5px;
+                    font-size: 12px;
+               
+}
+
+
+
+            .data-row td,
+            .date-row td {
+                    padding: 8px 5px;
+               
+}
+
+       
+}
+
+
+
+       
+/* Yazdırma Stilleri */
+        @media print {
+                body
+
+{
+                    background: white;
+                    padding: 0;
+               
+}
+
+
+
+            .container {
+                    box-shadow: none;
+                    border-radius: 0;
+               
+}
+
+
+
+            .main-table {
+                    border: 2px solid #000;
+               
+}
+
+
+
+            .header-row,
+            .sub-header-row {
+                    background: #333 !important;
+                    color: white !important;
+                    -webkit-print-color-adjust: exact;
+                    color-adjust: exact;
+               
+}
+
+
+
+            .data-row:hover td {
+                    transform: none;
+               
+}
+
+
+
+            .logo-cell {
+                    border: 2px solid #000;
+               
+}
+
+       
+}
+
+
+
+       
+/* Animasyonlar */
+        .data-row {
+                animation: slideInUp 0.6s ease-out;
+                animation-fill-mode: both;
+           
+}
+
+
+
+        .data-row:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+        .data-row:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+        .data-row:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+        .data-row:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+        .data-row:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+        .data-row:nth-child(6) {
+    animation-delay: 0.6s;
+}
+
+        .data-row:nth-child(7) {
+    animation-delay: 0.7s;
+}
+
+        .data-row:nth-child(8) {
+    animation-delay: 0.8s;
+}
+
+
+
+        @keyframes slideInUp {
+                from
+
+{
+                    opacity: 0;
+                    transform: translateY(30px);
+               
+}
+
+            to {
+                    opacity: 1;
+                    transform: translateY(0);
+               
+}
+
+       
+}
+
+
+
+       
+/* Aksiyon Butonları */
+        .actions {
+                padding: 30px;
+                text-align: center;
+                background: linear-gradient(135deg, #f8fafc, #edf2f7);
+           
+}
+
+
+
+        .btn {
+                display: inline-block;
+                padding: 12px 25px;
+                margin: 0 10px 10px 0;
+                background: linear-gradient(135deg, #667eea, #764ba2);
+                color: white;
+                text-decoration: none;
+                border-radius: 25px;
+                font-weight: 600;
+                transition: all 0.3s ease;
+                border: none;
+                cursor: pointer;
+                font-size: 14px;
+           
+}
+
+
+
+            .btn:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+               
+    }
+
+
+
+        .btn-success {
+                background: linear-gradient(135deg, #48bb78, #38a169);
+           
+}
+
+
+
+        .btn-danger {
+                background: linear-gradient(135deg, #f56565, #e53e3e);
+           
+}
+
+
+
+        .btn-warning {
+                background: linear-gradient(135deg, #ed8936, #dd6b20);
+           
+}
+
+    </style >

@@ -1,0 +1,498 @@
+﻿ .content .container-fluid {
+    padding: 2px;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* CARD AYARLARI */
+ .card {
+    margin: 0 0 10px 0;
+    border: 1px solid #dee2e6;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    width: 100%;
+}
+
+ .card-body {
+    padding: 10px;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+ .card-header {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 8px 8px 0 0 !important;
+}
+
+/* DATATABLE WRAPPER AYARLARI */
+ .dataTables_wrapper {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden !important;
+}
+
+/* ANA TABLO AYARLARI */
+ #servisDataTable {
+    width: 100% !important;
+    table-layout: fixed !important;
+    margin: 0 !important;
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+ #servisDataTable_wrapper {
+    width: 100% !important;
+    overflow-x: hidden !important;
+}
+
+ #servisDataTable thead th {
+    background-color: #bebebe !important;
+    color: black !important;
+    text-align: center;
+    vertical-align: middle;
+    font-weight: bold;
+    border: 1px solid #dee2e6;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow: hidden;
+    padding: 10px 8px;
+    font-size: 14px;
+}
+
+     #servisDataTable thead th:first-child {
+        background-color: red !important;
+        color: white !important;
+    }
+
+/* TABLO HÜCRE AYARLARI */
+ #servisDataTable tbody td {
+    text-align: center;
+    vertical-align: middle;
+    border: 1px solid #dee2e6;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow: hidden;
+    padding: 8px 6px;
+    font-size: 14px;
+}
+
+/* SÜTUN GENİŞLİKLERİ */
+ #servisDataTable th:nth-child(1),
+ #servisDataTable td:nth-child(1) {
+    width: 8% !important;
+    min-width: 60px;
+}
+
+ #servisDataTable th:nth-child(2),
+ #servisDataTable td:nth-child(2) {
+    width: 15% !important;
+    min-width: 100px;
+}
+
+ #servisDataTable th:nth-child(3),
+ #servisDataTable td:nth-child(3) {
+    width: 15% !important;
+    min-width: 100px;
+}
+
+ #servisDataTable th:nth-child(4),
+ #servisDataTable td:nth-child(4) {
+    width: 12% !important;
+    min-width: 90px;
+}
+
+ #servisDataTable th:nth-child(5),
+ #servisDataTable td:nth-child(5) {
+    width: 12% !important;
+    min-width: 90px;
+}
+
+ #servisDataTable th:nth-child(6),
+ #servisDataTable td:nth-child(6) {
+    width: 12% !important;
+    min-width: 90px;
+}
+
+ #servisDataTable th:nth-child(7),
+ #servisDataTable td:nth-child(7) {
+    width: 15% !important;
+    min-width: 100px;
+}
+
+ #servisDataTable th:nth-child(8),
+ #servisDataTable td:nth-child(8) {
+    width: 11% !important;
+    min-width: 80px;
+}
+
+/* BADGE STİLLERİ */
+ .badge-servis-no {
+    background-color: #dc3545;
+    color: white;
+    font-size: 16px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    display: inline-block;
+    word-break: break-all;
+}
+
+ .badge-tarih {
+    background-color: #343a40;
+    color: white;
+    font-size: 13px;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    display: inline-block;
+    word-break: break-all;
+}
+
+ .badge-personel {
+    background-color: #28a745;
+    color: white;
+    font-size: 15px;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    display: inline-block;
+    word-break: break-all;
+}
+
+/* SERVİS DURUM STİLLERİ */
+ .servis-durumu {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+    min-width: 100px;
+    word-break: break-word;
+}
+
+/* Servis Durum Renkleri */
+ .durum-Bildirilen {
+    background-color: #dc3545;
+    color: white;
+}
+
+ .durum-Garantide {
+    background-color: #28a745;
+    color: white;
+}
+
+ .durum-GarantiyeGidecek {
+    background-color: #fd7e14;
+    color: white;
+}
+
+ .durum-Tamalandı,  .durum-Hazır {
+    background-color: #007bff;
+    color: white;
+}
+
+ .durum-Devamediyor,  .durum-İşlemde {
+    background-color: #6f42c1;
+    color: white;
+}
+
+ .durum-OnayBekleyen {
+    background-color: #b8860b;
+    color: white;
+}
+
+ .durum-ParçaBekleyen {
+    background-color: #a0522d;
+    color: white;
+}
+
+ .durum-TeslimEdildi {
+    background-color: #dc143c;
+    color: white;
+}
+
+ .durum-UzaktanYardım {
+    background-color: #6c757d;
+    color: white;
+}
+
+ .durum-Yerindeservis {
+    background-color: #006400;
+    color: white;
+}
+
+ .durum-default {
+    background-color: #6c757d;
+    color: white;
+}
+
+/* DETAY BUTON STİLİ */
+ .btn-detay {
+    background-color: #17a2b8;
+    border-color: #17a2b8;
+    color: white;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+     .btn-detay:hover {
+        background-color: #138496;
+        border-color: #117a8b;
+        color: white;
+    }
+
+/* DATATABLES BUTTONS */
+ .dt-button {
+    background-color: #bebebe !important;
+    color: black !important;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+    margin: 2px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+     .dt-button:hover {
+        background-color: #a0a0a0 !important;
+        color: black !important;
+    }
+
+ .dt-buttons {
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+/* PAGINATION */
+ .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background-color: #007bff !important;
+    color: white !important;
+    border: 1px solid #007bff !important;
+    border-radius: 4px;
+}
+
+ .dataTables_wrapper .dataTables_paginate .paginate_button {
+    background-color: white !important;
+    color: #007bff !important;
+    border: 1px solid #007bff !important;
+    border-radius: 4px;
+    margin: 2px;
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+     .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+        background-color: #007bff !important;
+        color: white !important;
+    }
+
+ .dataTables_length,
+ .dataTables_filter,
+ .dataTables_info,
+ .dataTables_paginate {
+    font-size: 12px;
+}
+
+     .dataTables_length select {
+        padding: 4px 8px;
+        border-radius: 4px;
+        border: 1px solid #ced4da;
+        font-size: 14px;
+    }
+
+     .dataTables_filter input {
+        padding: 4px 8px;
+        border-radius: 4px;
+        border: 1px solid #ced4da;
+        margin-left: 5px;
+        font-size: 14px;
+    }
+
+/* ZEBRA STRIPING */
+ #servisDataTable tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+ #servisDataTable tbody tr:hover {
+    background-color: #e9ecef !important;
+}
+
+ .table-responsive-custom {
+    width: 100%;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* TABLET VE MOBİL RESPONSİVE */
+@media (max-width: 768px) {
+     .content .container-fluid {
+        padding: 1px;
+    }
+
+     .card-body {
+        padding: 8px;
+    }
+
+     .card-header {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+     #servisDataTable thead th {
+        font-size: 11px;
+        padding: 6px 2px;
+    }
+
+     #servisDataTable tbody td {
+        font-size: 10px;
+        padding: 4px 2px;
+    }
+
+     .badge-servis-no {
+        font-size: 10px !important;
+        padding: 3px 5px !important;
+    }
+
+     .badge-tarih {
+        font-size: 9px !important;
+        padding: 3px 5px !important;
+    }
+
+     .badge-personel {
+        font-size: 10px !important;
+        padding: 3px 5px !important;
+    }
+
+     .servis-durumu {
+        font-size: 9px;
+        padding: 3px 6px;
+        min-width: 60px;
+    }
+
+     .btn-detay {
+        font-size: 9px !important;
+        padding: 3px 6px !important;
+    }
+    
+     .dt-button {
+        font-size: 9px !important;
+        padding: 3px 6px !important;
+    }
+}
+
+@media (max-width: 576px) {
+     .content .container-fluid {
+        padding: 0px;
+    }
+
+     .card {
+        margin: 0 0 5px 0;
+    }
+
+     .card-body {
+        padding: 5px;
+    }
+
+     .card-header {
+        padding: 6px;
+        font-size: 12px;
+    }
+
+         .card-header h3 {
+            font-size: 14px;
+        }
+
+     #servisDataTable thead th {
+        font-size: 9px;
+        padding: 4px 1px;
+        line-height: 1.2;
+    }
+
+     #servisDataTable tbody td {
+        font-size: 8px;
+        padding: 3px 1px;
+        line-height: 1.2;
+    }
+
+     .badge-servis-no {
+        font-size: 8px !important;
+        padding: 2px 4px !important;
+    }
+
+     .badge-tarih {
+        font-size: 7px !important;
+        padding: 2px 4px !important;
+    }
+
+     .badge-personel {
+        font-size: 8px !important;
+        padding: 2px 4px !important;
+    }
+
+     .servis-durumu {
+        font-size: 13px;
+        padding: 6px 12px;
+        min-width: 40px;
+    }
+
+     .btn-detay {
+        font-size: 7px !important;
+        padding: 2px 4px !important;
+    }
+    
+     .dt-button {
+        font-size: 8px !important;
+        padding: 2px 4px !important;
+        margin: 0.5px !important;
+    }
+}
+
+@media (max-width: 480px) {
+     #servisDataTable thead th,
+     #servisDataTable tbody td {
+        font-size: 7px;
+        padding: 2px 1px;
+    }
+
+     .badge-servis-no {
+        font-size: 7px !important;
+        padding: 1px 3px !important;
+    }
+
+     .badge-tarih {
+        font-size: 6px !important;
+        padding: 1px 3px !important;
+    }
+
+     .badge-personel {
+        font-size: 7px !important;
+        padding: 1px 3px !important;
+    }
+
+     .servis-durumu {
+        font-size: 6px;
+        padding: 1px 3px;
+        min-width: 30px;
+    }
+
+     .btn-detay {
+        font-size: 6px !important;
+        padding: 1px 3px !important;
+    }
+
+    
+
+     .dt-button {
+        font-size: 7px !important;
+        padding: 1px 3px !important;
+    }
+}

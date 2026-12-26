@@ -1,0 +1,26 @@
+﻿@model List<KategoriServisMenuViewModel>
+
+@foreach (var kategori in Model)
+{
+    <li class="nav-item has-treeview">
+        <a href="#" class="nav-link">
+            <i class="nav-icon fas fa-cog"></i>
+            <p>
+                @kategori.KategoriServisTypeAdi
+                <i class="fas fa-angle-left right"></i>
+                <span class="badge badge-info right">@kategori.Durumlar.Sum(x => x.Count)</span>
+            </p>
+        </a>
+        <ul class="nav nav-treeview">
+            @foreach (var durum in kategori.Durumlar)
+            {
+                <li class="nav-item">
+                    <a href="@Url.Action("ServisListesi", "Servis", new {  durumId = durum.ServisDurumID })" class="nav-link">
+                        <i class="far fa-circle nav-icon"></i>
+                        <p>@durum.ServisDurumAdi <span class="badge badge-danger right">@durum.Count</span></p>
+                    </a>
+                </li>
+            }
+        </ul>
+    </li>
+}

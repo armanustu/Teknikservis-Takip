@@ -1,0 +1,73 @@
+﻿@* *******************BU MODAL NİÇİN OLUŞTURDUĞUNU ANLAMADIM AMA PROJE ÇALIŞTIĞINDA GEREKSİZ GİBİ DURUYOR ÇÜNKÜ SERVİSDETAYDA MODAL BİLGİLERİ GELİYOR******* *@
+
+@model YerindeTeknikServis.Models.UcretlendirmeViewModel
+
+<!-- Ürün Tipi -->
+<div class="form-group">
+    <label for="IDUrunTipi">Ürün Tipi</label>
+    @Html.DropDownListFor(m => m.UrunTipID, Model.UrunTipler, "", new { @class = "form-control", id = "IDUrunTipi" })
+</div>
+
+<!-- Ürün Tanımı -->
+<div class="form-group">
+    <label for="IDUrunAdi">Ürün Tanımı</label>
+    <input type="text" id="IDUrunAdi" class="form-control" value="@Model.UrunTanimi" placeholder="Ürün Tanımı">
+</div>
+
+<!-- Model / Seri No -->
+<div class="form-row">
+    <div class="form-group col-md-6">
+        <label for="IDUrunModeli">Ürün Modeli</label>
+        <input type="text" id="IDUrunModeli" class="form-control" value="@Model.UrunModeli" placeholder="Ürün Modeli">
+    </div>
+    <div class="form-group col-md-6">
+        <label for="IDUrunSeriNo">Ürün Seri No</label>
+        <input type="text" id="IDUrunSeriNo" class="form-control" value="@Model.UrunSeriNo" placeholder="Ürün Seri No">
+    </div>
+</div>
+
+<!-- Alış Fiyatı -->
+<div class="form-group">
+    <label for="IDAlisFiyat">Alış Fiyatı</label>
+    <div class="form-row">
+        <div class="col-md-4 mb-2">
+            <input type="number" id="IDAlisFiyat" class="form-control" value="@Model.AlisFiyati" placeholder="Alış Fiyat" step="0.01">
+        </div>
+        <div class="col-md-4 mb-2">
+            @Html.DropDownListFor(m => m.ParaTipID, Model.ParaTipler, "", new { @class = "form-control", id = "IDParaAlis" })
+        </div>
+        <div class="col-md-4 mb-2">
+            @Html.DropDownListFor(m => m.KdvTipID, Model.KdvTipler, "", new { @class = "form-control", id = "IDKdvAlis" })
+        </div>
+    </div>
+</div>
+
+<!-- Satış Fiyatı -->
+<div class="form-group">
+    <label for="IDSatisFiyat">Satış Fiyatı</label>
+    <div class="form-row">
+        <div class="col-md-4 mb-2">
+            <input type="number" id="IDSatisFiyat" class="form-control" value="@Model.SatisFiyati" placeholder="Satış Fiyat" step="0.01">
+        </div>
+        <div class="col-md-4 mb-2">
+            @Html.DropDownListFor(m => m.ParaTipID, Model.ParaTipler, "", new { @class = "form-control", id = "IDParaSatis" })
+        </div>
+        <div class="col-md-4 mb-2">
+            @Html.DropDownListFor(m => m.KdvTipID, Model.KdvTipler, "", new { @class = "form-control", id = "IDKdvSatis" })
+        </div>
+    </div>
+</div>
+
+<!-- Gizle Checkbox -->
+<div class="form-group">
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="Index_cbUcretGizle" @(Model.UcretlendirmeRaporundaGizle ? "checked" : "")>
+        <label class="form-check-label" for="Index_cbUcretGizle">
+            Servis Raporunda Bu Ücreti Gizle
+        </label>
+    </div>
+</div>
+
+<div class="modal-footer">
+    <input type="submit" value="Yeni Ücretlendirme Kaydet" id="IDYeniUrunKaydet" class="btn btn-success btn-block">
+</div>

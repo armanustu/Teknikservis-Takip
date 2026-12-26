@@ -1,0 +1,566 @@
+﻿@model Servis
+@{
+    ViewData["Title"] = "Yeni Servis";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<section class="content">
+    <br />
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card card-dark">
+                    <div class="card-header" style="background-color:black">
+                        <h3 class="card-title"><i class="fas fa-plus-circle"></i> Yeni Servis Kayıt Et</h3>
+                    </div>
+
+                    <form id="servisForm" asp-action="YeniServis" asp-controller="Servis" enctype="multipart/form-data" method="post">
+                        @Html.AntiForgeryToken()
+                        <div class="card-body">
+                            <div class="form-group row">
+                                <label class="col-sm-2 col-form-label">Tarih</label>
+                                <div class="col-sm-10">
+                                    <input type="date" asp-for="DateTime" class="form-control" />
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Müşteri Seçin</label>
+                             <select asp-for="MusteriID" asp-items="ViewBag.Musteriler" class="form-control" id="MusteriDropdown">
+                                    <option value="">Seçiniz</option>
+                                </select>
+                                <span id="musteriError" class="text-danger" style="display:none;">Müşteri seçimi zorunludur.</span>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label>Ürün Seçin</label>
+                                <select asp-for="UrunID" class="form-control" id="UrunDropdown">
+                                    <option value="">Ürün bulunamadı</option>
+                                </select>
+                            </div>
+
+                            <button type="button" class="btn btn-dark btn-block" data-toggle="modal" data-target="#modal-MusteriyeUrunbilgisiEkle">
+                                Müşteriye Yeni Ürün Bilgisi Ekle
+                            </button>
+
+                            <div class="form-group mt-3">
+                                <label>Departman Seçin</label>
+                                <select asp-for="DepartmanID" asp-items="ViewBag.Departmanlar" class="form-control" id="DepartmanDropdown">
+                                    <option value="">Seçiniz</option>
+                                </select>
+                            </div>
+
+                            <button type="button" class="btn btn-dark btn-block" data-toggle="modal" data-target="#modal-musteriyedepartmanbilgisiekle">
+                                Müşteriye Departman Bilgisi Ekle
+                            </button>
+
+                            <div class="form-group mt-3">
+                                <label>Servis Tipi</label>
+                                <select asp-for="ServisTypeID" asp-items="ViewBag.ServisTipleri" class="form-control">
+                                    <option value="">Seçiniz</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Servis Durumu</label>
+                                <select class="form-control" disabled>
+                                    <option selected value="1">Bildirilenler</option>
+                                </select>
+                                <input type="hidden" asp-for="ServisDurumID" value="1" />
+                            </div>
+
+                            <div class="form-group">
+                                <label>Servis Konusu</label>
+                                <input type="text" asp-for="ServisKonusu" class="form-control" id="ServisKonusuInput" placeholder="Servis Konusu" />
+                                <span id="servisKonusuError" class="text-danger" style="display:none;">Servis konusu zorunludur.</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Servis Açıklaması</label>
+                                <textarea asp-for="ServisAciklamasi" class="form-control" id="ServisAciklamasiInput" rows="3" placeholder="Servis Açıklaması"></textarea>
+                                <span id="servisAciklamasiError" class="text-danger" style="display:none;">Servis açıklaması zorunludur.</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Ürün İncelemesi</label>
+                                <textarea asp-for="UrunIncelemesi" class="form-control" rows="3" placeholder="Ürün İncelemesi"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Teslim Alınan Aksesuarlar</label>
+                                <textarea asp-for="TeslimAlinanAksesuar" class="form-control" rows="3" placeholder="Aksesuarlar"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-dark btn-lg btn-block" style="background-color:black">Yeni Servis Kaydı Oluştur</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Ürün Ekle -->
+    <!-- Modal: Yeni Ürün Ekle -->
+    <div class="modal fade" id="modal-MusteriyeUrunbilgisiEkle" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <form id="urunEkleForm">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Servise Alınan Ürün Kaydet</h5><br />
+                        <button type="button" class="close" data-dismiss="modal">
+                            <span>&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <h5 class="modal-title">Yeni Ürün Ekle</h5>
+                        <br />
+                        <input type="hidden" id="ModalMusteriID" />
+                        <div class="form-group">
+                            <label>Ürün Markası</label>
+                            <input type="text" id="UrunMarkasi" class="form-control" />
+                            <span id="UrunMarkasiError" class="text-danger" style="display:none;">Ürün Markası zorunludur.</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Ürün Modeli</label>
+                            <input type="text" id="UrunModeli" class="form-control" />
+                            <span id="UrunModeliError" class="text-danger" style="display:none;">Ürün Modeli girilmelidir.</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Seri No</label>
+                            <input type="text" id="UrunSeriNo" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> Ürünü Ekle
+                        </button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">İptal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Departman Ekle -->
+    <div class="modal fade" id="modal-musteriyedepartmanbilgisiekle" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <!-- modal-lg eklendi -->
+            <div class="modal-content">
+                <form id="departmanEkleForm">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Servise yapılan Departman Kaydet</h5>
+                        <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                    </div>
+                    <div class="modal-body">
+                        <h5 class="modal-title">Yeni Departman Ekle</h5>
+                        <br />
+                        <input type="hidden" id="DepartmanModalMusteriID" />
+                        <div class="form-group">
+                            <label>Departman Adı</label>
+                            <input type="text" id="DepartmanAdi" class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label>Yetkili Kişi</label>
+                            <input type="text" id="YetkiliKisi" class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label>Telefon</label>
+                            <input type="text" id="DepartmanTelefon" class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label>Dahili</label>
+                            <input type="text" id="Dahili" class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label>Gsm</label>
+                            <input type="text" id="Gsm" class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="text" id="Email" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Departman Ekle</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">İptal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+
+@section Scripts {
+    <script>
+        $(function () {
+            // Yeni serviste Dropdowndan Müşteri seçildiğinde dropdowna müşteriID'sini alır load ile müşteriId ile müşteri ait Departmanları verileri getirir aynı zamanda ürünleri getirir
+            $('#MusteriDropdown').change(function () {
+                const musteriId = $(this).val();
+                $('#ModalMusteriID').val(musteriId);
+                $('#DepartmanModalMusteriID').val(musteriId);
+                loadProducts(musteriId); // müşteri seçildiğinde aşağıdaki loadProducts ile ürünleri getirir
+                loadDepartmans(musteriId); // müşteri seçildiğinde aşağıdaki load ile departmanları getirir
+            });
+
+            // Yeni serviste LoadProducts'tan gönderilen müşteriID ile ürünleri getirir
+            function loadProducts(musteriId) {
+                if (!musteriId) return;
+                $.getJSON('/Admin/Servis/GetProductsByCustomer', { musteriId: musteriId }, function (data) {
+                    const dropdown = $('#UrunDropdown');
+                    dropdown.empty();
+                    if (data.length > 0) {
+                        $.each(data, function (i, item) {
+                            dropdown.append($('<option>', {
+                                value: item.urunID,
+                                text: item.displayText
+                            }));
+                        });
+                    } else {
+                        dropdown.append('<option value="">Ürün bulunamadı</option>');
+                    }
+                });
+            }
+
+            // Yeni Serviste LoadDepartmanstan gönderilen müşteriID ile departman ve yetkili kişiyi döndürür
+            function loadDepartmans(musteriId) {
+                if (!musteriId) return; // Exit if no customer ID is provided
+
+                $.getJSON('/Admin/Servis/GetDepartmansByCustomer', { musteriId: musteriId }, function (data) {
+                    const dropdown = $('#DepartmanDropdown');
+                    dropdown.empty(); // Clear existing options
+
+                    if (data.length > 0) {
+                        $.each(data, function (i, item) {
+                            const optionText = 'Departman Adı: ' + item.departmanAdi + ' - Yetkili Kişi: ' + item.yetkiliKisi;
+                            dropdown.append($('<option>', {
+                                value: item.departmanID,
+                                text: optionText // Use both DepartmanAdi and YetkiliKisi
+                            }));
+                        });
+                    } else {
+                        dropdown.append('<option value="">Departman bulunamadı</option>');
+                    }
+                });
+            }
+
+            // Yeni serviste ürün ekle tıkladığında modal ile ürün ekler
+            $('#urunEkleForm').submit(function (e) {
+                e.preventDefault();
+
+                const musteriId = $('#ModalMusteriID').val();
+                const urunMarkasi = $('#UrunMarkasi').val().trim();
+                const urunModeli = $('#UrunModeli').val().trim();
+                const urunSeriNo = $('#UrunSeriNo').val().trim();
+
+                let hasError = false;
+
+                // Hataları temizle
+                $('.text-danger').remove();
+
+                // Kontroller
+                if (urunMarkasi === '') {
+                    $('#UrunMarkasi').after('<div class="text-danger mt-1">Ürün markası zorunludur.</div>');
+                    hasError = true;
+                }
+                if (urunModeli === '') {
+                    $('#UrunModeli').after('<div class="text-danger mt-1">Ürün modeli girilmelidir.</div>');
+                    hasError = true;
+                }
+
+                if (hasError) {
+                    return;
+                }
+
+                const urun = {
+                    UrunMarkasi: urunMarkasi,
+                    UrunModeli: urunModeli,
+                    UrunSeriNo: urunSeriNo,
+                    MusteriID: musteriId
+                };
+
+                $.ajax({
+                    url: '/Admin/Servis/UrunEkle',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(urun),
+                    success: function (res) {
+                        if (res.success) {
+                            $('#UrunMarkasi').val('');
+                            $('#UrunModeli').val('');
+                            $('#UrunSeriNo').val('');
+                            $('#modal-MusteriyeUrunbilgisiEkle').modal('hide');
+                            loadProducts(musteriId);
+
+                            // Success toast using SweetAlert2
+                            Swal.fire({
+                                toast: true,
+                                position: 'top-end',
+                                icon: 'success',
+                                title: 'Ürün kaydı başarılı!',
+                                showConfirmButton: false,
+                                timer: 2000,
+                                timerProgressBar: true,
+                                customClass: {
+                                    popup: 'colored-toast'
+                                }
+                            });
+                        } else {
+                            Swal.fire({
+                                toast: true,
+                                position: 'top-end',
+                                icon: 'error',
+                                title: 'Ürün kaydedilemedi!',
+                                showConfirmButton: false,
+                                timer: 5000,
+                                timerProgressBar: true
+                            });
+                        }
+                    },
+                    error: function () {
+                        Swal.fire({
+                            toast: true,
+                            position: 'top-end',
+                            icon: 'error',
+                            title: 'Sunucu hatası oluştu!',
+                            showConfirmButton: false,
+                            timer: 2500,
+                            timerProgressBar: true
+                        });
+                    }
+                });
+            });
+
+            // Yeni servis departman ekle butonuna tıklanırsa
+            $('#departmanEkleForm').submit(function (e) {
+                e.preventDefault();
+
+                // Önce input hatalarını temizle
+                $('.text-danger').remove();
+
+                let isValid = true;
+
+                const departmanAdi = $('#DepartmanAdi').val().trim();
+                const yetkiliKisi = $('#YetkiliKisi').val().trim();
+                const departmanTelefon = $('#DepartmanTelefon').val().trim();
+                const musteriId = $('#DepartmanModalMusteriID').val();
+                const gsm = $('#Gsm').val();
+                const dahili = $('#Dahili').val();
+                const email = $('#Email').val();
+
+                // Validation
+                if (departmanAdi === "") {
+                    $('#DepartmanAdi').after('<span class="text-danger">Departman Adı zorunludur.</span>');
+                    isValid = false;
+                }
+                if (departmanTelefon === "") {
+                    $('#DepartmanTelefon').after('<span class="text-danger">Telefon numarası zorunludur.</span>');
+                    isValid = false;
+                }
+                if (yetkiliKisi === "") {
+                    $('#YetkiliKisi').after('<span class="text-danger">Yetkili kişi zorunludur.</span>');
+                    isValid = false;
+                }
+
+                if (!isValid) {
+                    return;
+                }
+
+                const departman = {
+                    DepartmanAdi: departmanAdi,
+                    YetkiliKisi: yetkiliKisi,
+                    Telefon: departmanTelefon,
+                    Gsm: gsm,
+                    Dahili: dahili,
+                    Email: email,
+                    MusteriID: musteriId
+                };
+
+                // AJAX ile kayıt
+                $.ajax({
+                    url: '/Admin/Servis/DepartmanEkle',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(departman),
+                    success: function (res) {
+                        if (res.success) {
+                            $('#modal-musteriyedepartmanbilgisiEkle').modal('hide');
+                            $('#departmanEkleForm')[0].reset();
+                            $('.text-danger').remove(); // Eski hataları temizle
+                            loadDepartmans(musteriId);
+
+                            // Success Toast
+                            Swal.fire({
+                                toast: true,
+                                position: 'top-end',
+                                icon: 'success',
+                                title: 'Departman kaydı başarılı!',
+                                showConfirmButton: false,
+                                timer: 5000,
+                                timerProgressBar: true
+                            });
+                        } else {
+                            Swal.fire({
+                                toast: true,
+                                position: 'top-end',
+                                icon: 'error',
+                                title: 'Departman eklenirken hata oluştu!',
+                                showConfirmButton: false,
+                                timer: 5000,
+                                timerProgressBar: true
+                            });
+                        }
+                    },
+                    error: function () {
+                        Swal.fire({
+                            toast: true,
+                            position: 'top-end',
+                            icon: 'error',
+                            title: 'Sunucu hatası!',
+                            showConfirmButton: false,
+                            timer: 7000,
+                            timerProgressBar: true
+                        });
+                    }
+                });
+            });
+
+            // Yeni servis kayıt etme işlemi - FIX STARTS HERE
+            $('#servisForm').submit(function (e) {
+                e.preventDefault(); // Formun normal submit olmasını engelle
+
+                // Hataları sıfırla
+                $('#musteriError').hide();
+                $('#servisKonusuError').hide();
+                $('#servisAciklamasiError').hide();
+
+                let hasError = false;
+                const musteriId = $('#MusteriDropdown').val();
+                const servisKonusu = $('#ServisKonusuInput').val().trim();
+                const servisAciklamasi = $('#ServisAciklamasiInput').val().trim();
+
+                // Sadece 3 temel koşulu kontrol et
+                // 1. Müşteri seçildi mi kontrol
+                if (musteriId === '') {
+                    $('#musteriError').show();
+                    hasError = true;
+                }
+
+                // 2. Servis Konusu dolu mu kontrol
+                if (servisKonusu === '') {
+                    $('#servisKonusuError').show();
+                    hasError = true;
+                }
+
+                // 3. Servis Açıklaması dolu mu kontrol
+                if (servisAciklamasi === '') {
+                    $('#servisAciklamasiError').show();
+                    hasError = true;
+                }
+
+                if (hasError) {
+                    return; // Hata varsa Ajax'a gönderme
+                }
+
+                // Form verilerini al
+                var formData = new FormData(this);
+
+                // UrunID ve DepartmanID değerlerini kontrol et ve boşsa bile geçerli değerler ata
+                // Bu, backend'de null reference hatalarını önleyecek
+                if (!$('#UrunDropdown').val()) {
+                    // Ürün seçilmemiş, formData'dan UrunID'yi kaldır ve yerine varsayılan değer ata
+                    formData.delete('UrunID');
+                    // 0 değeri ekle - backend'de kontrol edilip işlenecek
+                    formData.append('UrunID', '0');
+                }
+
+                if (!$('#DepartmanDropdown').val()) {
+                    // Departman seçilmemiş, formData'dan DepartmanID'yi kaldır
+                    formData.delete('DepartmanID');
+                    // null kullanmak için controller'da null kontrolü gerekir
+                    formData.append('DepartmanID', '');
+                }
+
+                $.ajax({
+                    url: '/Admin/Servis/YeniServis',
+                    type: 'POST',
+                    data: formData,
+                    contentType: false,
+                    processData: false,
+                    success: function (res) {
+                        if (res.success) {
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Başarılı!',
+                                text: 'Servis kaydı başarıyla oluşturuldu.',
+                                confirmButtonColor: '#3085d6'
+                            }).then(() => {
+                                $('#servisForm')[0].reset();
+                                // İsteğe bağlı: sayfayı yenile veya listeye yönlendir
+                                // window.location.href = '/Admin/Servis/Liste';
+                            });
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Hata!',
+                                text: 'Servis kaydı sırasında bir hata oluştu.',
+                                confirmButtonColor: '#d33'
+                            });
+                        }
+                    },
+                    error: function (xhr) {
+                        console.log("Hata:", xhr.responseText);
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Sunucu Hatası!',
+                            text: 'İşlem sırasında bir hata oluştu.',
+                            confirmButtonColor: '#d33'
+                        });
+                    }
+                });
+            });
+
+            $('#MusteriDropdown').select2({
+                placeholder: "Müşteri Seçin",
+                allowClear: true
+            });
+
+            // $('#MusteriDropdown').select2({
+            //     placeholder: "Müşteri Seçin",
+            //     allowClear: true,
+            //     // Function to format how options are displayed in the dropdown list
+            //     templateResult: function (data) {
+            //         if (!data.id) { // Check if it's the "Seçiniz" option or not a real option
+            //             return data.text;
+            //         }
+            //         // Format for results: "Müşteri Adı : [Customer Name]"
+            //         return `Müşteri Adı : ${data.text}`;
+            //     },
+            //     // Function to format how the selected option is displayed in the Select2 box
+            //     templateSelection: function (data) {
+            //         if (!data.id) { // Check if it's the "Seçiniz" option or nothing selected
+            //             return data.text;
+            //         }
+            //         // Format for selection: "Müşteri Adı : [Customer Name]"
+            //         return `Müşteri Adı : ${data.text}`;
+            //     }
+            // });
+
+
+            $('#UrunDropdown').select2({
+                placeholder: "Ürün Seçin",
+                allowClear: true
+            });
+            $('#DepartmanDropdown').select2({
+                placeholder: "Departman Seçin",
+                allowClear: true
+            });
+        });
+    </script>
+
+ }

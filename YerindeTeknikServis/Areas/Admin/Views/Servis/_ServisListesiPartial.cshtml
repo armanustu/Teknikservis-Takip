@@ -1,0 +1,75 @@
+﻿@model List<ServisViewModel>
+<link href="~/css/AnasayfaServsListesiPartial.css" rel="stylesheet" />
+<section class="content">
+    <div class="container-fluid">
+        <div class="card mt-3">
+            <div class="card-header text-white" style="background-color:black;">
+                <h3 class="card-title">Servis Sonuçları</h3>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive-custom">
+                    <table id="servisDataTable" class="table table-bordered table-hover text-center" >
+    <thead>
+                            <tr class="text-center" style="background-color:#bebebe;">
+            <th style="background-color: red; color: white;">No</th>
+            <th>Müşteri</th>
+            <th>Konusu</th>
+            <th>Durumu</th>
+            <th>Bildirim Tarih</th>
+            <th>Yetkili</th>
+            <th>İlgilenen Personel</th>
+        </tr>
+    </thead>
+    <tbody>
+    @if (Model != null && Model.Any())
+    {
+        foreach (var item in Model)
+        {
+            <tr class="text-center">
+                <td><span class="badge bg-danger" style="font-size: 13px">@item.ServisID</span></td>
+                <td>@(item?.MusteriAdi ?? "—")</td>
+                <td>@(item?.ServisKonusu ?? "—")</td>
+                <td>@(item?.ServisDurumu ?? "—")</td>
+                <td><span class="badge bg-dark" style="font-size: 16px">@(item?.Tarih?.ToString("dd.MM.yyyy") ?? "—")</span></td>
+                <td>@(item?.YetkiliKisi ?? "—")</td>
+                <td><span class="badge bg-success" style="font-size: 16px">
+                                                @{
+                                                    var personelList = item.ilgilenenpersonelAdi.Split(", ");
+                                                    for (int i = 0; i < personelList.Length; i++)
+                                                    {
+                                                        @personelList[i]
+                                                        if (i < personelList.Length - 1)
+                                                        {
+                                                            if ((i + 1) % 3 == 0)
+                                                            {
+                                                                <br />
+                                                            }
+                                                            else
+                                                            {
+                                                                @:,
+                                                            }
+                                                            @:
+                                                        }
+                                                    }
+                                                }
+
+                </span></td>
+
+            </tr>
+        }
+    }
+    else
+    {
+        <tr class="text-center">
+            <td colspan="7">Servis kaydı bulunamadı.</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

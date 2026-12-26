@@ -1,0 +1,528 @@
+﻿@{
+    ViewData["Title"] = "AnaSayfa";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+@model List<ServisViewModel>
+<link href="~/css/anasayfaservslistesipartial.css" rel="stylesheet" />
+<!-- Content Header (Page header) -->
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h4 class="m-0">Teknolojik Bilgisayar | Teknik Servis Takip Programı</h4>
+            </div>
+            <!-- /.col -->
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">Teknik Servis</a></li>
+                    <li class="breadcrumb-item active">AnaSayfa</li>
+                </ol>
+            </div>
+            <!-- /.col -->
+        </div>
+        <!-- /.row -->
+    </div>
+    <!-- /.container-fluid -->
+</div>
+<!-- /.content-header -->
+
+<!-- Main content -->
+<section class="content">
+    <div class="container-fluid">
+
+        @await Component.InvokeAsync("TeknikServisDurumMenu")
+
+        @await Component.InvokeAsync("TeknikServisDurumAnasayfa")
+@*         <div id="servisTableContainer">
+            @await Html.PartialAsync("_ServisListesiPartial")
+        </div> *@
+   
+        <div id="servisTableContainer">
+
+        <div class="my-partial-scope">
+                
+              
+                @await Html.PartialAsync("_ServisListesiPartial")
+        </div>
+        </div>
+
+
+    </div><!-- /.container-fluid -->
+</section>
+
+ @section Scripts {
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+    <script>
+        $(document).on("click", ".servisDurumLink", function (e) {
+            e.preventDefault();
+            var servisDurumID = $(this).data("durum");
+            if (servisDurumID == 1) {
+                var reportModel = {
+                    copyText: '📋 Kopyala',
+                    copyTitle: 'Bildirilen Servis Bilgileri',
+                    excelText: '📊 Excel Aktar',
+                    excelTitle: 'Bildirilen Servis Bilgileri',
+                    pdfText: '📄 PDF Aktar',
+                    pdfTitle: 'Bildirilen Servis Bilgileri',
+                    printText: '🖨️ Yazdır',
+                    printTitle: 'Bildirilen Servis Bilgileri'
+                };
+            }
+            if (servisDurumID == 4) {
+                var reportModel = {
+                    copyText: '📋 Kopyala',
+                    copyTitle: 'Hazır Servis Bilgileri',
+                    excelText: '📊 Excel Aktar',
+                    excelTitle: 'Hazır Servis Bilgileri',
+                    pdfText: '📄 PDF Aktar',
+                    pdfTitle: 'Hazır Servis Bilgileri',
+                    printText: '🖨️ Yazdır',
+                    printTitle: 'Hazır Servis Bilgileri'
+                };
+            }
+            if (servisDurumID == 5) {
+                var reportModel = {
+                    copyText: '📋 Kopyala',
+                    copyTitle: 'İşlemdeki Servis Bilgileri',
+                    excelText: '📊 Excel Aktar',
+                    excelTitle: 'İşlemdeki Servis Bilgileri',
+                    pdfText: '📄 PDF Aktar',
+                    pdfTitle: 'İşlemdeki Servis Bilgileri',
+                    printText: '🖨️ Yazdır',
+                    printTitle: 'İşlemdeki Servis Bilgileri'
+                };
+            }
+            $.ajax({
+                url: '/Admin/Servis/GetServislerByDurum',
+                type: 'GET',
+                data: { servisDurumID: servisDurumID },
+                success: function (result) {
+                    $("#servisTableContainer").html(result);
+
+                    var table = $("#servisDataTable").DataTable({
+                        destroy: true,
+                        responsive: false, // DataTable'ın kendi responsive özelliğini kapatıyoruz
+                        scrollX: false, // Yatay scroll'u kapatıyoruz
+                        autoWidth: false, // Otomatik genişlik hesaplamasını kapatıyoruz
+                        dom: 'Bfrtip',
+                        "columnDefs": [
+                            {
+                                "targets": "_all",
+                                "className": "all"
+                            }
+                        ],
+                        buttons: [
+                            {
+                                extend: 'copy',
+                                text: reportModel.copyText,
+                                title: reportModel.copyTitle
+                            },
+                            {
+                                extend: 'excel',
+                                text: reportModel.excelText,
+                                title: reportModel.excelTitle
+                            },
+                            {
+                                extend: 'pdf',
+                                text: reportModel.pdfText,
+                                title: reportModel.pdfTitle,
+                                orientation: 'landscape',
+                                pageSize: 'A4',
+                                customize: function (doc) {
+                                    // Tablo içeriğini bul
+                                    var tableIndex = doc.content.findIndex(function (item) {
+                                        return item.table !== undefined;
+                                    });
+                                    // Sütun sayısını al
+                                    var colCount = doc.content[tableIndex].table.body[0].length;
+                                    // Her kolona eşit '*' genişlik ata
+                                    doc.content[tableIndex].table.widths = Array(colCount).fill('*');
+                                }
+                            },
+                            {
+                                extend: 'print',
+                                text: reportModel.printText,
+                                title: reportModel.printTitle
+                            }
+                        ],
+                        language: {
+                            url: '//cdn.datatables.net/plug-ins/1.10.21/i18n/Turkish.json'
+                        },
+                        drawCallback: function() {
+                            // Her çizim sonrası tablo genişliğini yeniden ayarla
+                            $(this.api().table().container()).css('width', '100%');
+                            $(this.api().table().node()).css('width', '100%');
+                        }
+                    });
+
+                    // Window resize eventi - tabloyu yeniden boyutlandır
+                    $(window).resize(function() {
+                        table.columns.adjust();
+                        $('#servisDataTable').css('width', '100%');
+                        $('#servisDataTable_wrapper').css('width', '100%');
+                    });
+
+                    // Sayfa yüklendikten sonra tablo boyutunu ayarla
+                    setTimeout(function() {
+                        table.columns.adjust();
+                        $('#servisDataTable').css('width', '100%');
+                        $('#servisDataTable_wrapper').css('width', '100%');
+                    }, 100);
+                }
+            });
+        });
+
+
+        $(document).on("click", ".servisKullanicininServisleri", function (e) {
+            e.preventDefault();
+
+            var url = $(this).attr("href");
+
+            $.ajax({
+                url: url,
+                type: 'GET',
+                success: function (result) {
+                    $("#servisTableContainer").html(result);
+
+                    var reportModel = {
+                        copyText: '📋 Kopyala',
+                        copyTitle: 'Kullanıcıya Ait Servisler',
+                        excelText: '📊 Excel Aktar',
+                        excelTitle: 'Kullanıcıya Ait Servisler',
+                        pdfText: '📄 PDF Aktar',
+                        pdfTitle: 'Kullanıcıya Ait Servisler',
+                        printText: '🖨️ Yazdır',
+                        printTitle: 'Kullanıcıya Ait Servisler'
+                    };
+
+                    var table = $('#servisDataTable').DataTable({
+                        destroy: true,
+                        dom: 'Bfrtip',
+                        responsive: false,
+                        scrollX: false,
+                        autoWidth: false,
+                        language: {
+                            url: 'https://cdn.datatables.net/plug-ins/1.13.1/i18n/tr.json'
+                        },
+                        buttons: [
+                            {
+                                extend: 'copy',
+                                text: reportModel.copyText,
+                                title: reportModel.copyTitle
+                            },
+                            {
+                                extend: 'excel',
+                                text: reportModel.excelText,
+                                title: reportModel.excelTitle
+                            },
+                            {
+                                extend: 'pdfHtml5',
+                                text: reportModel.pdfText,
+                                title: reportModel.pdfTitle,
+                                exportOptions: { columns: ':visible' },
+                                customize: function (doc) {
+                                    var tableIndex = doc.content.findIndex(function (item) {
+                                        return item.table !== undefined;
+                                    });
+                                    var colCount = doc.content[tableIndex].table.body[0].length;
+                                    doc.content[tableIndex].table.widths = Array(colCount).fill('*');
+                                }
+                            },
+                            {
+                                extend: 'print',
+                                text: reportModel.printText,
+                                title: reportModel.printTitle
+                            }
+                        ],
+                        columnDefs: [
+                            {
+                                targets: '_all',
+                                className: 'text-center'
+                            }
+                        ],
+                        columns: [
+                            {
+                                data: null,
+                                width: '8%',
+                                render: function (data, type, row, meta) {
+                                    return '<span class="badge badge-servis-no">' + data.ServisID + '</span>';
+                                }
+                            },
+                            {
+                                data: 'MusteriAdi',
+                                width: '15%'
+                            },
+                            {
+                                data: 'ServisKonusu',
+                                width: '15%'
+                            },
+                            {
+                                data: 'ServisDurumu',
+                                width: '14%',
+                                className: "text-center",
+                                render: function (data, type, row) {
+                                    var durumClass = "durum-" + (data ? data.replace(/\s+/g, '') : 'default');
+                                    return '<span class="servis-durumu ' + durumClass + '' + (data || '—') + '</span>';
+                                }
+                            },
+
+                           
+
+                            {
+                                data: 'Tarih',
+                                width: '12%',
+                                render: function (data) {
+                                    var tarihStr = data ? new Date(data).toLocaleDateString('tr-TR') : '—';
+                                    return '<span class="badge badge-tarih">' + tarihStr + '</span>';
+                                }
+                            },
+                            {
+                                data: 'YetkiliKisi',
+                                width: '12%'
+                            },
+                            {
+                                data: 'ilgilenenpersonelAdi',
+                                width: '15%',
+                                render: function (data) {
+                                    if (data) {
+                                        var personelList = data.split(", ");
+                                        var result = '';
+                                        for (var i = 0; i < personelList.length; i++) {
+                                            result += personelList[i];
+                                            if (i < personelList.length - 1) {
+                                                if ((i + 1) % 3 === 0) {
+                                                    result += '<br />';
+                                                } else {
+                                                    result += ', ';
+                                                }
+                                            }
+                                        }
+                                        return '<span class="badge badge-personel">' + result + '</span>';
+                                    }
+                                    return '<span class="badge badge-personel">—</span>';
+                                }
+                            },
+                            {
+                                data: 'ServisID',
+                                width: '11%',
+                                render: function (data) {
+                                    return '<a href="/Admin/Servis/ServisDetay/' + data + '" class="btn btn-sm btn-detay"><i class="fas fa-edit"></i> Detay</a>';
+                                }
+                            }
+                        ],
+                        drawCallback: function () {
+                            $(this.api().table().container()).css('width', '100%');
+                            $(this.api().table().node()).css('width', '100%');
+                        }
+                    });
+
+                    $(window).resize(function () {
+                        table.columns.adjust();
+                        $('#servisDataTable').css('width', '100%');
+                        $('#servisDataTable_wrapper').css('width', '100%');
+                    });
+
+                    setTimeout(function () {
+                        table.columns.adjust();
+                        $('#servisDataTable').css('width', '100%');
+                        $('#servisDataTable_wrapper').css('width', '100%');
+                    }, 100);
+                },
+                error: function (xhr, status, error) {
+                    Swal.fire("Hata", "Servisler yüklenirken bir hata oluştu.", "error");
+                }
+            });
+        });
+
+
+
+
+    </script>
+}
+
+
+@* 
+
+@section Scripts {
+    <script>
+        function initDataTable(title = 'Servis Bilgileri') {
+            // Önce mevcut DataTable'ı tamamen yok et
+            if ($.fn.DataTable.isDataTable('#servisDataTable')) {
+                $('#servisDataTable').DataTable().destroy();
+                $('#servisDataTable').empty();
+            }
+
+            return $('#servisDataTable').DataTable({
+                destroy: true,
+                responsive: false,
+                scrollX: false,
+                autoWidth: false,
+                dom: 'Bfrtip',
+                columnDefs: [{ targets: "_all", className: "all" }],
+                buttons: [
+                    { extend: 'copy', text: '📋 Kopyala', title },
+                    { extend: 'excel', text: '📊 Excel Aktar', title },
+                    {
+                        extend: 'pdf',
+                        text: '📄 PDF Aktar',
+                        title,
+                        orientation: 'landscape',
+                        pageSize: 'A4',
+                        customize: function (doc) {
+                            var tableIndex = doc.content.findIndex(item => item.table !== undefined);
+                            if (tableIndex !== -1 && doc.content[tableIndex].table && doc.content[tableIndex].table.body[0]) {
+                                var colCount = doc.content[tableIndex].table.body[0].length;
+                                doc.content[tableIndex].table.widths = Array(colCount).fill('*');
+                            }
+                        }
+                    },
+                    { extend: 'print', text: '🖨️ Yazdır', title }
+                ],
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.10.21/i18n/Turkish.json'
+                },
+                drawCallback: function () {
+                    $(this.api().table().container()).css('width', '100%');
+                    $(this.api().table().node()).css('width', '100%');
+                }
+            });
+        }
+
+        function reloadServisTable(url, title) {
+            console.log('AJAX URL:', url); // Debug için
+            console.log('Title:', title); // Debug için
+
+            // Loading göstergesi ekle
+            $("#servisTableContainer").html('<div class="text-center p-4"><i class="fas fa-spinner fa-spin fa-2x"></i><br>Yükleniyor...</div>');
+
+            $.ajax({
+                url: url,
+                type: 'GET',
+                dataType: 'html', // Response tipini belirt
+                cache: false, // Cache'i devre dışı bırak
+                success: function (result) {
+                    console.log('AJAX Success - Response length:', result.length); // Debug için
+                    console.log('Response preview:', result.substring(0, 200)); // İlk 200 karakter
+
+                    // Response boş mu kontrol et
+                    if (!result || result.trim() === '') {
+                        console.error('Empty response received');
+                        $("#servisTableContainer").html('<div class="alert alert-warning">Veri bulunamadı.</div>');
+                        return;
+                    }
+
+                    // Önce mevcut DataTable'ı yok et
+                    if ($.fn.DataTable.isDataTable('#servisDataTable')) {
+                        $('#servisDataTable').DataTable().destroy();
+                    }
+
+                    // Container'ı temizle ve yeni içeriği yükle
+                    $("#servisTableContainer").html(result);
+
+                    // DOM'un hazır olmasını bekle
+                    setTimeout(function () {
+                        // Table'ın varlığını kontrol et
+                        if ($('#servisDataTable').length === 0) {
+                            console.error('servisDataTable not found in response');
+                            return;
+                        }
+
+                        console.log('Table found, initializing DataTable...');
+                        let table = initDataTable(title);
+
+                        // Sütunları ayarla
+                        setTimeout(() => {
+                            if (table && typeof table.columns === 'object') {
+                                table.columns.adjust();
+                                $('#servisDataTable, #servisDataTable_wrapper').css('width', '100%');
+                            }
+                        }, 300);
+
+                        $(window).off('resize.servisTable').on('resize.servisTable', function () {
+                            if (table && typeof table.columns === 'object') {
+                                table.columns.adjust();
+                                $('#servisDataTable, #servisDataTable_wrapper').css('width', '100%');
+                            }
+                        });
+                    }, 500); // Bekleme süresini artır
+                },
+                error: function (xhr, status, error) {
+                    console.error('AJAX Error:', status, error); // Debug için
+                    console.error('Response Text:', xhr.responseText); // Hata detayı
+                    console.error('Status Code:', xhr.status); // HTTP status
+
+                    let errorMessage = 'Veri yüklenemedi.';
+                    if (xhr.status === 404) {
+                        errorMessage = 'Sayfa bulunamadı (404).';
+                    } else if (xhr.status === 500) {
+                        errorMessage = 'Sunucu hatası (500).';
+                    }
+
+                    $("#servisTableContainer").html(`<div class="alert alert-danger">${errorMessage}</div>`);
+                    Swal.fire("Hata", errorMessage, "error");
+                }
+            });
+        }
+
+        // Sayfa yüklendiğinde ilk DataTable'ı başlat
+        $(document).ready(function () {
+            console.log('Document ready');
+            if ($('#servisDataTable').length > 0) {
+                console.log('Initial table found, initializing...');
+                initDataTable();
+            } else {
+                console.log('No initial table found');
+            }
+        });
+
+        // Durum linklerine tıklama
+        $(document).on("click", ".servisDurumLink", function (e) {
+            e.preventDefault();
+            console.log('servisDurumLink clicked'); // Debug için
+
+            const durum = $(this).data("durum");
+            console.log('Durum ID:', durum); // Debug için
+
+            const titles = {
+                1: 'Bildirilen Servis Bilgileri',
+                4: 'Hazır Servis Bilgileri',
+                5: 'İşlemdeki Servis Bilgileri'
+            };
+
+            const title = titles[durum] || 'Servis Bilgileri';
+            const url = `/Admin/Servis/GetServislerByDurum?servisDurumID=${durum}`;
+
+            reloadServisTable(url, title);
+        });
+
+        // Kullanıcı servisleri linkine tıklama
+        $(document).on("click", ".servisKullanicininServisleri", function (e) {
+            e.preventDefault();
+            console.log('servisKullanicininServisleri clicked'); // Debug için
+
+            const href = $(this).attr("href");
+            console.log('Href:', href); // Debug için
+
+            reloadServisTable(href, 'Kullanıcıya Ait Servisler');
+        });
+
+        // Global AJAX error handler
+        $(document).ajaxError(function (event, xhr, settings, thrownError) {
+            console.error('Global AJAX Error:', {
+                url: settings.url,
+                status: xhr.status,
+                error: thrownError,
+                responseText: xhr.responseText
+            });
+        });
+    </script>
+} *@
+
+
+
+
+
+
+
+
+

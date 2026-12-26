@@ -1,0 +1,27 @@
+﻿@model IEnumerable<IdentityUser>
+
+<table class="table table-bordered" id="usersTable">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>User Name</th>
+            <th>Role</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>@user.UserName</td>
+                <td>
+                    <!-- Role fetching logic here -->
+                </td>
+                <td>
+                    <!-- Action buttons (e.g., delete, edit) -->
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

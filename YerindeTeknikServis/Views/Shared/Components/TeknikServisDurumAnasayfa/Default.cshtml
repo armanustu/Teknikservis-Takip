@@ -1,0 +1,64 @@
+﻿@model List<ServisDurumDTO>
+
+<div class="row">
+    <div class="col-lg-3 col-6 d-flex align-items-stretch">
+        <!-- small box -->
+        <div class="small-box bg-info w-100 d-flex flex-column justify-content-between">
+            <div class="inner">
+                <h3>
+                    <span id="Index_lblServisSayim">@ViewBag.ServisSayisi</span>
+                </h3>
+
+                <p>Benim Servislerim</p>
+            </div>
+            <div class="icon">
+                <i class="ion ion-person"></i>
+            </div>
+            <a href="/Admin/Servis/GetKullanicininServisleri" class="small-box-footer servisKullanicininServisleri">
+                Benim Servislerim <i class="fas fa-arrow-circle-right"></i>
+            </a>
+        </div>
+    </div>
+
+    @foreach (var item in Model)
+    {
+        var boxColor = item.ServisDurumID switch
+        {
+            1 => "bg-danger",
+            4 => "bg-success",
+            5 => "bg-warning",
+            _ => "bg-info"
+        };
+
+        var icon = item.ServisDurumID switch
+        {
+            1 => "ion-alert-circled",
+            4 => "ion-checkmark",
+            5 => "ion-refresh",
+            _ => "ion-alert"
+        };
+
+        var buttonId = item.ServisDurumID switch
+        {
+            1 => "btn1",
+            4 => "btn4",
+            5 => "btn3",
+            _ => "btnX"
+        };
+
+        <div class="col-lg-3 col-6 d-flex align-items-stretch">
+            <div class="small-box @boxColor w-100 d-flex flex-column justify-content-between">
+                <div class="inner">
+                    <h3>@item.ServisSayisi</h3>
+                    <p>@item.ServisDurumAdi</p>
+                </div>
+                <div class="icon">
+                    <i class="ion @icon"></i>
+                </div>
+                <a href="javascript:void(0);" class="small-box-footer servisDurumLink" data-durum="@item.ServisDurumID" id="@buttonId">
+                    Tümünü Gör <i class="fas fa-arrow-circle-right"></i>
+                </a>
+            </div>
+        </div>
+    }
+</div>

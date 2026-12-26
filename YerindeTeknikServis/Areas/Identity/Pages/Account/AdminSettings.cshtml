@@ -1,0 +1,126 @@
+﻿@page
+@model YerindeTeknikServis.Areas.Identity.Pages.Account.AdminSettingsModel
+@{
+    ViewData["Title"] = "Admin Ayarları";
+}
+
+
+<div class="container mt-4">
+    <h4>Kullanıcı Yönetimi</h4>
+    <button class="btn btn-primary mb-2" onclick="showAddModal()">Yeni Kullanıcı Ekle</button>
+    <table class="table table-bordered" id="userTable">
+        <thead>
+            <tr>
+                <th>Kullanıcı Adı</th>
+                <th>Ad</th>
+                <th>Soyad</th>
+                <th>Email</th>
+                <th>Rol</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<!-- Kullanıcı Modal -->
+<div class="modal fade" id="userModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <form id="userForm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Kullanıcı</h5>
+                    <button type="button" class="close" data-bs-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="Id" />
+                    <div class="form-group"><label>Ad</label><input name="Name" class="form-control" required /></div>
+                    <div class="form-group"><label>Soyad</label><input name="SurName" class="form-control" required /></div>
+                    <div class="form-group"><label>Email</label><input name="Email" type="email" class="form-control" required /></div>
+                    <div class="form-group"><label>Kullanıcı Adı</label><input name="UserName" class="form-control" required /></div>
+                    <div class="form-group"><label>Şifre</label><input name="Password" type="password" class="form-control" /></div>
+                    <div class="form-group"><label>Şifre Tekrar</label><input name="ConfirmPassword" type="password" class="form-control" /></div>
+                    <div class="form-group"><label>Rol</label><input name="Role" class="form-control" required /></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Kaydet</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let userModal = new bootstrap.Modal(document.getElementById('userModal'));
+
+        function loadUsers() {
+            fetch('?handler=UsersList').then(r => r.json()).then(data => {
+                let tbody = $('#userTable tbody');
+                tbody.empty();
+                data.forEach(user => {
+                    tbody.append(`<tr>
+                                <td>${user.userName}</td>
+                                <td>${user.name}</td>
+                                <td>${user.surname}</td>
+                                <td>${user.email}</td>
+                                <td>${user.role}</td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="editUser('${user.id}')">Düzenle</button>
+                                    <button class="btn btn-sm btn-danger" onclick="deleteUser('${user.id}')">Sil</button>
+                                </td>
+                            </tr>`);
+                });
+            });
+        }
+
+        function showAddModal() {
+            $('#userForm')[0].reset();
+            $('input[name="Id"]').val('');
+            userModal.show();
+        }
+
+        function editUser(id) {
+            fetch(`?handler=GetUser&id=${id}`).then(r => r.json()).then(user => {
+                for (let key in user) {
+                    $(`input[name="${key}"]`).val(user[key]);
+                }
+                userModal.show();
+            });
+        }
+
+        function deleteUser(id) {
+            if (confirm("Kullanıcı silinsin mi?")) {
+                fetch('?handler=DeleteUser', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `id=${id}`
+                }).then(r => r.json()).then(res => {
+                    alert(res.message);
+                    if (res.success) loadUsers();
+                });
+            }
+        }
+
+        $('#userForm').submit(function (e) {
+            e.preventDefault();
+            let formData = $(this).serialize();
+            let handler = $('input[name="Id"]').val() ? 'UpdateUser' : 'AddUser';
+
+            fetch(`?handler=${handler}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: formData
+            }).then(r => r.json()).then(res => {
+                alert(res.message);
+                if (res.success) {
+                    userModal.hide();
+                    loadUsers();
+                }
+            });
+        });
+
+        $(document).ready(loadUsers);
+    </script>
+}

@@ -1,0 +1,60 @@
+﻿    <div class="content-header">
+    <div class="container-fluid">
+        <div class="card">
+            <div class="card card-dark">
+                <div class="card-header">
+                    <h3 class="card-title">Kayıtlı Servis Bilgilerim</h3>
+                </div>
+            </div>
+            <!-- /.card-header -->
+            <div class="card-body">
+                <table id="example" class="display table table-bordered" style="width:100%">
+                    <thead style="background-color: black;color:white">
+                        <tr>
+                            <th>Ad</th>
+                            <th>Soyad</th>
+                            <th>Yaş</th>
+                            <th>Ülke</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ali</td>
+                            <td>Yılmaz</td>
+                            <td>30</td>
+                            <td>Türkiye</td>
+                        </tr>
+                        <tr>
+                            <td>Ayşe</td>
+                            <td>Demir</td>
+                            <td>25</td>
+                            <td>Türkiye</td>
+                        </tr>
+                        <tr>
+                            <td>Mehmet</td>
+                            <td>Öztürk</td>
+                            <td>40</td>
+                            <td>Türkiye</td>
+                        </tr>
+                        <tr>
+                            <td>Fatma</td>
+                            <td>Aslan</td>
+                            <td>35</td>
+                            <td>Türkiye</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                @section Scripts{
+                    <script>
+                        $(function () {
+                            var reportModel = new ReportModel('Kopyala', 'Teknolojik Bilgisayar Teknik Servis Takip Programı', 'Excel Aktar', 'Teknolojik Bilgisayar Teknik Servis Takip Programı', 'Pdfe Aktar', 'Teknolojik Bilgisayar Teknik Servis Takip Programı', 'Yazdır', 'Teknolojik Bilgisayar Teknik Servis Takip Programı');
+                            report(reportModel);
+                        });
+                    </script>
+                }
+            </div>
+            <!-- /.card-body -->
+        </div>
+    </div>
+</div>

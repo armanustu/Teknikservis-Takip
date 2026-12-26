@@ -1,0 +1,103 @@
+﻿@* 
+@model List<Asama>
+@foreach (var asama in Model)
+{
+    <div class="card mb-3 shadow-sm" style="background-color: #f8f9fa;">
+        <div class="card-body">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <p class="mb-1 fw-bold fs-5">
+                        <span class="text-primary">Aşama:</span>
+                        @(string.IsNullOrWhiteSpace(asama.AsamaAciklama) ? "Yok" : asama.AsamaAciklama)
+                    </p>
+                    <p class="mb-1 fw-bold fs-5">
+                        <span class="text-success">Kullanıcı:</span>
+                        @(
+                            asama.ApplicationUser != null &&
+                            !string.IsNullOrWhiteSpace(asama.ApplicationUser.Name) &&
+                            !string.IsNullOrWhiteSpace(asama.ApplicationUser.Surname)
+                            ? asama.ApplicationUser.Name + " " + asama.ApplicationUser.Surname
+                            : "Yok"
+                        )
+                    </p>
+                    <p class="mb-1 fw-bold fs-5">
+                        <span class="text-info">Servis Durumu:</span>
+                        @(asama.Servis?.ServisDurum?.ServisDurumAdi ?? "Yok")
+                    </p>
+                    <p class="mb-1 fw-bold fs-5">
+                        <span class="text-warning">Kategori Servis Adı:</span>
+                        @(asama.Servis?.KategoriServisType?.KategoriServisTypeAdi ?? "Yok")
+                    </p>
+                    <p class="mb-2 fw-bold fs-6" style="background-color:black; color:white; display:inline-block; padding:4px 8px; border-radius:5px;">
+                        @(asama.AsamaDateTime.HasValue ? asama.AsamaDateTime.Value.ToString("dd.MM.yyyy HH:mm") : "Yok")
+                    </p>
+                </div>
+                <div class="text-end">
+                    <button class="btn btn-sm btn-outline-primary me-1"
+                            onclick="editAsama(@asama.AsamaID, '@asama.AsamaAciklama', @asama.Gizle.ToString().ToLower())">
+                        <i class="fas fa-edit"></i> Düzenle
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger"
+                            onclick="deleteAsama(@asama.AsamaID)">
+                        <i class="fas fa-trash-alt"></i> Sil
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+ *@
+
+
+@model List<Asama>
+
+@foreach (var asama in Model)
+{
+    <div class="card mb-3 shadow-sm" style="background-color: #f8f9fa;">
+        <div class="card-body d-flex flex-column justify-content-between" style="min-height: 200px;">
+            <!-- Aşama Açıklama - Ortalanmış -->
+            <div class="text-center mb-3 p-3 rounded" style="background-color: #6c757d; color: white;">
+                <h5 class="fw-bold mb-0">
+                    @(string.IsNullOrWhiteSpace(asama.AsamaAciklama) ? "Yok" : asama.AsamaAciklama)
+                </h5>
+            </div>
+
+            <!-- Diğer Bilgiler -->
+            <div class="mb-3">
+                <p class="mb-1 fw-bold fs-5">
+                    <span class="text-success">Kullanıcı:</span>
+                    @(
+                        asama.ApplicationUser != null &&
+                        !string.IsNullOrWhiteSpace(asama.ApplicationUser.Name) &&
+                        !string.IsNullOrWhiteSpace(asama.ApplicationUser.Surname)
+                        ? asama.ApplicationUser.Name + " " + asama.ApplicationUser.Surname
+                        : "Yok"
+                        )
+                </p>
+                <p class="mb-1 fw-bold fs-5">
+                    <span class="text-info">Servis Durumu:</span>
+                    @(asama.Servis?.ServisDurum?.ServisDurumAdi ?? "Yok")
+                </p>
+                <p class="mb-1 fw-bold fs-5">
+                    <span class="text-warning">Kategori Servis Adı:</span>
+                    @(asama.Servis?.KategoriServisType?.KategoriServisTypeAdi ?? "Yok")
+                </p>
+                <p class="fw-bold fs-6" style="background-color:black; color:white; display:inline-block; padding:4px 8px; border-radius:5px;">
+                    @(asama.AsamaDateTime.HasValue ? asama.AsamaDateTime.Value.ToString("dd.MM.yyyy HH:mm") : "Yok")
+                </p>
+            </div>
+
+            <!-- Butonlar - Alta ve Sağa Hizalı -->
+            <div class="text-end mt-auto">
+                <button class="btn btn-sm btn-outline-primary me-2"
+                        onclick="editAsama(@asama.AsamaID, '@asama.AsamaAciklama', @asama.Gizle.ToString().ToLower())">
+                    <i class="fas fa-edit"></i> Düzenle
+                </button>
+                <button class="btn btn-sm btn-outline-danger"
+                        onclick="deleteAsama(@asama.AsamaID)">
+                    <i class="fas fa-trash-alt"></i> Sil
+                </button>
+            </div>
+        </div>
+    </div>
+}

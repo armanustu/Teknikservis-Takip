@@ -1,0 +1,3142 @@
+﻿@model MusteriAyrintiViewModel
+@{
+    ViewData["Title"] = "MusteriAyrinti";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+@*11   <style>
+    /* Responsive table styling */
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+   
+
+
+
+    #tableMusteriServisleri thead th,
+    #tableMusteriDepartmanlari thead th,
+    #tableMusteriUrunleri thead th {
+        background-color: #bebebe;
+        color: black;
+        white-space: nowrap;
+        min-width: 100px;
+    }
+
+    /* DataTables responsive styling */
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+        background-color: #007bff !important;
+        color: white !important;
+        border: 1px solid #007bff !important;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        background-color: white !important;
+        color: #007bff !important;
+        border: 1px solid #007bff !important;
+        border-radius: 4px;
+        margin: 2px;
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+        background-color: #007bff !important;
+        color: white !important;
+    }
+
+    .dt-button {
+        background-color: #bebebe !important;
+        color: black !important;
+        border: none;
+        border-radius: 4px;
+        margin: 2px;
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    /* Action buttons - kırılma yok, scroll yok */
+    .action-buttons {
+        display: flex;
+        gap: 5px;
+        margin-bottom: 20px;
+        justify-content: space-between;
+    }
+
+    .action-buttons .btn {
+        flex: 1;
+        white-space: nowrap;
+        font-size: 12px;
+        padding: 8px 6px;
+        text-overflow: ellipsis;
+        overflow: hidden;
+    }
+
+    /* Navigation tabs - kırılma yok, scroll yok */
+    .nav-tabs {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        justify-content: space-between;
+        border-bottom: 1px solid #dee2e6;
+        background-color: black;
+    }
+    
+    .nav-tabs .nav-link {
+        flex: 1 !important;
+        white-space: nowrap !important;
+        text-align: center;
+        font-size: 13px;
+        padding: 8px 4px;
+        margin-right: 1px;
+        border-radius: 4px 4px 0 0 !important;
+        background-color: black;
+        color: white;
+        border: none;
+        text-overflow: ellipsis;
+        overflow: hidden;
+    }
+
+    /* Aktif tab styling */
+    .nav-tabs .nav-link.active {
+        background-color: white !important;
+        color: black !important;
+        border: none !important;
+        border-bottom: 2px solid white !important;
+    }
+
+    .nav-tabs .nav-link:hover {
+        background-color: white !important;
+        color: black !important;
+        border: none !important;
+    }
+
+    .nav-tabs .nav-link:focus {
+        background-color: white !important;
+        color: black !important;
+        border: none !important;
+        box-shadow: none !important;
+        outline: none !important;
+    }
+
+    /* Mobile optimizations - tüm boyutlarda geçerli */
+    @@media (max-width: 1200px) {
+        .action-buttons .btn {
+            font-size: 11px;
+            padding: 6px 4px;
+        }
+        
+        .nav-tabs .nav-link {
+            font-size: 12px;
+            padding: 6px 3px;
+        }
+    }
+
+    @@media (max-width: 992px) {
+        .action-buttons .btn {
+            font-size: 10px;
+            padding: 5px 3px;
+        }
+        
+        .nav-tabs .nav-link {
+            font-size: 11px;
+            padding: 5px 2px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .container-fluid {
+            padding: 5px;
+        }
+        
+        .action-buttons {
+            gap: 3px;
+            margin-bottom: 15px;
+        }
+        
+        .action-buttons .btn {
+            font-size: 9px;
+            padding: 4px 2px;
+        }
+        
+        .nav-tabs .nav-link {
+            font-size: 10px;
+            padding: 4px 2px;
+        }
+        
+        .card-title {
+            font-size: 1rem;
+        }
+        
+        .form-control {
+            font-size: 16px; /* Prevents zoom on mobile */
+        }
+        
+        .dataTables_wrapper .dataTables_length,
+        .dataTables_wrapper .dataTables_filter,
+        .dataTables_wrapper .dataTables_info,
+        .dataTables_wrapper .dataTables_paginate {
+            text-align: center;
+            margin: 10px 0;
+        }
+        
+        .dt-buttons {
+            text-align: center;
+            margin: 10px 0;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .action-buttons .btn {
+            font-size: 8px;
+            padding: 3px 1px;
+        }
+        
+        .nav-tabs .nav-link {
+            font-size: 9px;
+            padding: 3px 1px;
+        }
+        
+        .card {
+            margin-bottom: 10px;
+        }
+        
+        .btn-lg {
+            padding: 8px 12px;
+            font-size: 0.9rem;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .action-buttons .btn {
+            font-size: 7px;
+            padding: 2px 1px;
+        }
+        
+        .nav-tabs .nav-link {
+            font-size: 8px;
+            padding: 2px 1px;
+        }
+    }
+
+    /* Tab content responsive */
+    .tab-content {
+        min-height: 400px;
+    }
+
+    /* Form responsive improvements */
+    .form-horizontal .col-sm-3 {
+        margin-bottom: 5px;
+    }
+
+    @@media (max-width: 576px) {
+        .form-horizontal .col-sm-3,
+        .form-horizontal .col-sm-9 {
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+    }
+
+    /* Scrollbar styling for webkit browsers */
+    .action-buttons::-webkit-scrollbar,
+    .nav-tabs::-webkit-scrollbar {
+        height: 4px;
+    }
+
+    .action-buttons::-webkit-scrollbar-track,
+    .nav-tabs::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+    }
+
+    .action-buttons::-webkit-scrollbar-thumb,
+    .nav-tabs::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 10px;
+    }
+
+    .action-buttons::-webkit-scrollbar-thumb:hover,
+    .nav-tabs::-webkit-scrollbar-thumb:hover {
+        background: #555;
+    }
+</style>   *@
+
+
+
+
+@* <style>
+    /* GENEL RESPONSIVE CONTAINER AYARLARI */
+    .content .container-fluid {
+        padding: 2px;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* CARD AYARLARI */
+    .card {
+        margin: 0 0 10px 0;
+        border: 1px solid #dee2e6;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        border-radius: 8px;
+        width: 100%;
+    }
+
+    .card-body {
+        padding: 10px;
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .card-header {
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 8px 8px 0 0 !important;
+    }
+
+    /* DATATABLE WRAPPER AYARLARI - HER İKİ TABLO İÇİN */
+    .dataTables_wrapper {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow-x: hidden !important;
+    }
+
+    /* ANA TABLO AYARLARI - HER İKİ TABLO İÇİN */
+    #servisTable,
+    #tableMusteriServisleri {
+        width: 100% !important;
+        table-layout: fixed !important;
+        margin: 0 !important;
+        border-collapse: collapse;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    #servisTable_wrapper,
+    #tableMusteriServisleri_wrapper {
+        width: 100% !important;
+        overflow-x: hidden !important;
+    }
+
+    /* TABLO BAŞLIK AYARLARI - HER İKİ TABLO İÇİN */
+    #servisTable thead th,
+    #tableMusteriServisleri thead th,
+    #tableMusteriDepartmanlari thead th,
+    #tableMusteriUrunleri thead th {
+        background-color: #bebebe !important;
+        color: black !important;
+        text-align: center;
+        vertical-align: middle;
+        font-weight: bold;
+        border: 1px solid #dee2e6;
+        white-space: normal;
+        word-wrap: break-word;
+        overflow: hidden;
+        padding: 10px 8px;
+        font-size: 14px;
+    }
+
+    /* İlk sütun özel renk - HER İKİ TABLO İÇİN */
+    #servisTable thead th:first-child,
+    #tableMusteriServisleri thead th:first-child {
+        background-color: red !important;
+        color: white !important;
+    }
+
+    /* TABLO HÜCRE AYARLARI - HER İKİ TABLO İÇİN */
+    #servisTable tbody td,
+    #tableMusteriServisleri tbody td {
+        text-align: center;
+        vertical-align: middle;
+        border: 1px solid #dee2e6;
+        white-space: normal;
+        word-wrap: break-word;
+        overflow: hidden;
+        padding: 8px 6px;
+        font-size: 14px;
+    }
+
+    /* SÜTUN GENİŞLİK DAĞILIMI - DESKTOP - SERVİS TABLOSU */
+    #servisTable th:nth-child(1),
+    #servisTable td:nth-child(1) {
+        width: 8% !important;
+        min-width: 60px;
+    }
+
+    #servisTable th:nth-child(2),
+    #servisTable td:nth-child(2) {
+        width: 15% !important;
+        min-width: 100px;
+    }
+
+    #servisTable th:nth-child(3),
+    #servisTable td:nth-child(3) {
+        width: 15% !important;
+        min-width: 100px;
+    }
+
+    #servisTable th:nth-child(4),
+    #servisTable td:nth-child(4) {
+        width: 12% !important;
+        min-width: 90px;
+    }
+
+    #servisTable th:nth-child(5),
+    #servisTable td:nth-child(5) {
+        width: 12% !important;
+        min-width: 90px;
+    }
+
+    #servisTable th:nth-child(6),
+    #servisTable td:nth-child(6) {
+        width: 12% !important;
+        min-width: 90px;
+    }
+
+    #servisTable th:nth-child(7),
+    #servisTable td:nth-child(7) {
+        width: 15% !important;
+        min-width: 100px;
+    }
+
+    #servisTable th:nth-child(8),
+    #servisTable td:nth-child(8) {
+        width: 11% !important;
+        min-width: 80px;
+    }
+
+    /* SÜTUN GENİŞLİK DAĞILIMI - DESKTOP - MÜŞTERİ SERVİSLERİ TABLOSU */
+    #tableMusteriServisleri th:nth-child(1),
+    #tableMusteriServisleri td:nth-child(1) {
+        width: 10% !important;
+        min-width: 60px;
+    }
+
+    #tableMusteriServisleri th:nth-child(2),
+    #tableMusteriServisleri td:nth-child(2) {
+        width: 18% !important;
+        min-width: 120px;
+    }
+
+    #tableMusteriServisleri th:nth-child(3),
+    #tableMusteriServisleri td:nth-child(3) {
+        width: 20% !important;
+        min-width: 130px;
+    }
+
+    #tableMusteriServisleri th:nth-child(4),
+    #tableMusteriServisleri td:nth-child(4) {
+        width: 15% !important;
+        min-width: 100px;
+    }
+
+    #tableMusteriServisleri th:nth-child(5),
+    #tableMusteriServisleri td:nth-child(5) {
+        width: 18% !important;
+        min-width: 120px;
+    }
+
+    #tableMusteriServisleri th:nth-child(6),
+    #tableMusteriServisleri td:nth-child(6) {
+        width: 19% !important;
+        min-width: 100px;
+    }
+
+    /* BADGE STİLLERİ - RESPONSIVE */
+    .badge-servis-no {
+        background-color: #dc3545;
+        color: white;
+        font-size: 16px;
+        padding: 6px 10px;
+        border-radius: 8px;
+        font-weight: bold;
+        display: inline-block;
+        word-break: break-all;
+    }
+
+    .badge-tarih {
+        background-color: #343a40;
+        color: white;
+        font-size: 13px;
+        padding: 6px 10px;
+        border-radius: 5px;
+        font-weight: bold;
+        display: inline-block;
+        word-break: break-all;
+    }
+
+    .badge-personel {
+        background-color: #28a745;
+        color: white;
+        font-size: 15px;
+        padding: 6px 10px;
+        border-radius: 5px;
+        font-weight: bold;
+        display: inline-block;
+        word-break: break-all;
+    }
+
+    /* SERVİS DURUM STİLLERİ - RESPONSIVE */
+    .servis-durumu {
+        font-size: 6px !important;
+        padding: 2px 1px !important;
+        min-width: auto !important;
+        line-height: 1.1 !important;
+    }
+
+
+    /* Servis Durum Renkleri */
+    .durum-Bildirilen { background-color: #dc3545; color: white; }
+    .durum-Garantide { background-color: #28a745; color: white; }
+    .durum-GarantiyeGidecek { background-color: #fd7e14; color: white; }
+    .durum-Tamalandı, .durum-Hazır { background-color: #007bff; color: white; }
+    .durum-Devamediyor, .durum-İşlemde { background-color: #6f42c1; color: white; }
+    .durum-OnayBekleyen { background-color: #b8860b; color: white; }
+    .durum-ParçaBekleyen { background-color: #a0522d; color: white; }
+    .durum-TeslimEdildi { background-color: #dc143c; color: white; }
+    .durum-UzaktanYardım { background-color: #6c757d; color: white; }
+    .durum-Yerindeservis { background-color: #006400; color: white; }
+    .durum-default { background-color: #6c757d; color: white; }
+
+    /* DETAY BUTON STİLİ - RESPONSIVE */
+    .btn-detay {
+        background-color: #17a2b8;
+        border-color: #17a2b8;
+        color: white;
+        font-size: 13px;
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-weight: bold;
+        white-space: nowrap;
+    }
+
+    .btn-detay:hover {
+        background-color: #138496;
+        border-color: #117a8b;
+        color: white;
+    }
+
+    /* DATATABLE BUTONLARI - RESPONSIVE */
+    .dt-button {
+        background-color: #bebebe !important;
+        color: black !important;
+        border: none;
+        border-radius: 4px;
+        padding: 6px 12px;
+        margin: 2px;
+        font-weight: bold;
+        font-size: 12px;
+    }
+
+    .dt-button:hover {
+        background-color: #a0a0a0 !important;
+        color: black !important;
+    }
+
+    .dt-buttons {
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    /* PAGINATION STİLLERİ */
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+        background-color: #007bff !important;
+        color: white !important;
+        border: 1px solid #007bff !important;
+        border-radius: 4px;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        background-color: white !important;
+        color: #007bff !important;
+        border: 1px solid #007bff !important;
+        border-radius: 4px;
+        margin: 2px;
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+        background-color: #007bff !important;
+        color: white !important;
+    }
+
+    /* DATATABLE KONTROLLERI */
+    .dataTables_length,
+    .dataTables_filter,
+    .dataTables_info,
+    .dataTables_paginate {
+        font-size: 12px;
+    }
+
+    .dataTables_length select {
+        padding: 4px 8px;
+        border-radius: 4px;
+        border: 1px solid #ced4da;
+        font-size: 14px;
+    }
+
+    .dataTables_filter input {
+        padding: 4px 8px;
+        border-radius: 4px;
+        border: 1px solid #ced4da;
+        margin-left: 5px;
+        font-size: 14px;
+    }
+
+    /* TABLO HOVER EFEKTİ */
+    #servisTable tbody tr:nth-child(even),
+    #tableMusteriServisleri tbody tr:nth-child(even) {
+        background-color: #f8f9fa;
+    }
+
+    #servisTable tbody tr:hover,
+    #tableMusteriServisleri tbody tr:hover {
+        background-color: #e9ecef !important;
+    }
+
+    /* FORM STİLLERİ */
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-control {
+        font-size: 14px;
+        padding: 8px 12px;
+    }
+
+    .btn {
+        font-size: 14px;
+        padding: 8px 16px;
+    }
+
+    /* TABLE RESPONSIVE CONTAINER */
+    .table-responsive-custom {
+        width: 100%;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Action buttons - kırılma yok, scroll yok */
+    .action-buttons {
+        display: flex;
+        gap: 5px;
+        margin-bottom: 20px;
+        justify-content: space-between;
+    }
+
+    .action-buttons .btn {
+        flex: 1;
+        white-space: nowrap;
+        font-size: 12px;
+        padding: 8px 6px;
+        text-overflow: ellipsis;
+        overflow: hidden;
+    }
+
+    /* Navigation tabs - kırılma yok, scroll yok */
+    .nav-tabs {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        justify-content: space-between;
+        border-bottom: 1px solid #dee2e6;
+        background-color: black;
+    }
+    
+    .nav-tabs .nav-link {
+        flex: 1 !important;
+        white-space: nowrap !important;
+        text-align: center;
+        font-size: 13px;
+        padding: 8px 4px;
+        margin-right: 1px;
+        border-radius: 4px 4px 0 0 !important;
+        background-color: black;
+        color: white;
+        border: none;
+        text-overflow: ellipsis;
+        overflow: hidden;
+    }
+
+    /* Aktif tab styling */
+    .nav-tabs .nav-link.active {
+        background-color: white !important;
+        color: black !important;
+        border: none !important;
+        border-bottom: 2px solid white !important;
+    }
+
+    .nav-tabs .nav-link:hover {
+        background-color: white !important;
+        color: black !important;
+        border: none !important;
+    }
+
+    .nav-tabs .nav-link:focus {
+        background-color: white !important;
+        color: black !important;
+        border: none !important;
+        box-shadow: none !important;
+        outline: none !important;
+    }
+
+    /* TABLET RESPONSIVE (768px ve altı) */
+    @@media (max-width: 768px) {
+        .content .container-fluid {
+            padding: 1px;
+        }
+
+        .card-body {
+            padding: 8px;
+        }
+
+        .card-header {
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        #servisTable thead th,
+        #tableMusteriServisleri thead th {
+            text-overflow: ellipsis !important;
+            overflow: hidden !important;
+            white-space: nowrap !important;
+            max-width: 0 !important;
+            padding: 3px 1px !important;
+            font-size: 8px !important;
+            line-height: 1.1 !important;
+        }
+        #servisTable tbody td,
+        #tableMusteriServisleri tbody td {
+            text-overflow: ellipsis !important;
+            overflow: hidden !important;
+            white-space: nowrap !important;
+            max-width: 0 !important;
+            padding: 2px 1px !important;
+            vertical-align: middle !important;
+        }
+
+        .badge-servis-no {
+            font-size: 7px !important;
+            padding: 2px 3px !important;
+            line-height: 1.1 !important;
+        }
+
+        .badge-tarih {
+            font-size: 6px !important;
+            padding: 2px 1px !important;
+            line-height: 1.1 !important;
+        }
+
+        .badge-personel {
+            font-size: 10px !important;
+            padding: 3px 5px !important;
+        }
+
+        .servis-durumu {
+            font-size: 9px;
+            padding: 3px 6px;
+            min-width: 60px;
+        }
+
+        .btn-detay {
+            font-size: 9px !important;
+            padding: 3px 6px !important;
+        }
+
+        .dt-button {
+            font-size: 9px !important;
+            padding: 3px 6px !important;
+        }
+
+        /* Tablet için sütun genişlikleri - Servis Tablosu */
+        #servisTable th:nth-child(1),
+        #servisTable td:nth-child(1) {
+            width: 10% !important;
+            min-width: 40px;
+        }
+
+        #servisTable th:nth-child(2),
+        #servisTable td:nth-child(2) {
+            width: 14% !important;
+            min-width: 70px;
+        }
+
+        #servisTable th:nth-child(3),
+        #servisTable td:nth-child(3) {
+            width: 14% !important;
+            min-width: 70px;
+        }
+
+        #servisTable th:nth-child(4),
+        #servisTable td:nth-child(4) {
+            width: 12% !important;
+            min-width: 60px;
+        }
+
+        #servisTable th:nth-child(5),
+        #servisTable td:nth-child(5) {
+            width: 12% !important;
+            min-width: 60px;
+        }
+
+        #servisTable th:nth-child(6),
+        #servisTable td:nth-child(6) {
+            width: 12% !important;
+            min-width: 60px;
+        }
+
+        #servisTable th:nth-child(7),
+        #servisTable td:nth-child(7) {
+            width: 14% !important;
+            min-width: 70px;
+        }
+
+        #servisTable th:nth-child(8),
+        #servisTable td:nth-child(8) {
+            width: 12% !important;
+            min-width: 60px;
+        }
+
+        /* Tablet için sütun genişlikleri - Müşteri Servisleri Tablosu */
+        #tableMusteriServisleri th:nth-child(1),
+        #tableMusteriServisleri td:nth-child(1) {
+            width: 12% !important;
+            min-width: 30px !important;
+            max-width: 30px !important;
+        }
+
+        #tableMusteriServisleri th:nth-child(2),
+        #tableMusteriServisleri td:nth-child(2) {
+            width: 18% !important;
+            min-width: 50px !important;
+            max-width: 50px !important;
+        }
+
+        #tableMusteriServisleri th:nth-child(3),
+        #tableMusteriServisleri td:nth-child(3) {
+            width: 20% !important;
+            min-width: 60px !important;
+            max-width: 60px !important;
+        }
+
+        #tableMusteriServisleri th:nth-child(4),
+        #tableMusteriServisleri td:nth-child(4) {
+            width: 18% !important;
+            min-width: 50px !important;
+            max-width: 50px !important;
+        }
+
+        #tableMusteriServisleri th:nth-child(5),
+        #tableMusteriServisleri td:nth-child(5) {
+            width: 16% !important;
+            min-width: 45px !important;
+            max-width: 45px !important;
+        }
+
+        #tableMusteriServisleri th:nth-child(6),
+        #tableMusteriServisleri td:nth-child(6) {
+            width: 16% !important;
+            min-width: 45px !important;
+            max-width: 45px !important;
+        }
+
+        .dataTables_length,
+        .dataTables_filter,
+        .dataTables_info,
+        .dataTables_paginate {
+            font-size: 10px;
+        }
+
+        .dataTables_length select,
+        .dataTables_filter input {
+            font-size: 10px;
+            padding: 2px 4px;
+        }
+
+        .dataTables_paginate .paginate_button {
+            font-size: 9px !important;
+            padding: 3px 6px !important;
+        }
+
+        .form-control {
+            font-size: 12px;
+            padding: 6px 8px;
+        }
+
+        .btn {
+            font-size: 12px;
+            padding: 6px 12px;
+        }
+
+        .action-buttons .btn {
+            font-size: 11px;
+            padding: 6px 4px;
+        }
+        
+        .nav-tabs .nav-link {
+            font-size: 12px;
+            padding: 6px 3px;
+        }
+    }
+
+    /* MOBILE RESPONSIVE (576px ve altı) */
+   @@media (max-width: 576px) {
+    /* Badge'ler için özel ayarlar - içerik taşmasını önle */
+    .badge-servis-no,
+    .badge-tarih,
+    .badge-personel,
+    .servis-durumu {
+        display: block !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        text-overflow: ellipsis !important;
+        overflow: hidden !important;
+        white-space: nowrap !important;
+        max-width: 100% !important;
+    }
+
+    /* ÇOK KÜÇÜK EKRANLAR (480px ve altı) */
+   @@media (max-width: 480px) {
+    /* Daha da küçük font boyutları */
+    .badge-servis-no {
+        font-size: 6px !important;
+        padding: 1px 2px !important;
+    }
+
+    .badge-tarih {
+        font-size: 5px !important;
+        padding: 1px 2px !important;
+    }
+
+    .servis-durumu {
+        font-size: 5px !important;
+        padding: 1px 2px !important;
+    }
+
+    /* Sütun genişliklerini daha da daralt */
+    #tableMusteriServisleri th:nth-child(1),
+    #tableMusteriServisleri td:nth-child(1) {
+        width: 10% !important;
+        min-width: 25px !important;
+        max-width: 25px !important;
+    }
+
+    #tableMusteriServisleri th:nth-child(2),
+    #tableMusteriServisleri td:nth-child(2) {
+        width: 16% !important;
+        min-width: 40px !important;
+        max-width: 40px !important;
+    }
+
+    #tableMusteriServisleri th:nth-child(3),
+    #tableMusteriServisleri td:nth-child(3) {
+        width: 20% !important;
+        min-width: 50px !important;
+        max-width: 50px !important;
+    }
+
+    #tableMusteriServisleri th:nth-child(4),
+    #tableMusteriServisleri td:nth-child(4) {
+        width: 18% !important;
+        min-width: 45px !important;
+        max-width: 45px !important;
+    }
+
+    #tableMusteriServisleri th:nth-child(5),
+    #tableMusteriServisleri td:nth-child(5) {
+        width: 18% !important;
+        min-width: 45px !important;
+        max-width: 45px !important;
+    }
+
+    #tableMusteriServisleri th:nth-child(6),
+    #tableMusteriServisleri td:nth-child(6) {
+        width: 18% !important;
+        min-width: 45px !important;
+        max-width: 45px !important;
+    }
+
+    /* Font boyutlarını daha da küçült */
+    #tableMusteriServisleri thead th {
+        font-size: 7px !important;
+        line-height: 1 !important;
+        padding: 2px 0.5px !important;
+    }
+
+    #tableMusteriServisleri tbody td {
+        font-size: 6px !important;
+        line-height: 1 !important;
+        padding: 1px 0.5px !important;
+    }
+}
+
+
+    /* DATATABLE RESPONSİVE DEVRE DIŞI */
+    .dtr-inline.collapsed > tbody > tr > td.child,
+    .dtr-inline.collapsed > tbody > tr > th.child,
+    .dtr-inline.collapsed > tbody > tr > td.dataTables_empty {
+        display: none !important;
+    }
+
+    /* Tab content responsive */
+    .tab-content {
+        min-height: 400px;
+    }
+
+    /* Form responsive improvements */
+    .form-horizontal .col-sm-3 {
+        margin-bottom: 5px;
+    }
+
+    @@media (max-width: 576px) {
+    .dataTables_wrapper {
+        overflow-x: hidden !important;
+        width: 100% !important;
+    }
+
+    .table-responsive {
+        overflow-x: hidden !important;
+    }
+}
+
+    /* Scrollbar styling for webkit browsers */
+    .action-buttons::-webkit-scrollbar,
+    .nav-tabs::-webkit-scrollbar {
+        height: 4px;
+    }
+
+    .action-buttons::-webkit-scrollbar-track,
+    .nav-tabs::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+    }
+
+    .action-buttons::-webkit-scrollbar-thumb,
+    .nav-tabs::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 10px;
+    }
+
+    @@media (max-width: 576px) {
+    #tableMusteriServisleri tbody td[title] {
+        cursor: help;
+    }
+}
+
+    .action-buttons::-webkit-scrollbar-thumb:hover,
+    .nav-tabs::-webkit-scrollbar-thumb:hover {
+        background: #555;
+    }
+</style>  *@
+
+
+     
+    <style>
+    /* GENEL AYARLAR */
+    .content .container-fluid {
+        padding: 2px;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* CARD AYARLARI */
+    .card {
+        margin: 0 0 10px 0;
+        border: 1px solid #dee2e6;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        border-radius: 8px;
+        width: 100%;
+    }
+
+    .card-body {
+        padding: 10px;
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .card-header {
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 8px 8px 0 0 !important;
+        background-color: #f8f9fa;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    /* DATATABLE WRAPPER AYARLARI */
+    .dataTables_wrapper {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow-x: hidden !important;
+    }
+
+    /* ANA TABLO AYARLARI */
+    #servisTable,
+    #tableMusteriServisleri,
+    #tableMusteriDepartmanlari,
+    #tableMusteriUrunleri {
+        width: 100% !important;
+        table-layout: fixed !important;
+        margin: 0 !important;
+        border-collapse: collapse;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    #servisTable_wrapper,
+    #tableMusteriServisleri_wrapper,
+    #tableMusteriDepartmanlari_wrapper,
+    #tableMusteriUrunleri_wrapper {
+        width: 100% !important;
+        overflow-x: hidden !important;
+    }
+
+    /* TABLO BAŞLIK AYARLARI */
+    #servisTable thead th,
+    #tableMusteriServisleri thead th,
+    #tableMusteriDepartmanlari thead th,
+    #tableMusteriUrunleri thead th {
+        background-color: #bebebe !important;
+        color: black !important;
+        text-align: center;
+        vertical-align: middle;
+        font-weight: bold;
+        border: 1px solid #dee2e6;
+        white-space: normal !important;
+        word-wrap: break-word !important;
+        word-break: break-word !important;
+        overflow: hidden;
+        padding: 10px 8px;
+        font-size: 14px;
+        line-height: 1.2;
+    }
+
+    /* İlk sütun özel renk */
+    #servisTable thead th:first-child,
+    #tableMusteriServisleri thead th:first-child,
+    #tableMusteriDepartmanlari thead th:first-child,
+    #tableMusteriUrunleri thead th:first-child {
+        background-color: #dc3545 !important;
+        color: white !important;
+    }
+
+    /* TABLO HÜCRE AYARLARI */
+    #servisTable tbody td,
+    #tableMusteriServisleri tbody td,
+    #tableMusteriDepartmanlari tbody td,
+    #tableMusteriUrunleri tbody td {
+        text-align: center;
+        vertical-align: middle;
+        border: 1px solid #dee2e6;
+        white-space: normal !important;
+        word-wrap: break-word !important;
+        word-break: break-word !important;
+        overflow: hidden;
+        padding: 8px 6px;
+        font-size: 14px;
+        line-height: 1.2;
+    }
+
+    /* DESKTOP SÜTUN GENİŞLİKLERİ - SERVİS TABLOSU */
+    #servisTable th:nth-child(1), #servisTable td:nth-child(1) { width: 8% !important; min-width: 60px; }
+    #servisTable th:nth-child(2), #servisTable td:nth-child(2) { width: 15% !important; min-width: 100px; }
+    #servisTable th:nth-child(3), #servisTable td:nth-child(3) { width: 15% !important; min-width: 100px; }
+    #servisTable th:nth-child(4), #servisTable td:nth-child(4) { width: 12% !important; min-width: 90px; }
+    #servisTable th:nth-child(5), #servisTable td:nth-child(5) { width: 12% !important; min-width: 90px; }
+    #servisTable th:nth-child(6), #servisTable td:nth-child(6) { width: 12% !important; min-width: 90px; }
+    #servisTable th:nth-child(7), #servisTable td:nth-child(7) { width: 15% !important; min-width: 100px; }
+    #servisTable th:nth-child(8), #servisTable td:nth-child(8) { width: 11% !important; min-width: 80px; }
+
+    /* DESKTOP SÜTUN GENİŞLİKLERİ - MÜŞTERİ SERVİSLERİ TABLOSU */
+    #tableMusteriServisleri th:nth-child(1), #tableMusteriServisleri td:nth-child(1) { width: 10% !important; min-width: 60px; }
+    #tableMusteriServisleri th:nth-child(2), #tableMusteriServisleri td:nth-child(2) { width: 20% !important; min-width: 120px; }
+    #tableMusteriServisleri th:nth-child(3), #tableMusteriServisleri td:nth-child(3) { width: 25% !important; min-width: 130px; }
+    #tableMusteriServisleri th:nth-child(4), #tableMusteriServisleri td:nth-child(4) { width: 15% !important; min-width: 100px; }
+    #tableMusteriServisleri th:nth-child(5), #tableMusteriServisleri td:nth-child(5) { width: 15% !important; min-width: 120px; }
+    #tableMusteriServisleri th:nth-child(6), #tableMusteriServisleri td:nth-child(6) { width: 15% !important; min-width: 100px; }
+
+    /* BADGE STİLLERİ - Bootstrap 4 Uyumlu */
+    .badge-servis-no,
+    .bg-danger {
+        background-color: #dc3545 !important;
+        color: white !important;
+        font-size: 16px;
+        padding: 6px 10px;
+        border-radius: 8px;
+        font-weight: bold;
+        display: inline-block;
+        word-break: break-all;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+    }
+
+    .badge-tarih,
+    .bg-black {
+        background-color: #343a40 !important;
+        color: white !important;
+        font-size: 13px;
+        padding: 6px 10px;
+        border-radius: 5px;
+        font-weight: bold;
+        display: inline-block;
+        word-break: break-word;
+        white-space: normal;
+        line-height: 1.2;
+        max-width: 100%;
+    }
+
+    .badge-personel,
+    .bg-success {
+        background-color: #28a745 !important;
+        color: white !important;
+        font-size: 15px;
+        padding: 6px 10px;
+        border-radius: 5px;
+        font-weight: bold;
+        display: inline-block;
+        word-break: break-word;
+        white-space: normal;
+        line-height: 1.2;
+        max-width: 100%;
+    }
+
+    /* SERVİS DURUM STİLLERİ */
+    .servis-durumu,
+    .badge {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 5px;
+        font-size: 13px;
+        font-weight: bold;
+        color: white;
+        text-align: center;
+        min-width: 80px;
+        word-break: break-word;
+        white-space: normal;
+        line-height: 1.2;
+        max-width: 100%;
+    }
+
+    /* Servis Durum Renkleri */
+    .durum-Bildirilen { background-color: #dc3545 !important; }
+    .durum-Garantide { background-color: #28a745 !important; }
+    .durum-GarantiyeGidecek { background-color: #fd7e14 !important; }
+    .durum-Tamalandı, .durum-Hazır { background-color: #007bff !important; }
+    .durum-Devamediyor, .durum-İşlemde { background-color: #6f42c1 !important; }
+    .durum-OnayBekleyen { background-color: #b8860b !important; }
+    .durum-ParçaBekleyen { background-color: #a0522d !important; }
+    .durum-TeslimEdildi { background-color: #dc143c !important; }
+    .durum-UzaktanYardım { background-color: #6c757d !important; }
+    .durum-Yerindeservis { background-color: #006400 !important; }
+    .durum-default { background-color: #6c757d !important; }
+
+    /* DETAY BUTON STİLİ */
+    .btn-detay {
+        background-color: #17a2b8;
+        border-color: #17a2b8;
+        color: white;
+        font-size: 13px;
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-weight: bold;
+        white-space: nowrap;
+    }
+
+    .btn-detay:hover {
+        background-color: #138496;
+        border-color: #117a8b;
+        color: white;
+    }
+
+    /* DATATABLE BUTONLARI */
+    .dt-button {
+        background-color: #bebebe !important;
+        color: black !important;
+        border: none;
+        border-radius: 4px;
+        padding: 6px 12px;
+        margin: 2px;
+        font-weight: bold;
+        font-size: 12px;
+    }
+
+    .dt-button:hover {
+        background-color: #a0a0a0 !important;
+        color: black !important;
+    }
+
+    .dt-buttons {
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    /* PAGINATION STİLLERİ */
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+        background-color: #007bff !important;
+        color: white !important;
+        border: 1px solid #007bff !important;
+        border-radius: 4px;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        background-color: white !important;
+        color: #007bff !important;
+        border: 1px solid #007bff !important;
+        border-radius: 4px;
+        margin: 2px;
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+        background-color: #007bff !important;
+        color: white !important;
+    }
+
+    /* DATATABLE KONTROLLERI */
+    .dataTables_length,
+    .dataTables_filter,
+    .dataTables_info,
+    .dataTables_paginate {
+        font-size: 12px;
+    }
+
+    .dataTables_length select {
+        padding: 4px 8px;
+        border-radius: 4px;
+        border: 1px solid #ced4da;
+        font-size: 14px;
+    }
+
+    .dataTables_filter input {
+        padding: 4px 8px;
+        border-radius: 4px;
+        border: 1px solid #ced4da;
+        margin-left: 5px;
+        font-size: 14px;
+    }
+
+    /* TABLO HOVER EFEKTİ */
+    #servisTable tbody tr:nth-child(even),
+    #tableMusteriServisleri tbody tr:nth-child(even),
+    #tableMusteriDepartmanlari tbody tr:nth-child(even),
+    #tableMusteriUrunleri tbody tr:nth-child(even) {
+        background-color: #f8f9fa;
+    }
+
+    #servisTable tbody tr:hover,
+    #tableMusteriServisleri tbody tr:hover,
+    #tableMusteriDepartmanlari tbody tr:hover,
+    #tableMusteriUrunleri tbody tr:hover {
+        background-color: #e9ecef !important;
+    }
+
+    /* ACTION BUTTONS VE NAV TABS */
+    .action-buttons {
+        display: flex;
+        gap: 5px;
+        margin-bottom: 20px;
+        justify-content: space-between;
+    }
+
+    .action-buttons .btn {
+        flex: 1;
+        white-space: nowrap;
+        font-size: 12px;
+        padding: 8px 6px;
+        text-overflow: ellipsis;
+        overflow: hidden;
+    }
+
+    .nav-tabs {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        justify-content: space-between;
+        border-bottom: 1px solid #dee2e6;
+        background-color: black;
+    }
+
+    .nav-tabs .nav-link {
+        flex: 1 !important;
+        white-space: nowrap !important;
+        text-align: center;
+        font-size: 13px;
+        padding: 8px 4px;
+        margin-right: 1px;
+        border-radius: 4px 4px 0 0 !important;
+        background-color: black;
+        color: white;
+        border: none;
+        text-overflow: ellipsis;
+        overflow: hidden;
+    }
+
+    .nav-tabs .nav-link.active {
+        background-color: white !important;
+        color: black !important;
+        border: none !important;
+        border-bottom: 2px solid white !important;
+    }
+
+    .nav-tabs .nav-link:hover {
+        background-color: white !important;
+        color: black !important;
+        border: none !important;
+    }
+
+    /* TABLET RESPONSIVE (768px ve altı) */
+    @@media (max-width: 768px) {
+        .content .container-fluid {
+            padding: 1px;
+        }
+
+        .card-body {
+            padding: 8px;
+        }
+
+        .card-header {
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        /* Tablet için tablo yazı boyutları */
+        #servisTable thead th,
+        #tableMusteriServisleri thead th,
+        #tableMusteriDepartmanlari thead th,
+        #tableMusteriUrunleri thead th {
+            font-size: 11px !important;
+            padding: 6px 3px !important;
+            line-height: 1.1 !important;
+        }
+
+        #servisTable tbody td,
+        #tableMusteriServisleri tbody td,
+        #tableMusteriDepartmanlari tbody td,
+        #tableMusteriUrunleri tbody td {
+            font-size: 10px !important;
+            padding: 4px 3px !important;
+            line-height: 1.1 !important;
+        }
+
+        /* Tablet için badge boyutları */
+        .badge-servis-no,
+        .bg-danger {
+            font-size: 11px !important;
+            padding: 4px 6px !important;
+        }
+
+        .badge-tarih,
+        .bg-black {
+            font-size: 9px !important;
+            padding: 4px 6px !important;
+            line-height: 1.1 !important;
+        }
+
+        .badge-personel,
+        .bg-success {
+            font-size: 10px !important;
+            padding: 4px 6px !important;
+            line-height: 1.1 !important;
+        }
+
+        .servis-durumu,
+        .badge {
+            font-size: 9px !important;
+            padding: 4px 6px !important;
+            min-width: 60px !important;
+            line-height: 1.1 !important;
+        }
+
+        .btn-detay {
+            font-size: 9px !important;
+            padding: 3px 6px !important;
+        }
+
+        .dt-button {
+            font-size: 9px !important;
+            padding: 3px 6px !important;
+        }
+
+        /* Tablet için müşteri servisleri sütun genişlikleri */
+        #tableMusteriServisleri th:nth-child(1), #tableMusteriServisleri td:nth-child(1) { width: 12% !important; min-width: 50px; }
+        #tableMusteriServisleri th:nth-child(2), #tableMusteriServisleri td:nth-child(2) { width: 18% !important; min-width: 90px; }
+        #tableMusteriServisleri th:nth-child(3), #tableMusteriServisleri td:nth-child(3) { width: 20% !important; min-width: 100px; }
+        #tableMusteriServisleri th:nth-child(4), #tableMusteriServisleri td:nth-child(4) { width: 16% !important; min-width: 80px; }
+        #tableMusteriServisleri th:nth-child(5), #tableMusteriServisleri td:nth-child(5) { width: 17% !important; min-width: 85px; }
+        #tableMusteriServisleri th:nth-child(6), #tableMusteriServisleri td:nth-child(6) { width: 17% !important; min-width: 85px; }
+
+        .dataTables_length,
+        .dataTables_filter,
+        .dataTables_info,
+        .dataTables_paginate {
+            font-size: 10px !important;
+        }
+
+        .dataTables_length select,
+        .dataTables_filter input {
+            font-size: 10px !important;
+            padding: 2px 4px !important;
+        }
+
+        .dataTables_paginate .paginate_button {
+            font-size: 9px !important;
+            padding: 3px 6px !important;
+        }
+
+        .action-buttons .btn {
+            font-size: 11px !important;
+            padding: 6px 4px !important;
+        }
+
+        .nav-tabs .nav-link {
+            font-size: 12px !important;
+            padding: 6px 3px !important;
+        }
+    }
+
+    /* MOBILE RESPONSIVE (576px ve altı) */
+    @@media (max-width: 576px) {
+        .content .container-fluid {
+            padding: 0px;
+        }
+
+        .card {
+            margin: 0 0 5px 0;
+        }
+
+        .card-body {
+            padding: 5px;
+        }
+
+        .card-header {
+            padding: 6px;
+            font-size: 12px;
+        }
+
+        /* Mobile için tablo yazı boyutları */
+        #servisTable thead th,
+        #tableMusteriServisleri thead th,
+        #tableMusteriDepartmanlari thead th,
+        #tableMusteriUrunleri thead th {
+            font-size: 9px !important;
+            padding: 4px 2px !important;
+            line-height: 1.0 !important;
+        }
+
+        #servisTable tbody td,
+        #tableMusteriServisleri tbody td,
+        #tableMusteriDepartmanlari tbody td,
+        #tableMusteriUrunleri tbody td {
+            font-size: 8px !important;
+            padding: 3px 2px !important;
+            line-height: 1.0 !important;
+        }
+
+        /* Mobile için badge boyutları */
+        .badge-servis-no,
+        .bg-danger {
+            font-size: 8px !important;
+            padding: 3px 4px !important;
+        }
+
+        .badge-tarih,
+        .bg-black {
+            font-size: 7px !important;
+            padding: 3px 4px !important;
+            line-height: 1.0 !important;
+        }
+
+        .badge-personel,
+        .bg-success {
+            font-size: 8px !important;
+            padding: 3px 4px !important;
+            line-height: 1.0 !important;
+        }
+
+        .servis-durumu,
+        .badge {
+            font-size: 7px !important;
+            padding: 3px 4px !important;
+            min-width: 50px !important;
+            line-height: 1.0 !important;
+        }
+
+        .btn-detay {
+            font-size: 7px !important;
+            padding: 2px 4px !important;
+        }
+
+        .dt-button {
+            font-size: 8px !important;
+            padding: 2px 4px !important;
+            margin: 0.5px !important;
+        }
+
+        /* Mobile için müşteri servisleri sütun genişlikleri */
+        #tableMusteriServisleri th:nth-child(1), #tableMusteriServisleri td:nth-child(1) { width: 12% !important; min-width: 35px; }
+        #tableMusteriServisleri th:nth-child(2), #tableMusteriServisleri td:nth-child(2) { width: 18% !important; min-width: 65px; }
+        #tableMusteriServisleri th:nth-child(3), #tableMusteriServisleri td:nth-child(3) { width: 20% !important; min-width: 75px; }
+        #tableMusteriServisleri th:nth-child(4), #tableMusteriServisleri td:nth-child(4) { width: 16% !important; min-width: 60px; }
+        #tableMusteriServisleri th:nth-child(5), #tableMusteriServisleri td:nth-child(5) { width: 17% !important; min-width: 65px; }
+        #tableMusteriServisleri th:nth-child(6), #tableMusteriServisleri td:nth-child(6) { width: 17% !important; min-width: 65px; }
+
+        .dataTables_length,
+        .dataTables_filter,
+        .dataTables_info,
+        .dataTables_paginate {
+            font-size: 9px !important;
+        }
+
+        .dataTables_length select,
+        .dataTables_filter input {
+            font-size: 9px !important;
+            padding: 2px 3px !important;
+        }
+
+        .dataTables_paginate .paginate_button {
+            font-size: 8px !important;
+            padding: 2px 4px !important;
+            margin: 1px !important;
+        }
+
+        .action-buttons .btn {
+            font-size: 10px !important;
+            padding: 5px 3px !important;
+        }
+
+        .nav-tabs .nav-link {
+            font-size: 11px !important;
+            padding: 5px 2px !important;
+        }
+    }
+
+    /* ÇOK KÜÇÜK EKRANLAR (480px ve altı) */
+    @@media (max-width: 480px) {
+        #servisTable thead th,
+        #servisTable tbody td,
+        #tableMusteriServisleri thead th,
+        #tableMusteriServisleri tbody td,
+        #tableMusteriDepartmanlari thead th,
+        #tableMusteriDepartmanlari tbody td,
+        #tableMusteriUrunleri thead th,
+        #tableMusteriUrunleri tbody td {
+            font-size: 7px !important;
+            padding: 2px 1px !important;
+            line-height: 1.0 !important;
+        }
+
+        .badge-servis-no,
+        .bg-danger {
+            font-size: 7px !important;
+            padding: 2px 3px !important;
+        }
+
+        .badge-tarih,
+        .bg-black {
+            font-size: 6px !important;
+            padding: 2px 3px !important;
+            line-height: 1.0 !important;
+        }
+
+        .badge-personel,
+        .bg-success {
+            font-size: 7px !important;
+            padding: 2px 3px !important;
+            line-height: 1.0 !important;
+        }
+
+        .servis-durumu,
+        .badge {
+            font-size: 6px !important;
+            padding: 2px 3px !important;
+            min-width: 30px !important;
+            line-height: 1.0 !important;
+        }
+
+        .btn-detay {
+            font-size: 6px !important;
+            padding: 1px 3px !important;
+        }
+
+        .dt-button {
+            font-size: 7px !important;
+            padding: 1px 3px !important;
+        }
+
+        .action-buttons .btn {
+            font-size: 8px !important;
+            padding: 3px 2px !important;
+        }
+
+        .nav-tabs .nav-link {
+            font-size: 9px !important;
+            padding: 3px 1px !important;
+        }
+    }
+
+    /* TABLE RESPONSIVE İYİLEŞTİRMELERİ */
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Bootstrap 4 Badge Overrides for Mobile */
+    @@media (max-width: 768px) {
+        .badge {
+            font-size: 9px !important;
+            padding: 3px 6px !important;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .badge {
+            font-size: 7px !important;
+            padding: 2px 4px !important;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .badge {
+            font-size: 6px !important;
+            padding: 1px 3px !important;
+        }
+    }
+</style>
+
+
+
+<div class="content-header">
+    <div class="container-fluid">
+    </div>  
+</div>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card-body" id="anadiv">
+                <!-- Action Buttons - Horizontal Scroll -->
+                <div class="action-buttons">
+                    <a id="yeniServisBtn" href="#" class="btn btn-dark text-white">
+                        <i class="nav-icon fas fa-cogs"></i> 
+                        Müşteriye Yeni Servis Ekle
+                    </a>
+                    <a href="" class="btn btn-dark text-white" data-toggle="modal" data-target="#modal-departmanekle">
+                        <i class="nav-icon fas fa-user-friends"></i> 
+                        Müşteriye Yeni Departman Ekle
+                    </a>
+                    <a href="" class="btn btn-dark text-white" data-toggle="modal" data-target="#modal-urunekle">
+                        <i class="fas fa-laptop"></i>
+                        Müşteriye Yeni Ürün Ekle
+                    </a>
+                </div>
+
+                <!-- Navigation Tabs - Horizontal Scroll -->
+                <nav>
+                    <div class="nav nav-tabs" id="nav-tab" role="tablist" style="background-color:black">
+                        <button class="nav-link active" id="nav-home-tab" data-toggle="tab" data-target="#nav-home" 
+                                type="button" role="tab" aria-controls="nav-home" aria-selected="true">
+                            Müşteri No
+                        </button>
+                        <button class="nav-link" id="nav-profile-tab" data-toggle="tab" data-target="#nav-profile" 
+                                type="button" role="tab" aria-controls="nav-profile" aria-selected="false">
+                            Genel Müşteri Bilgileri
+                        </button>
+                        <button class="nav-link" id="nav-musteriServisi-tab" data-toggle="tab" data-target="#nav-MusteriServisleri" 
+                                type="button" role="tab" aria-controls="nav-contact" aria-selected="false">
+                            Müşteri Servisleri
+                        </button>   
+                        <button class="nav-link" id="nav-departman-tab" data-toggle="tab" data-target="#nav-musteridepartmanlari" 
+                                type="button" role="tab" aria-controls="nav-musteridepartmanlari" aria-selected="false">
+                            Müşteri Departmanları
+                        </button>
+                        <button class="nav-link" id="nav-musteriUrunleri-tab" data-toggle="tab" data-target="#nav-musteriUrunleri" 
+                                type="button" role="tab" aria-controls="nav-contact" aria-selected="false">
+                            Müşteri Ürünleri
+                        </button>
+                    </div>
+                </nav>              
+               <!-- Tab Content -->
+                <div class="tab-content" id="nav-tabContent">
+                    <br/>
+                    <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab"></div>                    
+                    <!-- Genel Müşteri Bilgileri Tab -->
+                    <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab">
+                        <br />
+                        <section class="content">
+                            <div class="container-fluid">
+                                <div class="row">
+                                    <!-- Left Column -->
+                                    <div class="col-lg-6 col-md-12">
+                                        <!-- Müşteri Genel Bilgiler -->
+                                        <div class="card card-purple">
+                                            <div class="card-header">
+                                                <h3 class="card-title">Müşteri Genel Bilgiler</h3>
+                                                <div class="card-tools">
+                                                    <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Daralt">
+                                                        <i class="fas fa-minus"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <form role="form">
+                                                <div class="card-body">
+                                                    <div class="form-group">
+                                                        <label for="KayitTipi">Kayıt Tipi</label>
+                                                        <div class="form-group">
+                                                            @Html.LabelFor(model => model.SeciliKayitTipiID, htmlAttributes: new { @class = "control-label" })
+                                                            @Html.DropDownListFor(model => model.SeciliKayitTipiID, Model.KayitTipleri, "Seçiniz", new { @class = "form-control" })
+                                                            @Html.ValidationMessageFor(model => model.SeciliKayitTipiID, "", new { @class = "text-danger" })
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label for="musteriAdi">Müşteri Adı</label>
+                                                        <input type="text" class="form-control" tabindex="2"
+                                                               value="@Model.Musteri?.MusteriAdi" />
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label for="email">Email Adres</label>
+                                                        <input type="text" class="form-control" tabindex="3"
+                                                               value="@Model.Musteri?.Telefon" />
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label for="tcNo">Müşteri Tc</label>
+                                                        <input type="text" class="form-control" tabindex="4"
+                                                               value="@Model.Musteri?.MusteriTcNo" />
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label for="vergiNo">Müşteri Vergi No</label>
+                                                        <input type="text" class="form-control" tabindex="5"
+                                                               value="@Model.Musteri?.Gsm" />
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <!-- Müşteri İletişim Bilgileri -->
+                                        <div class="card card-info">
+                                            <div class="card-header">
+                                                <h3 class="card-title">Müşteri İletişim Bilgileri</h3>
+                                            </div>
+                                            <form class="form-horizontal">
+                                                <div class="card-body">
+                                                    @if (Model.IletisimBilgileri != null && Model.IletisimBilgileri.Any())
+                                                    {
+                                                        var iletisim = Model.IletisimBilgileri.FirstOrDefault();
+                                                        <div class="form-group row">
+                                                            <label class="col-sm-3 col-form-label">Sabit Hat1</label>
+                                                            <div class="col-sm-9">
+                                                                <input type="text" class="form-control" tabindex="6" value="@iletisim?.SabitHat1" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group row">
+                                                            <label class="col-sm-3 col-form-label">Sabit Hat2</label>
+                                                            <div class="col-sm-9">
+                                                                <input type="text" class="form-control" tabindex="7" value="@iletisim?.SabitHat2" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group row">
+                                                            <label class="col-sm-3 col-form-label">Müşteri Gsm</label>
+                                                            <div class="col-sm-9">
+                                                                <input type="text" class="form-control" tabindex="8" value="@Model.Musteri?.Gsm" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group row">
+                                                            <label class="col-sm-3 col-form-label">Müşteri Fax</label>
+                                                            <div class="col-sm-9">
+                                                                <input type="text" class="form-control" tabindex="9" value="@iletisim?.MusteriFax" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group row">
+                                                            <label class="col-sm-3 col-form-label">Diğer İletişim</label>
+                                                            <div class="col-sm-9">
+                                                                <input type="text" class="form-control" tabindex="10" value="@iletisim?.MusteriDigeriletisim" />
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                    else
+                                                    {
+                                                        <p>İletişim bilgisi bulunamadı.</p>
+                                                    }
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    <!-- Right Column -->
+                                    <div class="col-lg-6 col-md-12">
+                                        <!-- Müşteri Adres Bilgileri -->
+                                        <div class="card card-warning">
+                                            <div class="card-header">
+                                                <h3 class="card-title">Müşteri Adres Bilgileri</h3>
+                                            </div>
+                                            <div class="card-body">
+                                                <form role="form">
+                                                    <div class="row">
+                                                        <div class="col-sm-6">
+                                                            <div class="form-group">
+                                                                <label>İl</label>
+                                                                <input type="text" class="form-control" tabindex="11"
+                                                                       value="@Model.Musteri?.MusteriIl" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-6">
+                                                            <div class="form-group">
+                                                                <label>İlçe</label>
+                                                                <input type="text" class="form-control" tabindex="12"
+                                                                       value="@Model.Musteri?.MusteriIlce" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <div class="form-group">
+                                                                <label>Adres</label>
+                                                                <textarea class="form-control" rows="3" tabindex="13">@Model.Musteri?.MusteriAdres</textarea>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+
+                                        <!-- Müşteri Diğer Bilgiler -->
+                                        <div class="card card-secondary">
+                                            <div class="card-header">
+                                                <h3 class="card-title">Müşteri Diğer Bilgiler</h3>
+                                            </div>
+                                            <div class="card-body">
+                                                <form role="form">
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <div class="form-group">
+                                                                <label>Ek Bilgi</label>
+                                                                <textarea class="form-control" rows="3" tabindex="14"></textarea>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>                                
+                                <!-- Submit Button -->
+                                <div class="row">
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-dark btn-lg btn-block" tabindex="15">
+                                            Müşteri Bilgilerini Kayıt Et
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Müşteri Servisleri Tab -->
+                    <div class="tab-pane fade" id="nav-MusteriServisleri" role="tabpanel" aria-labelledby="nav-musteriServisi-tab">
+                        <div class="table-responsive">
+                            <table id="tableMusteriServisleri" class="display table table-bordered table-striped" style="width:100%">
+                            </table>
+                        </div>
+                    </div>
+                    <!-- Müşteri Departmanları Tab -->
+                    <div class="tab-pane fade" id="nav-musteridepartmanlari" role="tabpanel" aria-labelledby="nav-departman-tab">
+                        <div class="table-responsive">
+                            <table id="tableMusteriDepartmanlari" class="display table table-bordered table-striped" style="width:100%">
+                            </table>
+                        </div>
+                    </div>                   
+                    <!-- Müşteri Ürünleri Tab -->
+                    <div class="tab-pane fade" id="nav-musteriUrunleri" role="tabpanel" aria-labelledby="nav-musteriUrunleri-tab">
+                        <div class="table-responsive">
+                            <table id="tableMusteriUrunleri" class="display table table-bordered table-striped" style="width:100%">
+                            </table>
+                        </div>
+                    </div>
+                </div>               
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal-departmanekle">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Yeni Departman Ekle</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="card-body">
+                    <div class="form-group">
+                        @*<h5>Yeni Departman Ekle</h5>*@
+                    </div>
+                    <form id="departmanForm" asp-controller="Musteri" method="post" asp-action="YeniDepartmanEkle">
+                        <input type="hidden" id="MusteriID" name="MusteriID" />
+                        <div class="form-group">
+                            <label class="control-label">Departman İsmi</label>
+                            <input type="text" class="form-control input-sm" name="DepartmanAdi"  placeholder="Departman İsmi">
+
+                            <!-- /.col -->
+                        </div>
+                        <!-- /form-group -->
+                        <div class="form-group">
+                            <label class="control-label">Yetkili Kişi</label>
+                            <input type="text" class="form-control input-sm" name="YetkiliKisi" placeholder="Yetkili Kişi">
+
+                        </div>
+                        <!-- /form-group -->
+                        <div class="form-group">
+                            <label class="control-label">Telefon</label>
+
+                            <input type="text" class="form-control input-sm" name="Telefon" placeholder="Telefon">
+
+                        </div>
+                        <!-- /form-group -->
+                        <div class="form-group">
+                            <label class="control-label">Dahili</label>
+
+                            <input type="text" class="form-control input-sm" name="DahiliNo" placeholder="Dahili">
+
+                        </div>
+                        <!-- /form-group -->
+                        <div class="form-group">
+                            <label class="control-label">Gsm</label>
+
+                            <input type="text" class="form-control input-sm" name="Gsm" placeholder="Gsm">
+
+                        </div>
+                        <!-- /form-group -->
+                        <div class="form-group">
+                            <label class="control-label">Email</label>
+
+                            <input type="text" class="form-control input-sm" name="Email" placeholder="Email">
+
+                        </div>
+                        <div class="modal-footer justify-content-between">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">Kapat</button>
+                            <button type="submit" class="btn btn-info">Yeni Departman Ekle</button>
+                        </div>
+                        <!-- /form-group -->
+
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+<div class="modal fade" id="modal-urunekle">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Yeni Ürün Bilgilerini Kaydet</h4>
+            </div>
+            <div class="modal-body">
+               <div class="card-body">
+                    <form id="UrunForm" method="post" asp-controller="Musteri" asp-action="MusteriYeniUrunEkle">
+                        <input type="hidden" id="urunModalMusteriID" name="MusteriID" />
+                        <div class="form-group col-12">
+                            <label>Ürün Tanımı</label>
+                            <div class="row justify-content-start">
+                                <input type="text" class="form-control input-sm" name="UrunMarkasi" placeholder="Ürün Tanımı">
+                            </div>
+                        </div>
+                        <!-- /form-group -->
+                        <div class="form-group col-12">
+                            <div class="row justify-content-between">
+                                <div class="col-5">
+                                    <label>Ürün Modeli</label>
+                                </div>
+                                <div class="col-5">
+                                    <label>Ürün Seri No</label>
+                                </div>
+                            </div>
+                            <div class="row justify-content-between">
+                                <div class="col-5">
+                                    <input type="text" class="form-control input-sm" name="UrunModeli" placeholder="Ürün Modeli No">
+
+                                </div>
+                                <div class="col-5">
+                                    <input type="text" class="form-control input-sm"  name="UrunSeriNo" placeholder="Ürün Seri No">
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /form-group -->
+                        <div class="modal-footer justify-content-between">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">Kapat</button>
+                            <button type="submit" class="btn btn-info">Yeni Ürün Ekle</button>
+                        </div>
+                        <!-- /form-group -->
+                    </form>
+                </div>
+            </div>
+
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" id="modalDepartmanGuncelle" tabindex="-1" role="dialog" aria-labelledby="emptyFormModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="emptyFormModalLabel">Departman Bilgilerini Düzenle </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="emptyForm">
+                    <input type="hidden" id="inputDepartmanID" />
+                    <div class="form-group">
+                        <label for="inputName">Departman Adı</label>
+                        <input type="text" class="form-control" id="inputName" placeholder="Ad Soyad giriniz">
+                    </div>
+                    <div class="form-group">
+                        <label for="inputEmail">Yetkili Kişi</label>
+                        <input type="text" class="form-control" id="inputYetkiliKisi" placeholder="Yetkili kişi giriniz">
+                    </div>
+                    <div class="form-group">
+                        <label for="inputPhone">Yetkili Tel</label>
+                        <input type="text" class="form-control" id="inputYetkiliTel" placeholder="Yetkili telefon giriniz">
+                    </div>
+                    <div class="form-group">
+                        <label for="inputPhone">Dahili</label>
+                        <input type="text" class="form-control" id="inputYetkiliDahili" placeholder="Yetkili telefon giriniz">
+                       
+                    </div>
+                    <div class="form-group">
+                        <label for="inputPhone">Yetkili GSM</label>
+                        <input type="text" class="form-control" id="inputYetkiliGsm" placeholder="Yetkili telefon giriniz">
+                        
+                    </div>
+                    <div class="form-group">
+                        <label for="inputEmail">Yetkili Email</label>
+                        <input type="text" class="form-control" id="inputYetkiliEmail" placeholder="Yetkili telefon giriniz">
+                      
+                    </div>
+                    
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">İptal</button>
+                <button type="button" class="btn btn-info" id="submitForm">Gönder</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalDepartmanSil" tabindex="-1" role="dialog" aria-labelledby="departmanSilLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="departmanSilLabel">Departman Bilgilerini Sil <span id="departmanIDText"></span></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Kapat">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="departmanAdiSil">Departman Tanımı</label>
+                    <input type="text" class="form-control" id="departmanAdiSil" readonly />
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger btn-block" id="btnDepartmanSil">Departman Bilgilerini Sil</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<input type="hidden" id="HiddenMusteriID" value="@Model.Musteri.MusteriID" />
+<div class="modal fade" id="modal-UrunDuzenle" aria-modal="true" role="dialog" style="padding-right: 15px;"> 
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Ürün Bilgilerini Düzenle</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="urunID" name="urunID" />
+                <!-- Ürün Tanımı -->
+                <div class="form-group col-12">
+                    <label>Ürün Tanımı</label>
+                    <div class="row justify-content-start">
+                        <input name="urunTanimi" type="text" id="urunTanimi" class="form-control input-sm" placeholder="Ürün Tanımı">
+                    </div>
+                </div>
+
+                <!-- Ürün Modeli ve Seri No -->
+                <div class="form-group col-12">
+                    <div class="row justify-content-between">
+                        <div class="col-5">
+                            <label>Ürün Modeli</label>
+                        </div>
+                        <div class="col-5">
+                            <label>Ürün Seri No</label>
+                        </div>
+                    </div>
+                    <div class="row justify-content-between">
+                        <div class="col-5">
+                            <input name="urunModeli" type="text" id="urunModeli" class="form-control input-sm" placeholder="Ürün Modeli No">
+                        </div>
+                        <div class="col-5">
+                            <input name="urunSeriNo" type="text" id="urunSeriNo" class="form-control input-sm" placeholder="Ürün Seri No">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer justify-content-between">
+                <input type="submit" id="btnUrunGuncelle" value="Ürün Bilgilerini Güncelle" class="btn btn-info btn-block">
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade" id="modalUrunSil" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Ürünü Sil - <span class="urunIDTitle"></span></h5>
+                <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+
+            <div class="modal-body">
+                <form class="formUrunSil">
+                    <input type="hidden" class="hiddenUrunID" name="urunID" />
+
+                    <div class="form-group">
+                        <label>Ürün Tanımı</label>
+                        <input type="text" class="form-control urunTanimi" readonly />
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-danger btn-block btnUrunSil">
+                    <i class="fas fa-trash-alt"></i> Sil
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+<br/>
+
+<!-- /.modal -->
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            var url = window.location.href;
+            var musteriID = parseInt(url.split("/").pop());
+            debugger;
+            // Modal içindeki gizli inputlara müşteri ID’sini ata
+            $('#MusteriID').val(musteriID); // Departman Modalı
+            $('#urunModalMusteriID').val(musteriID); // Ürün Modalı
+            // "Yeni Servis Ekle" butonuna tıklanınca yönlendir
+            $('#yeniServisBtn').click(function (e) {
+                e.preventDefault();
+                window.location.href = '/Admin/Servis/YeniServis?musteriId=' + musteriID;
+            });
+            // Raporlama için model oluşturma
+            var reportModel = {
+                copyText: '📋 Kopyala',
+                copyTitle: 'Müşteri Bilgileri',
+                excelText: '📊 Excel Aktar',
+                excelTitle: 'Müşteri Bilgileri',
+                pdfText: '📄 PDF Aktar',
+                pdfTitle: 'Müşteri Bilgileri',
+                printText: '🖨️ Yazdır',
+                printTitle: 'Müşteri Bilgileri'
+            };
+
+            // Müşteri Servisleri DataTable - Mobil uyumlu render fonksiyonları
+         /*    $('#tableMusteriServisleri').DataTable({
+                ajax: {
+                    url: '/Admin/Musteri/GetMusteriServisleri',
+                    data: { musteriId: musteriID },
+                    dataSrc: ''
+                },
+                columns: [
+                    {
+                        data: 'servisId',
+                        title: 'No',
+                        className: 'text-center',
+                        render: function (data) {
+                            return `<a href="/Admin/Servis/ServisDetay/${data}" title="Servis No: ${data}">
+                            <span class="badge bg-danger text-white badge-servis-no">${data}</span>
+                        </a>`;
+                        }
+                    },
+                    {
+                        data: 'musteriAdi',
+                        title: 'Müşteri Adı',
+                        className: 'text-center',
+                        render: function (data, type, row) {
+                            return `<span title="${data}">${data}</span>`;
+                        }
+                    },
+                    {
+                        data: 'servisKonusu',
+                        title: 'Servis Konusu',
+                        className: 'text-center',
+                        render: function (data, type, row) {
+                            return `<span title="${data}">${data}</span>`;
+                        }
+                    },
+                    {
+                        data: 'bildirimTarihi',
+                        title: 'Bildirim Tarihi',
+                        className: 'text-center',
+                        render: function (data) {
+                            return `<span class="badge bg-black text-white badge-tarih" title="Bildirim Tarihi: ${data}">${data}</span>`;
+                        }
+                    },
+                    {
+                        data: 'test',
+                        title: 'İlgilenen Personel',
+                        className: 'text-center',
+                        render: function (data, type, row) {
+                            return `<span title="${data}">${data}</span>`;
+                        }
+                    },
+                    {
+                        data: 'servisDurum',
+                        title: 'Servis Durumu',
+                        className: 'text-center',
+                        render: function (data) {
+                            // Durum class'ını belirle
+                            var durumClass = 'durum-default';
+                            var cleanData = data.replace(/\s+/g, ''); // Boşlukları temizle
+
+                            switch (cleanData) {
+                                case 'Bildirilen':
+                                    durumClass = 'durum-Bildirilen';
+                                    break;
+                                case 'Garantide':
+                                    durumClass = 'durum-Garantide';
+                                    break;
+                                case 'GarantiyeGidecek':
+                                    durumClass = 'durum-GarantiyeGidecek';
+                                    break;
+                                case 'Tamamlandı':
+                                case 'Hazır':
+                                    durumClass = 'durum-Tamalandı';
+                                    break;
+                                case 'Devamediyor':
+                                case 'İşlemde':
+                                    durumClass = 'durum-Devamediyor';
+                                    break;
+                                case 'OnayBekleyen':
+                                    durumClass = 'durum-OnayBekleyen';
+                                    break;
+                                case 'ParçaBekleyen':
+                                    durumClass = 'durum-ParçaBekleyen';
+                                    break;
+                                case 'TeslimEdildi':
+                                    durumClass = 'durum-TeslimEdildi';
+                                    break;
+                                case 'UzaktanYardım':
+                                    durumClass = 'durum-UzaktanYardım';
+                                    break;
+                                case 'Yerindeservis':
+                                    durumClass = 'durum-Yerindeservis';
+                                    break;
+                                default:
+                                    durumClass = 'durum-default';
+                            }
+
+                            return `<span class="servis-durumu ${durumClass}" title="Servis Durumu: ${data}">${data}</span>`;
+                        }
+                    }
+                ],
+                language: {
+                    url: 'https://cdn.datatables.net/plug-ins/1.13.1/i18n/tr.json'
+                },
+                dom: 'Bfrtip',
+                buttons: [
+                    {
+                        extend: 'copy',
+                        text: reportModel.copyText,
+                        title: reportModel.copyTitle
+                    },
+                    {
+                        extend: 'excelHtml5',
+                        text: reportModel.excelText,
+                        title: reportModel.excelTitle
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        text: reportModel.pdfText,
+                        title: reportModel.pdfTitle,
+                        orientation: 'landscape',
+                        pageSize: 'A4',
+                        customize: function (doc) {
+                            doc.content[1].table.widths = ['12%', '18%', '20%', '18%', '16%', '16%'];
+                        }
+                    },
+                    {
+                        extend: 'print',
+                        text: reportModel.printText,
+                        title: reportModel.printTitle
+                    }
+                ],
+                // Mobil responsive için ek ayarlar
+                responsive: false, // DataTable'ın kendi responsive özelliğini kapat
+                scrollX: false, // Yatay scroll'u kapat
+                autoWidth: false, // Otomatik genişlik hesaplamasını kapat
+                columnDefs: [
+                    {
+                        targets: '_all',
+                        className: 'text-center'
+                    }
+                ]
+            }); */
+
+
+            //  $('#tableMusteriServisleri').DataTable({
+            //     ajax: {
+            //         url: '/Admin/Musteri/GetMusteriServisleri',
+            //         data: { musteriId: musteriID },
+            //         dataSrc: ''
+            //     },
+            //     columns: [
+            //         {
+            //             data: 'servisId',
+            //             title: 'No',
+            //             className: 'text-center',
+            //             render: function (data) {
+            //                 return `<a href="/Admin/Servis/ServisDetay/${data}">
+            //                 <span class="badge bg-danger text-white" style="font-size: 15px;">${data}</span>
+            //             </a>`;
+            //             }
+            //         },
+            //         { data: 'musteriAdi', title: 'Müşteri Adı', className: 'text-center' },
+            //         { data: 'servisKonusu', title: 'Servis Konusu', className: 'text-center' },
+            //         {
+            //             data: 'bildirimTarihi',
+            //             title: 'Bildirim Tarihi',
+            //             className: 'text-center',
+            //             render: function (data) {
+            //                 return `<span class="badge bg-black text-white" style="font-size: 15px;">${data}</span>`;
+            //             }
+            //         },
+            //         { data: 'test', title: 'İlgilenen Personel', className: 'text-center' },
+            //         {
+            //             data: 'servisDurum',
+            //             title: 'Servis Durumu',
+            //             className: 'text-center',
+            //             render: function (data) {
+            //                 return `<span class="badge bg-success text-white" style="font-size: 15px;">${data}</span>`;
+            //             }
+            //         }
+            //     ],
+            //     language: {
+            //         url: 'https://cdn.datatables.net/plug-ins/1.13.1/i18n/tr.json'
+            //     },
+            //     dom: 'Bfrtip',
+            //     buttons: [
+            //         {
+            //             extend: 'copy',
+            //             text: reportModel.copyText,
+            //             title: reportModel.copyTitle
+            //         },
+            //         {
+            //             extend: 'excelHtml5',
+            //             text: reportModel.excelText,
+            //             title: reportModel.excelTitle
+            //         },
+            //         {
+            //             extend: 'pdfHtml5',
+            //             text: reportModel.pdfText,
+            //             title: reportModel.pdfTitle,
+            //             orientation: 'landscape',
+            //             pageSize: 'A4',
+            //             customize: function (doc) {
+            //                 doc.content[1].table.widths = ['*', '*', '*', '*', '*', '*'];
+            //             }
+            //         },
+            //         {
+            //             extend: 'print',
+            //             text: reportModel.printText,
+            //             title: reportModel.printTitle
+            //         }
+            //     ]
+            // });
+
+
+            $('#tableMusteriServisleri').DataTable({
+                ajax: {
+                    url: '/Admin/Musteri/GetMusteriServisleri',
+                    data: { musteriId: musteriID },
+                    dataSrc: ''
+                },
+                columns: [
+                    {
+                        data: 'servisId',
+                        title: 'No',
+                        className: 'text-center',
+                        render: function (data) {
+                            return `<a href="/Admin/Servis/ServisDetay/${data}">
+                            <span class="badge bg-danger text-white" style="font-size: 15px;">${data}</span>
+                        </a>`;
+                        }
+                    },
+                    { data: 'musteriAdi', title: 'Müşteri Adı', className: 'text-center' },
+                    { data: 'servisKonusu', title: 'Servis Konusu', className: 'text-center' },
+                    {
+                        data: 'bildirimTarihi',
+                        title: 'Bildirim Tarihi',
+                        className: 'text-center',
+                        render: function (data) {
+                            return `<span class="badge bg-black text-white" style="font-size: 15px;">${data}</span>`;
+                        }
+                    },
+                    { data: 'test', title: 'İlgilenen Personel', className: 'text-center' },
+                    {
+                        data: 'servisDurum',
+                        title: 'Servis Durumu',
+                        className: 'text-center',
+                        render: function (data) {
+                            const durumClassMap = {
+                                'Bildirilen': 'durum-Bildirilen',
+                                'Garantide': 'durum-Garantide',
+                                'Garantiye Gidecek': 'durum-GarantiyeGidecek',
+                                'Tamalandı': 'durum-Tamalandı',
+                                'Hazır': 'durum-Hazır',
+                                'Devam Ediyor': 'durum-Devamediyor',
+                                'İşlemde': 'durum-İşlemde',
+                                'Onay Bekleyen': 'durum-OnayBekleyen',
+                                'Parça Bekleyen': 'durum-ParçaBekleyen',
+                                'Teslim Edildi': 'durum-TeslimEdildi',
+                                'Uzaktan Yardım': 'durum-UzaktanYardım',
+                                'Yerinde servis': 'durum-Yerindeservis'
+                            };
+
+                            // Varsayılan sınıf
+                            const cssClass = durumClassMap[data] || 'durum-default';
+
+                            return `<span class="badge ${cssClass}" style="font-size: 15px;">${data}</span>`;
+                        }
+                    }
+                ],
+                language: {
+                    url: 'https://cdn.datatables.net/plug-ins/1.13.1/i18n/tr.json'
+                },
+                dom: 'Bfrtip',
+                buttons: [
+                    {
+                        extend: 'copy',
+                        text: reportModel.copyText,
+                        title: reportModel.copyTitle
+                    },
+                    {
+                        extend: 'excelHtml5',
+                        text: reportModel.excelText,
+                        title: reportModel.excelTitle
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        text: reportModel.pdfText,
+                        title: reportModel.pdfTitle,
+                        orientation: 'landscape',
+                        pageSize: 'A4',
+                        customize: function (doc) {
+                            doc.content[1].table.widths = ['*', '*', '*', '*', '*', '*'];
+                        }
+                    },
+                    {
+                        extend: 'print',
+                        text: reportModel.printText,
+                        title: reportModel.printTitle
+                    }
+                ]
+            });
+
+
+
+
+
+            $('#nav-departman-tab').on('shown.bs.tab', function () {
+                if (!$.fn.DataTable.isDataTable('#tableMusteriDepartmanlari')) {
+                    $('#tableMusteriDepartmanlari').DataTable({
+                        ajax: {
+                            url: '/Admin/Musteri/GetMusteriDepartmanlari',
+                            data: { musteriId: musteriID },
+                            dataSrc: ''
+                        },
+                        columns: [
+                            {
+                                data: 'departmanID',
+                                title: 'No',
+                                className: 'text-center',
+                                render: function (data) {
+                                    return `<span class="badge bg-danger text-white" style="font-size: 15px;">${data}</span>`;
+                                }
+                            },
+                            { data: 'departmanAdi', title: 'Departman Adı', className: 'text-center' },
+                            { data: 'yetkiliKisi', title: 'Yetkili Kişi', className: 'text-center' },
+                            { data: 'gsm', title: 'Gsm No', className: 'text-center' },
+                            { data: 'dahiliNo', title: 'Yetkili Telefon', className: 'text-center' },
+                            {
+                                data: null,
+                                title: 'İşlemler',
+                                orderable: false,
+                                searchable: false,
+                                className: 'text-center',
+                                render: function (data, type, row) {
+                                    return `
+                                    
+
+                                            <button class="btn btn-info mr-1 px-3 py-2 btnGuncelleDepartman"
+                data-toggle="modal" data-target="#modalDepartmanGuncelle"
+                data-id="${row.departmanID}" title="Güncelle">
+            <i class="fas fa-edit"></i> Detay
+        </button>
+        <button class="btn btn-danger px-3 py-2 btnSilDepartman"
+                data-toggle="modal" data-target="#modalDepartmanSil"
+                data-id="${row.departmanID}" title="Sil">
+            <i class="fas fa-trash-alt"></i> Sil
+        </button>
+
+
+                                `;
+                                }
+                            }
+                        ],
+                        language: {
+                            url: 'https://cdn.datatables.net/plug-ins/1.13.1/i18n/tr.json'
+                        },
+                        dom: 'Bfrtip',
+                        buttons: [
+                            {
+                                extend: 'copy',
+                                text: reportModel.copyText,
+                                title: reportModel.copyTitle
+                            },
+                            {
+                                extend: 'excelHtml5',
+                                text: reportModel.excelText,
+                                title: reportModel.excelTitle
+                            },
+                            {
+                                extend: 'pdfHtml5',
+                                text: reportModel.pdfText,
+                                title: reportModel.pdfTitle,
+                                orientation: 'landscape',
+                                pageSize: 'A4',
+                                customize: function (doc) {
+                                    doc.content[1].table.widths = ['*', '*', '*', '*', '*', '*'];
+                                }
+                            },
+                            {
+                                extend: 'print',
+                                text: reportModel.printText,
+                                title: reportModel.printTitle
+                            }
+                        ]
+                    });
+                }
+            });
+
+
+                // var url = window.location.href;
+                // var musteriID = parseInt(url.split("/").pop());
+              
+                // Departman güncelleme butonuna tıklandığında modal'a veriyi taşı
+            $('#tableMusteriDepartmanlari').on('click', '.btnGuncelleDepartman', function () {
+                    var departmanID = $(this).data('id');
+
+                    // Modal içindeki alanları boşaltalım
+                    $('#inputName').val('');
+                    $('#inputYetkiliKisi').val('');
+                    $('#inputYetkiliTel').val('');
+                    $('#inputYetkiliDahili').val('');
+                    $('#inputYetkiliGsm').val('');
+                    $('#inputYetkiliEmail').val('');
+
+                    // AJAX ile departman bilgilerini alalım
+                    $.ajax({
+                        url: '/Admin/Musteri/GetMusteriDepartmanlari',
+                        data: { musteriId: musteriID },
+                        method: 'GET',
+                        success: function (data) {
+                            // Seçilen departmanı bul
+                            var departman = data.find(x => x.departmanID == departmanID);
+                            if (departman) {
+                                // Modal form alanlarına verileri taşı
+                            $('#inputDepartmanID').val(departman.departmanID);
+                                $('#inputName').val(departman.departmanAdi);
+                                $('#inputYetkiliKisi').val(departman.yetkiliKisi);
+                                $('#inputYetkiliTel').val(departman.gsm);
+                                $('#inputYetkiliDahili').val(departman.dahiliNo);
+                                $('#inputYetkiliGsm').val(departman.gsm);
+                                $('#inputYetkiliEmail').val(departman.email);
+                                $('#modalDepartmanGuncelle').modal('show'); // Modal'ı göster
+                            }
+                        },
+                        error: function () {
+                            alert('Departman bilgileri alınırken hata oluştu.');
+                        }
+                    });
+                });
+             
+            $('#tableMusteriDepartmanlari').on('click', '.btnSilDepartman', function () {
+                var departmanID = $(this).data('id');
+
+                // AJAX ile departman bilgilerini al
+                $.ajax({
+                    url: '/Admin/Musteri/GetMusteriDepartmanlari',
+                    data: { musteriId: musteriID },
+                    method: 'GET',
+                    success: function (data) {
+                        var departman = data.find(x => x.departmanID == departmanID);
+                        if (departman) {
+                            $('#departmanAdiSil').val(departman.departmanAdi);
+                            $('#btnDepartmanSil').data('id', departmanID); // ID'yi butona ata
+                            $('#modalDepartmanSil').modal('show'); // modal'ı aç
+                        }
+                    },
+                    error: function () {
+                        alert('Departman bilgisi alınamadı.');
+                    }
+                });
+            });
+
+            $('#btnDepartmanSil').on('click', function () {
+                var departmanID = $(this).data('id');
+
+                $.ajax({
+                    url: '/Admin/Musteri/DeleteDepartman',
+                    type: 'POST',
+                    data: { id: departmanID },
+                    success: function () {
+                        $('#modalDepartmanSil').modal('hide'); // modal'ı kapat
+                        $('#tableMusteriDepartmanlari').DataTable().ajax.reload(null, false); // tabloyu yenile
+
+                        // SweetAlert ile başarılı mesajı göster
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Başarılı!',
+                            text: 'Departman başarıyla silindi.',
+                            confirmButtonText: 'Tamam'
+                        });
+                    },
+                    error: function () {
+                        alert('Departman silinirken bir hata oluştu.');
+                    }
+                });
+            });
+
+            // Müsteri departmanı Güncelleme butonuna tıklanırsa
+            $('#submitForm').on('click', function () {
+                var updatedData = {
+                    DepartmanID: $('#inputDepartmanID').val(),
+                    DepartmanAdi: $('#inputName').val(),
+                    YetkiliKisi: $('#inputYetkiliKisi').val(),
+                    Gsm: $('#inputYetkiliTel').val(),
+                    DahiliNo: $('#inputYetkiliDahili').val(),
+                    YetkiliGsm: $('#inputYetkiliGsm').val(),
+                    Email: $('#inputYetkiliEmail').val()
+                };
+
+                $.ajax({
+                    url: '/Admin/Musteri/UpdateDepartman',
+                    method: 'POST',
+                    contentType: 'application/x-www-form-urlencoded; charset=UTF-8',
+                    data: updatedData,
+                    success: function () {
+                        // Tabloyu yenile
+                        $('#tableMusteriDepartmanlari').DataTable().ajax.reload(null, false);
+
+                        // Modal'ı kapat
+                        $('#modalDepartmanGuncelle').modal('hide');
+
+                        // SweetAlert ile başarılı mesajı göster
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Güncelleme Başarılı!',
+                            text: 'Departman başarıyla güncellendi.',
+                            confirmButtonText: 'Tamam'
+                        });
+                    },
+                    error: function () {
+                        alert('Departman güncellenirken hata oluştu.');
+                    }
+                });
+            });
+
+            $('#departmanForm').submit(function (e) {
+                e.preventDefault();
+
+                // Önce eski hata mesajlarını temizleyelim
+                $('#departmanForm .text-danger').remove();
+
+                var isValid = true;
+
+                var departmanAdi = $('input[name="DepartmanAdi"]').val().trim();
+                var yetkiliKisi = $('input[name="YetkiliKisi"]').val().trim();
+                var telefon = $('input[name="Telefon"]').val().trim();
+
+                if (departmanAdi === '') {
+                    $('input[name="DepartmanAdi"]').after('<small class="text-danger">Departman adı boş geçilemez.</small>');
+                    isValid = false;
+                }
+
+                if (yetkiliKisi === '') {
+                    $('input[name="YetkiliKisi"]').after('<small class="text-danger">Yetkili kişi boş geçilemez.</small>');
+                    isValid = false;
+                }
+
+                if (telefon === '') {
+                    $('input[name="Telefon"]').after('<small class="text-danger">Telefon boş geçilemez.</small>');
+                    isValid = false;
+                }
+
+                // Eğer form geçerli değilse AJAX çağrısı yapma
+                if (!isValid) {
+                    return;
+                }
+
+                var formData = $(this).serialize();
+
+                $.ajax({
+                    type: 'POST',
+                    url: '/Admin/Musteri/YeniDepartmanEkle',
+                    data: formData,
+                    success: function (response) {
+                        if (response.success) {
+                            // Başarılı olursa formu temizle
+                            $('#departmanForm')[0].reset();
+
+                            if ($.fn.DataTable.isDataTable('#tableMusteriDepartmanlari')) {
+                                $('#tableMusteriDepartmanlari').DataTable().ajax.reload();
+                            }
+                        } else {
+                            // Sunucudan özel hata mesajı geldiyse göster (istersen burayı özelleştirebiliriz)
+                            console.log('Sunucu hatası:', response.message);
+                        }
+                    },
+                    error: function () {
+                        console.log('Bir hata oluştu.');
+                    }
+                });
+            });     
+            $('#UrunForm').submit(function (e) {
+                e.preventDefault();
+
+                // Önce eski hata mesajlarını temizle
+                $('#UrunForm .text-danger').remove();
+
+                let isValid = true;
+
+                // Ürün Markası kontrolü
+                var urunMarkasi = $('input[name="UrunMarkasi"]').val().trim();
+                if (urunMarkasi === '') {
+                    $('input[name="UrunMarkasi"]').after('<span class="text-danger">Ürün markası boş geçilemez.</span>');
+                    isValid = false;
+                }
+
+                // Ürün Modeli kontrolü
+                var urunModeli = $('input[name="UrunModeli"]').val().trim();
+                if (urunModeli === '') {
+                    $('input[name="UrunModeli"]').after('<span class="text-danger">Ürün modeli boş geçilemez.</span>');
+                    isValid = false;
+                }
+
+                // Eğer validasyon başarısızsa, AJAX'a gitmesin
+                if (!isValid) {
+                    return;
+                }
+
+                // Form verilerini hazırla
+                var formData = $(this).serialize();
+
+                $.ajax({
+                    type: 'POST',
+                    url: '/Admin/Musteri/MusteriYeniUrunEkle',
+                    data: formData,
+                    success: function (response) {
+                        if (response.success) {
+                            // Başarılıysa formu sıfırla
+                            $('#UrunForm')[0].reset();
+
+                            if ($.fn.DataTable.isDataTable('#tableMusteriUrunleri')) {
+                                $('#tableMusteriUrunleri').DataTable().ajax.reload();
+                            }
+
+                            // Kullanıcıya başarılı mesaj göstermek istersen burada küçük bir toastr veya alertify gibi notification kullanabilirsin
+                        } else {
+                            // Burada hata mesajı basabilirsin
+                        }
+                    },
+                    error: function () {
+                        // Burada da error işlemleri
+                    }
+                });
+            });
+          
+
+            // Load product details into modal when editing
+            $(document).on('click', '.btn-urun-guncelle', function () {
+                var urunId = $(this).data('id');
+
+                $.ajax({
+                    url: '/Admin/Musteri/GetUrunById',
+                    type: 'GET',
+                    data: { id: urunId },
+                    success: function (data) {
+                        // Populate modal inputs with product data
+                        $('#urunTanimi').val(data.urunMarkasi); // Display 'Marka' in 'Tanım'
+                        $('#urunModeli').val(data.urunModeli);
+                        $('#urunSeriNo').val(data.urunSeriNo);
+
+                        // Store the UrunID in a hidden input
+                        $('#urunID').val(urunId);
+                    },
+                    error: function () {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Hata!',
+                            text: 'Ürün bilgileri yüklenemedi.',
+                        });
+                    }
+                });
+            });
+
+            // Update product information
+            $('#btnUrunGuncelle').click(function () {
+                var urunModel = {
+                    UrunID: $('#urunID').val(),
+                    UrunMarkasi: $('#urunTanimi').val(), // This should be "Marka"
+                    UrunModeli: $('#urunModeli').val(),
+                    UrunSeriNo: $('#urunSeriNo').val()
+                };
+
+                $.ajax({
+                    url: '/Admin/Musteri/GuncelleUrun',
+                    type: 'POST',
+                    data: JSON.stringify(urunModel),
+                    contentType: 'application/json', // Important!
+                    success: function (response) {
+                        // Hide modal after successful update
+                        $('#modal-UrunDuzenle').modal('hide');
+
+                        // Reload the DataTable to show the updated data
+                        $('#tableMusteriUrunleri').DataTable().ajax.reload();
+
+                        // Show SweetAlert success message
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Ürün başarıyla güncellendi!',
+                            text: response, // Response from the server
+                        });
+                    },
+                    error: function () {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Hata!',
+                            text: 'Güncelleme işlemi sırasında bir hata oluştu.',
+                        });
+                    }
+                });
+            });
+
+            $('#nav-musteriUrunleri-tab').on('shown.bs.tab', function () {
+                if (!$.fn.DataTable.isDataTable('#tableMusteriUrunleri')) {
+                    $('#tableMusteriUrunleri').DataTable({
+                        ajax: {
+                            url: '/Admin/Musteri/GetMusteriUrunleri',
+                            data: { musteriId: $('#HiddenMusteriID').val() },
+                            dataSrc: ''
+                        },
+                        columns: [
+                            {
+                                data: 'urunID', title: 'No',
+                                className: 'text-center',
+                                render: function (data) {
+                                    return `<span class="badge bg-danger text-white" style="font-size: 13px;">${data}</span>`;
+                                }
+                            },
+                            { data: 'urunMarkasi', title: 'Marka', className: 'text-center' },
+                            { data: 'urunModeli', title: 'Model', className: 'text-center' },
+                            { data: 'urunSeriNo', title: 'Seri No', className: 'text-center' },
+                            {
+                                data: 'urunID',
+                                title: 'İşlemler',
+                                orderable: false,
+                                className: 'text-center',
+                                render: function (data, type, row) {
+                                    console.log("İşlemler row:", row);
+                                    return `
+                                   
+                <button class="btn btn-info mr-1 px-3 py-2 btn-urun-guncelle"
+                data-id="${row.urunID}"
+                data-toggle="modal"
+                data-target="#modal-UrunDuzenle"
+                title="Güncelle">
+            <i class="fas fa-edit"></i> Detay
+        </button>
+
+        <button class="btn btn-danger px-3 py-2 btn-urun-sil"
+                data-id="${row.urunID}"
+                data-marka="${row.urunMarkasi ?? ''}"
+                data-model="${row.urunModeli ?? ''}"
+                data-serino="${row.urunSeriNo ?? ''}"
+                data-toggle="modal"
+                data-target="#modalUrunSil"
+                title="Sil">
+            <i class="fas fa-trash-alt"></i> Sil
+        </button>
+
+                                `;
+                                }
+                            }
+                        ],
+                        language: {
+                            url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/tr.json'
+                        },
+                        dom: 'Bfrtip',
+                        buttons: [
+                            {
+                                extend: 'copy',
+                                text: 'Kopyala',
+                                title: 'Müşteri Ürünleri'
+                            },
+                            {
+                                extend: 'excelHtml5',
+                                text: 'Excele Aktar',
+                                title: 'Müşteri Ürünleri'
+                            },
+                            {
+                                extend: 'pdfHtml5',
+                                text: 'PDF Aktar',
+                                title: 'Müşteri Ürünler',
+                                orientation: 'landscape',
+                                pageSize: 'A4',
+                                customize: function (doc) {
+                                    doc.content[1].table.widths = ['*', '*', '*', '*', '*'];
+                                }
+                            },
+                            {
+                                extend: 'print',
+                                text: 'Yazdır',
+                                title: 'Müşteri Ürünleri'
+                            }
+                        ]
+                    });
+                }
+            });
+
+
+            $('#btnUrunSil').on('click', function () {
+                var urunID = $('#hiddenUrunID').val();
+
+                Swal.fire({
+                    title: 'Emin misiniz?',
+                    text: `Bu ürünü silmek üzeresiniz!`,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Evet, sil',
+                    cancelButtonText: 'Vazgeç'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            type: 'POST',
+                            url: '/Admin/Musteri/UrunSil', // Backend endpoint
+                            data: { urunID: urunID },
+                            success: function (response) {
+                                if (response.success) {
+                                    $('#modalUrunSil').modal('hide');
+                                    $('#tableMusteriUrunleri').DataTable().ajax.reload(); // tabloyu yenile
+                                    Swal.fire('Silindi!', response.message, 'success');
+                                } else {
+                                    Swal.fire('Hata!', response.message, 'error');
+                                }
+                            },
+                            error: function () {
+                                Swal.fire('Hata!', 'Bir hata oluştu.', 'error');
+                            }
+                        });
+                    }
+                });
+            });
+
+            // Sil butonuna tıklanınca verileri modal'a doldur
+            $(document).on('click', '.btn-urun-sil', function () {
+                var urunId = $(this).data('id');
+                var urunMarka = $(this).data('marka');
+                var urunModel = $(this).data('model');
+                var urunSeriNo = $(this).data('serino');
+
+                var urunTanimi = `Marka: ${urunMarka ?? '-'} | Model: ${urunModel ?? '-'} | Seri No: ${urunSeriNo ?? '-'}`;
+
+
+                var modal = $('#modalUrunSil');
+
+                modal.find('.urunIDTitle').text(urunId);
+                modal.find('.hiddenUrunID').val(urunId);
+                modal.find('.urunTanimi').val(urunTanimi);
+
+                modal.modal('show');
+            });
+
+            // Modal içindeki silme işlemi
+            $(document).on('click', '.btnUrunSil', function () {
+                var modal = $('#modalUrunSil');
+                var urunID = modal.find('.hiddenUrunID').val();
+
+                Swal.fire({
+                    title: 'Emin misiniz?',
+                    text: 'Bu ürünü silmek üzeresiniz!',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: 'Evet, sil',
+                    cancelButtonText: 'Vazgeç'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            type: 'POST',
+                            url: '/Admin/Musteri/UrunSil',
+                            data: { urunID: urunID },
+                            success: function (response) {
+                                if (response.success) {
+                                    modal.modal('hide');
+                                    $('#tableMusteriUrunleri').DataTable().ajax.reload();
+                                    Swal.fire('Silindi!', response.message, 'success');
+                                } else {
+                                    Swal.fire('Hata!', response.message, 'error');
+                                }
+                            },
+                            error: function () {
+                                Swal.fire('Hata!', 'Bir hata oluştu.', 'error');
+                            }
+                        });
+                    }
+                });
+            });
+
+
+
+
+
+        });
+    </script>
+}

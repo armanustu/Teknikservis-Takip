@@ -1,0 +1,154 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teknolojik Bilgisayar Teslim Formu - Modal</title>
+    <link href="~/css/print.css" rel="stylesheet" />
+</head>
+<body>
+    <!-- Yazdırma Butonu -->
+    <button class="print-button" onclick="printForm()">🖨️ Yazdır</button>
+    <div class="form-container">
+      
+        <div style="margin-top: 0px; margin-bottom: 0px; background-color: #0000FF;; color: white; height: 55px; display: flex; justify-content: center; align-items: center;">Teknolojik Bilgisayar Teslim Etme Raporu Yazdır</div>
+        <div class="section-title text-center" style="margin-top: 0px; margin-bottom: 0px;">Teknoloik Bilgi Sistemle Servis Teslim Formu</div>
+        <div class="form-header">
+            <table class="info-table">
+                <tr>
+                    <th>Belge Tarihi :</th>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th>Servis No :</th>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th>Müşteri No :</th>
+                    <td></td>
+                </tr>
+            </table>
+            <div class="logo-area-container">
+                <div class="logo-area"><img src="~/adminlte-3.0.4/dist/img/teknologo.png"/></div>
+            </div>
+        </div>
+
+        <div class="section-title">Müşteri Bilgileri</div>
+        <table class="section-table customer-details">
+            <tr>
+                <td class="label">Müşteri Adı:</td>
+                <td class="input-cell"></td>
+                <td class="label phone-label">Müşteri Telefonu:</td>
+                <td class="input-cell"></td>
+            </tr>
+            <tr>
+                <td class="label" rowspan="3" style=" align-item:center;vertical-align:middle;height:100%">
+                    Departman/Yetkili:
+                </td>
+                <td class="input-cell" rowspan="3">
+                </td>
+                <td class="label phone-label">Departman Tel:</td>
+                <td class="input-cell"></td>
+            </tr>
+            <tr>
+                <td class="label phone-label">Cep Telefonu:</td>
+                <td class="input-cell"></td>
+            </tr>
+            <tr>
+                <td class="label phone-label">Diğer:</td>
+                <td class="input-cell"></td>
+            </tr>
+            <tr>
+                <td class="label highlighted-field">Vergi No:</td>
+                <td class="input-cell"></td>
+                <td class="label">Vergi Dairesi:</td>
+                <td class="input-cell"></td>
+            </tr>
+            <tr>
+                <td class="label address-label">Adres:</td>
+                <td class="input-cell" colspan="3" rowspan="2"></td>
+            </tr>
+            <tr>
+                <td class="label"></td>
+            </tr>
+        </table>
+
+        <div class="section-title">Servis ve Cihaz Bilgileri:</div>
+        <table class="section-table service-device-details">
+            <tr>
+                <td class="label">Servis Konusu:</td>
+                <td class="input-cell"></td>
+                <th class="device-info-header" colspan="2">Cihaz Bilgileri</th>
+            </tr>
+            <tr>
+                <td class="label long-label" rowspan="2">Servis Açıklaması:</td>
+                <td class="input-cell large-input" rowspan="2"></td>
+                <td class="label device-label">Ürün Adı:</td>
+                <td class="input-cell"></td>
+            </tr>
+            <tr>
+                <td class="label device-label">Seri No:</td>
+                <td class="input-cell"></td>
+            </tr>
+            <tr>
+                <td class="label">Teslim Alınan:</td>
+                <td class="input-cell full-width" colspan="3"></td>
+            </tr>
+        </table>
+
+        <table class="section-table final-sections">
+            <tr>
+                <td class="label long-label">Servis Aşamaları:</td>
+                <td class="input-cell large-input full-width"></td>
+            </tr>
+            <tr>
+                <td class="label long-label">Servis Raporu:</td>
+                <td class="input-cell large-input full-width"></td>
+            </tr>
+            <tr>
+                <td class="label long-label">Kullanılan Parça ve Hizmetler:</td>
+                <td class="input-cell large-input full-width"></td>
+            </tr>
+        </table>
+
+        <textarea id="myTextArea" name="description" rows="8" cols="92" placeholder="Buraya açıklamanızı giriniz...">
+                İşlem yapan                                   Teslim eden                            Servisi ileten
+            </textarea>
+        Teknolojik Bilgi sistemleri  02324805253 Feyzi Paşa Bulvarı İş Merkezi No:168/c
+    </div>
+
+    <script>
+        function printForm() {
+            // Yazdırma öncesi sayfa stilini optimize et
+            document.body.style.margin = '0';
+            document.body.style.padding = '0';
+            document.body.style.background = 'white';
+
+            // Kısa bir gecikme ile yazdırma işlemini başlat
+            setTimeout(function () {
+                window.print();
+            }, 100);
+        }
+
+        // Klavye kısayolu: Ctrl+P
+        document.addEventListener('keydown', function (e) {
+            if (e.ctrlKey && e.key === 'p') {
+                e.preventDefault();
+                printForm();
+            }
+        });
+
+        // Yazdırma işlemi tamamlandıktan sonra orijinal stilleri geri yükle
+        window.addEventListener('afterprint', function () {
+            document.body.style.margin = '';
+            document.body.style.padding = '30px 0';
+            document.body.style.background = '#f0f0f0';
+        });
+
+                // Sayfa yüklendiğinde otomatik yazdırma istiyorsanız aşağıdaki satırı aktif edin
+                // window.addEventListener('load', function() {
+                //     setTimeout(printForm, 1000); // 1 saniye bekleyip yazdır
+                // });
+    </script>
+</body>
+</html>

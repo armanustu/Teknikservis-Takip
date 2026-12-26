@@ -1,0 +1,165 @@
+﻿/* Navigation Tab Styling - Ana nav-tabs container */
+.nav-tabs {
+    background-color: black !important;
+    border-radius: 2px 2px 0 0;
+    border-bottom: none;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+}
+
+    /* Tüm nav-link butonları için temel stil */
+    .nav-tabs .nav-link {
+        color: black !important;
+        border: none;
+        background-color: white !important;
+        border-radius: 0;
+        font-size: 13px;
+        padding: 12px 20px;
+        margin: 0;
+        position: relative;
+        clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 100%, 0 100%);
+        transition: all 0.3s ease;
+        flex: 1;
+        min-width: 150px;
+        text-align: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        margin-left: -1px;
+    }
+
+        /* İlk buton için özel ayar */
+        .nav-tabs .nav-link:first-child {
+            margin-left: 0;
+            clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 100%, 0 100%);
+        }
+
+        /* Tüm butonlar sağ üstten kesikli - son buton dahil */
+        .nav-tabs .nav-link:last-child {
+            clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 100%, 0 100%);
+        }
+
+        /* Hover durumu - Purple */
+        .nav-tabs .nav-link:hover {
+            background-color: #6f42c1 !important;
+            color: white !important;
+            z-index: 3;
+        }
+
+        /* Aktif buton - Purple renk */
+        .nav-tabs .nav-link.active {
+            background-color: #6f42c1 !important;
+            color: white !important;
+            border-color: transparent !important;
+            z-index: 2;
+        }
+
+        /* Focus durumu */
+        .nav-tabs .nav-link:focus {
+            outline: none;
+            box-shadow: none;
+        }
+
+/* Tab content styling */
+.tab-content {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-top: none;
+    padding: 20px;
+    border-radius: 0 0 5px 5px;
+    min-height: 200px;
+}
+
+/* Mobile Responsive Ayarları */
+@media (max-width: 768px) {
+    .nav-tabs {
+        overflow-x: auto;
+        overflow-y: hidden;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        -ms-overflow-style: -ms-autohiding-scrollbar;
+    }
+
+        /* Webkit tabanlı tarayıcılar için scrollbar styling */
+        .nav-tabs::-webkit-scrollbar {
+            height: 3px;
+        }
+
+        .nav-tabs::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+
+        .nav-tabs::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 3px;
+        }
+
+            .nav-tabs::-webkit-scrollbar-thumb:hover {
+                background: #555;
+            }
+
+        .nav-tabs .nav-link {
+            font-size: 11px;
+            padding: 8px 15px;
+            clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 0 100%);
+            flex: 0 0 auto;
+            min-width: 120px;
+            white-space: nowrap;
+        }
+
+            .nav-tabs .nav-link:last-child {
+                clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 0 100%);
+            }
+}
+
+@media (max-width: 576px) {
+    .nav-tabs .nav-link {
+        font-size: 10px;
+        padding: 6px 12px;
+        clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 100%, 0 100%);
+        flex: 0 0 auto;
+        min-width: 80px;
+        white-space: nowrap;
+    }
+
+        .nav-tabs .nav-link:last-child {
+            clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 100%, 0 100%);
+        }
+}
+
+/* En küçük mobil cihazlar için ekstra küçük ayarlar */
+@media (max-width: 360px) {
+    .nav-tabs .nav-link {
+        font-size: 9px;
+        padding: 5px 10px;
+        clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 100%, 0 100%);
+        flex: 0 0 auto;
+        min-width: 70px;
+        white-space: nowrap;
+    }
+
+        .nav-tabs .nav-link:last-child {
+            clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 100%, 0 100%);
+        }
+}
+
+
+
+
+
+
+
+
+
+
+
+

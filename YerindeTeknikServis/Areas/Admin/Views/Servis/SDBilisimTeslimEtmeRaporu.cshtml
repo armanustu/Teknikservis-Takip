@@ -1,0 +1,225 @@
+﻿@model SDBilisimRaporViewModel
+@{
+    ViewData["Title"] = "SDBilisimTeslimEtmeRaporu";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+<link href="~/css/print2.css" rel="stylesheet" />
+
+<body>
+    <div class="service-form-wrapper">
+        <div class="form-container">
+            <div class="main-title-header">
+                <span class="icon">📋</span>
+                <span class="title-text">Teknolojik Bilgisayar Teslim Etme Raporu Yazdır</span>
+            </div>
+
+            <div class="form-content">
+                <div class="secondary-title">Teknolojik Bilgi Sistemleri Servis Teslim Formu</div>
+
+                <div class="form-header">
+                    <table class="info-table">
+                        <tr>
+                            <th>Belge Tarihi :</th>
+                            <td>@DateTime.Now.ToString("dd.MM.yyyy")</td>
+                        </tr>
+                        <tr>
+                            <th>Servis No :</th>
+                            <td>@Model.ServisNo</td>
+                        </tr>
+                        <tr>
+                            <th>Müşteri No :</th>
+                            <td>@Model.MusteriNo</td>
+                        </tr>
+                    </table>
+                    <div class="logo-area-container">
+                        <div class="logo-area" style="height:100px">
+                            <div><img src="~/adminlte-3.0.4/dist/img/teknologo.png" /></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title">Müşteri Bilgileri</div>
+                <table class="section-table customer-details">
+                    <tr>
+                        <td class="label">Müşteri Adı:</td>
+                        <td class="input-cell">@Model.MusteriAdi</td>
+                        <td class="label phone-label">Müşteri Telefonu:</td>
+                        <td class="input-cell">@Model.Telefon</td>
+                    </tr>
+                    <tr>
+                        <td class="label" rowspan="2" style="vertical-align:middle;">
+                            Departman/Yetkili:
+                        </td>
+                        <td class="input-cell" rowspan="2">@Model.DepartmanAdi / @Model.YetkiliKisi</td>
+                        <td class="label phone-label">Departman Tel:</td>
+                        <td class="input-cell">@Model.DahiliNo</td>
+                    </tr>
+                    <tr>
+                        <td class="label phone-label">Cep Telefon:</td>
+                        <td class="input-cell">@Model.Gsm</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Vergi No:</td>
+                        <td class="input-cell"></td>
+                        <td class="label phone-label">Diğer:</td>
+                        <td class="input-cell"></td>
+                    </tr>
+                    <tr>
+                        <td class="label">Vergi Dairesi:</td>
+                        <td class="input-cell full-width" colspan="3"></td>
+                    </tr>
+                    <tr>
+                        <td class="label address-label">Adres:</td>
+                        <td class="input-cell" colspan="3" rowspan="2">@Model.MusteriAdres</td>
+                    </tr>
+                    <tr>
+                        <td class="label"></td>
+                    </tr>
+                </table>
+
+                <div class="section-title">Servis ve Cihaz Bilgileri:</div>
+                <table class="section-table service-device-details">
+                    <tr>
+                        <td class="label">Servis Konusu:</td>
+                        <td class="input-cell">@Model.ServisKonusu</td>
+                        <th class="device-info-header" colspan="2">Cihaz Bilgileri</th>
+                    </tr>
+                    <tr>
+                        <td class="label long-label" rowspan="2">Servis Açıklaması:</td>
+                        <td class="input-cell large-input" rowspan="2">@Model.ServisAciklamasi</td>
+                        <td class="label device-label">Ürün Adı:</td>
+                        <td class="input-cell device-field">@Model.UrunMarkasi</td>
+                    </tr>
+                    <tr>
+                        <td class="label device-label">Seri No:</td>
+                        <td class="input-cell device-field">@Model.UrunSeriNo</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Teslim Alınan Aksesuar:</td>
+                        <td class="input-cell full-width" colspan="3">@Model.TeslimAlinanAksesuar</td>
+                    </tr>
+                </table>
+
+                <table class="section-table final-sections">
+                    <tr>
+                        <td class="label long-label">Servis Aşamaları:</td>
+                        <td class="input-cell large-input full-width">
+                            @if (Model.Asamalar != null && Model.Asamalar.Any())
+                            {
+                                @foreach (var asama in Model.Asamalar)
+                                {
+                                    <div>
+                                        @(asama.AsamaDateTime?.ToString("dd.MM.yyyy HH:mm")) - @asama.PersonelAdi: @asama.AsamaAciklama<br />
+                                    </div>
+                                }
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="label long-label">Servis Raporu:</td>
+                        <td class="input-cell large-input full-width">Durum: @Model.ServisDurumAdi</td>
+                    </tr>
+                    <tr>
+                        <td class="label long-label">Kullanılan Parça ve Hizmetler:</td>
+                        <td class="input-cell large-input full-width">
+                            @if (Model.UrunTanimlari != null && Model.UrunTanimlari.Any())
+                            {
+                                @foreach (var urun in Model.UrunTanimlari)
+                                {
+                                    <div>
+                                        @urun.UrunTanimi - Seri No: @urun.UrunSeriNo<br />
+                                    </div>
+                                }
+                            }
+                        </td>
+                    </tr>
+                </table>
+
+                <textarea id="myTextArea" name="description" placeholder="İşlem yapan         Teslim eden   Servisi ileten">
+                    @if (Model.IslemYapanPersoneller != null && Model.IslemYapanPersoneller.Any())
+                    {
+                        <text>İşlem yapan: @string.Join(", ", Model.IslemYapanPersoneller.Select(p => p.PersonelAdi))         Teslim eden:    Servisi ileten:</text>
+                    }
+                    else
+                    {
+                        <text>İşlem yapan:         Teslim eden:   Servisi ileten:</text>
+                    }
+                </textarea>
+
+                <div class="footer-text">
+                    Teknolojik Bilgi Sistemleri - 02324805253 - Feyzi Paşa Bulvarı İş Merkezi No:168/c
+                </div>
+
+                <button class="print-button" onclick="printForm()" id="printBtn">
+                    <div class="button-text">
+                        <span class="print-icon">🖨️</span>
+                        <span class="spinner"></span>
+                        <span>Yazdır</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function printForm() {
+            const printBtn = document.getElementById('printBtn');
+
+            // Add loading state
+            printBtn.classList.add('printing');
+
+            // Show spinner and disable button
+            setTimeout(function () {
+                window.print();
+
+                // Remove loading state after print dialog
+                setTimeout(function () {
+                    printBtn.classList.remove('printing');
+                }, 1000);
+            }, 500);
+        }
+
+        // Keyboard shortcut: Ctrl+P
+        document.addEventListener('keydown', function (e) {
+            if (e.ctrlKey && e.key === 'p') {
+                e.preventDefault();
+                printForm();
+            }
+        });
+
+        // Prevent horizontal scroll on window resize
+        window.addEventListener('resize', function () {
+            document.body.style.overflowX = 'hidden';
+        });
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            document.body.style.overflowX = 'hidden';
+
+            // Ensure form stays centered and responsive
+            const formContainer = document.querySelector('.form-container');
+            if (formContainer) {
+                // Add touch support for mobile devices
+                formContainer.style.touchAction = 'manipulation';
+            }
+
+            // Add print event listeners for better UX
+            window.addEventListener('beforeprint', function () {
+                const printBtn = document.getElementById('printBtn');
+                if (printBtn) {
+                    printBtn.classList.add('printing');
+                }
+            });
+
+            window.addEventListener('afterprint', function () {
+                const printBtn = document.getElementById('printBtn');
+                if (printBtn) {
+                    setTimeout(function () {
+                        printBtn.classList.remove('printing');
+                    }, 500);
+                }
+            });
+        });
+    </script>
+</body>
+

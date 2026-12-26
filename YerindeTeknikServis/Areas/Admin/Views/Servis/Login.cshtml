@@ -1,0 +1,142 @@
+﻿@page
+@model YerindeTeknikServis.Areas.Identity.Pages.Account.LoginModel
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Teknolojik Bilgisayar | Giriş</title>
+    <!-- Bootstrap 4 CDN -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            background: #f4f6f9;
+        }
+
+        .login-box {
+            width: 600px;
+            margin: 60px auto;
+        }
+
+        .card {
+            border-top: 3px solid #17a2b8;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-logo img {
+            width: 80px;
+            height: 80px;
+        }
+
+        .login-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #17a2b8;
+        }
+
+        .btn-info {
+            background-color: #17a2b8;
+            border-color: #17a2b8;
+        }
+
+        .form-control:focus {
+            border-color: #17a2b8;
+            box-shadow: none;
+        }
+
+        .text-danger {
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+
+        .alert {
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-box">
+        <div class="card">
+            <div class="card-header text-center">
+                <div class="login-logo mb-2">
+                    <img src="https://img.icons8.com/fluency/96/laptop.png" alt="Teknolojik Bilgisayar Logo">
+                </div>
+                <div class="login-title">Teknolojik Bilgisayar</div>
+                <small class="text-muted">Teknik Servis Giriş Paneli</small>
+            </div>
+            <div class="card-body">
+                <!-- Genel hata mesajları -->
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    var generalErrors = ViewData.ModelState[""]?.Errors;
+                    if (generalErrors != null && generalErrors.Any())
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            @foreach (var error in generalErrors)
+                            {
+                                <div>@error.ErrorMessage</div>
+                            }
+                        </div>
+                    }
+                }
+
+                <!-- Başarı mesajı -->
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success" role="alert">
+                        @TempData["SuccessMessage"]
+                    </div>
+                }
+              
+                <form method="post" autocomplete="off">
+                    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+                    @Html.AntiForgeryToken()
+
+                    <div class="input-group mb-3">
+                        <input asp-for="Input.UserName" type="text" class="form-control" placeholder="Kullanıcı Adı" autocomplete="new-password">
+                        <div class="input-group-append">
+                            <div class="input-group-text"><span class="fas fa-user"></span></div>
+                        </div>
+                    </div>
+                    <span asp-validation-for="Input.UserName" class="text-danger"></span>
+
+                    <div class="input-group mb-3">
+                        <input asp-for="Input.Password" type="password" class="form-control" placeholder="Şifre" autocomplete="new-password">
+                        <div class="input-group-append">
+                            <div class="input-group-text"><span class="fas fa-lock"></span></div>
+                        </div>
+                    </div>
+                    <span asp-validation-for="Input.Password" class="text-danger"></span>
+
+                    <div class="row mb-3">
+                        <div class="col-8">
+                            <div class="form-check">
+                                <input asp-for="Input.RememberMe" type="checkbox" class="form-check-input">
+                                <label asp-for="Input.RememberMe" class="form-check-label">Beni Hatırla</label>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <button type="submit" class="btn btn-info btn-block">Giriş Yap</button>
+                        </div>
+                    </div>
+
+                    <input asp-for="ReturnUrl" type="hidden" />
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 4 JS dependencies -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

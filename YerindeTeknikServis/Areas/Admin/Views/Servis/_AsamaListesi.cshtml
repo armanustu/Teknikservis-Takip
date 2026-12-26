@@ -1,0 +1,46 @@
+﻿@* @model IEnumerable<YourProject.Models.Asama> *@
+@* @model List<Asama>
+ *@
+
+@* @foreach (var asama in Model)
+{
+    <div class="card mb-3 shadow-sm" style="background-color: #f4f6f9;">
+        <div class="card-body">
+            <h5 class="card-title text-primary">
+                @asama.Servis?.ApplicationUser?.Name @asama.Servis?.ApplicationUser?.Surname
+                <small class="text-muted float-right">@asama.AsamaDateTime?.ToString("dd.MM.yyyy HH:mm")</small>
+            </h5>
+            <p class="card-text" style="color: #343a40; font-size: 16px;">
+                @asama.AsamaAciklama
+            </p>
+            <p class="card-text">
+                <span class="badge badge-@(asama.Gizle ? "danger" : "success")">
+                    Servis Raporunda: @(asama.Gizle ? "Evet" : "Hayır")
+                </span>
+            </p>
+        </div>
+    </div>
+} *@
+
+@model List<Asama>
+
+@foreach (var asama in Model)
+{
+    if (!asama.Gizle)
+    {
+        <div class="card mb-2">
+            <div class="card-body">
+                <h5 class="card-title">@asama.ApplicationUser?.Name @asama.ApplicationUser?.Surname</h5>
+                <p class="card-text">@asama.AsamaAciklama</p>
+
+                <small class="text-muted">@asama.AsamaDateTime?.ToString("dd.MM.yyyy HH:mm")</small>
+                <div class="mt-2">
+                    <button class="btn btn-sm btn-primary" onclick="editAsama(@asama.AsamaID, '@asama.AsamaAciklama', @asama.Gizle.ToString().ToLower())">Düzenle</button>
+                    <button class="btn btn-sm btn-danger" onclick="deleteAsama(@asama.AsamaID)">Sil</button>
+                </div>
+            </div>
+        </div>
+    }
+}
+
+

@@ -1,0 +1,151 @@
+﻿@model List<YerindeTeknikServis.Models.Servis>
+
+<link href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" rel="stylesheet" />
+<link href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css" rel="stylesheet" />
+
+<style>
+    /* Servis Durumu renkleri */
+    .durum-Bildirilen {
+        background-color: red;
+        color: white;
+    }
+
+    .durum-Garantide {
+        background-color: green;
+        color: white;
+    }
+
+    .durum-GarantiyeGidecek {
+        background-color: orange;
+        color: black;
+    }
+
+    .durum-Tamalandı {
+        background-color: blue;
+        color: white;
+    }
+
+    .durum-Devamediyor {
+        background-color: purple;
+        color: white;
+    }
+
+    .durum-OnayBekleyen {
+        background-color: darkorange;
+        color: white;
+    }
+
+    .durum-ParcaBekleyen {
+        background-color: darkred;
+        color: white;
+    }
+
+    .durum-TeslimEdildi {
+        background-color: gray;
+        color: white;
+    }
+
+    .durum-UzaktanYardim {
+        background-color: teal;
+        color: white;
+    }
+
+    .durum-YerindeServis {
+        background-color: darkgreen;
+        color: white;
+    }
+
+    .servis-durumu {
+        padding: 4px 8px;
+        border-radius: 5px;
+        font-weight: bold;
+        font-size: 0.9em;
+        display: inline-block;
+    }
+
+    /* İkon buton stilleri */
+    .btn-info {
+        color: #fff;
+        background-color: #17a2b8;
+        border-color: #17a2b8;
+        padding: 5px 10px;
+        border-radius: 4px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+    }
+
+        .btn-info:hover {
+            background-color: #138496;
+            border-color: #117a8b;
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-info i {
+            margin-right: 5px;
+        }
+</style>
+
+<table id="tumServislerTable" class="display nowrap" style="width:100%">
+    <thead>
+        <tr>
+            <th>Servis ID</th>
+            <th>Servis Tarihi</th>
+            <th>Müşteri Adı</th>
+            <th>Departman</th>
+            <th>Ürün Markası</th>
+            <th>Servis Tipi</th>
+            <th>Servis Durumu</th>
+            <th>İşlem Yapan</th>
+            <th>Servis Konusu</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            var durumCssClass = s.ServisDurum?.ServisDurumAdi?
+            .Replace(" ", "")
+            .Replace("İ", "I") // Türkçe karakterlerden kaçın
+            .Replace("ı", "i")
+            ?? "";
+
+            <tr>
+                <td>@s.ServisID</td>
+                <td>@(s.DateTime?.ToString("dd.MM.yyyy HH:mm") ?? "-")</td>
+                <td>@s.Musteri?.MusteriAdi</td>
+                <td>@s.Departman?.DepartmanAdi ?? "-" </td>
+                <td>@s.Urun?.UrunMarkasi ?? "-" </td>
+                <td>@s.KategoriServisType?.KategoriServisTypeAdi ?? "-" </td>
+                <td>
+                    <span class="servis-durumu durum-@durumCssClass">
+                        @s.ServisDurum?.ServisDurumAdi
+                    </span>
+                </td>
+                <td>@s.ApplicationUser?.Name ?? "-" </td>
+                <td>@s.ServisKonusu ?? "-"</td>
+                <td>
+                    <a href="@Url.Action("ServisDetay", "Servis", new { area = "Admin", id = s.ServisID })" class="btn btn-info" title="Detay">
+                        <i class="fas fa-info-circle"></i> Detay
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+
+<script>
+    $(document).ready(function () {
+        $('#tumServislerTable').DataTable({
+            dom: 'Bfrtip',
+            buttons: ['copy', 'excel', 'pdf', 'print'],
+            scrollX: true,
+            language: {
+                url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/tr.json'
+            }
+        });
+    });
+</script>

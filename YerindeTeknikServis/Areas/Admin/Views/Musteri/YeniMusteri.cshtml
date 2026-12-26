@@ -1,0 +1,121 @@
+﻿@model Musteri
+@{
+    ViewData["Title"] = "Yeni Müşteri";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<div class="content-header">
+    <div class="container-fluid">
+        <!-- /.row -->
+    </div>
+    <!-- /.container-fluid -->
+</div>
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card card-dark">
+                    <div class="card-header" style="background-color:black">
+                        <h3 class="card-title"><i class="fas fa-save"></i> Yeni Müşteri Kayıt Et</h3>
+                    </div>
+                    <form asp-action="YeniMusteri" asp-controller="Musteri" enctype="multipart/form-data" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="card-body">
+                            <div class="form-group row">
+                                <label asp-for="KayitTarihi" class="col-form-label col-sm-2">Kayıt Tarihi</label>
+                                <div class="col-sm-10">
+                                    <input type="date" class="form-control" asp-for="KayitTarihi" />
+                                    <span asp-validation-for="KayitTarihi" class="text-danger"></span>
+                                </div>
+                            </div>
+                          
+
+                            <div class="form-group">
+                                <label asp-for="KayitTipiID">Kayıt Adı</label>
+                                <select class="form-control" asp-for="KayitTipiID" asp-items="ViewBag.KayitTipleri">
+                                    <option value="">-- Kayıt Seçiniz --</option>
+                                </select>
+                                <span asp-validation-for="KayitTipiID" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="MusteriAdi"></label>
+                                <input type="text" class="form-control" asp-for="MusteriAdi" />
+                                <span asp-validation-for="MusteriAdi" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="Gsm"></label>
+                                <input type="text" class="form-control" asp-for="Gsm" />
+                                <span asp-validation-for="Gsm" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="Telefon"></label>
+                                <input type="text" class="form-control" asp-for="Telefon" />
+                                <span asp-validation-for="Telefon" class="text-danger"></span>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label asp-for="MusteriIl"></label>
+                                <input type="text" class="form-control" asp-for="MusteriIl" />
+                                <span asp-validation-for="MusteriIl" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="MusteriIlce"></label>
+                                <input type="text" class="form-control" asp-for="MusteriIlce" />
+                                <span asp-validation-for="MusteriIlce" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="MusteriAdres"></label>
+                                <textarea class="form-control" asp-for="MusteriAdres" rows="3"></textarea>
+                                <span asp-validation-for="MusteriAdres" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="MusteriTcNo"></label>
+                                <input type="text" class="form-control" asp-for="MusteriTcNo" />
+                                <span asp-validation-for="MusteriTcNo" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="card-footer">
+                            <button type="submit" class="btn btn-dark btn-lg btn-block">Müşteri Kaydet</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const today = new Date().toISOString().split('T')[0];
+            const input = document.querySelector('input[name="KayitTarihi"]');
+            if (input && !input.value) {
+                input.value = today;
+            }
+
+        @if (TempData["Success"] != null)
+        {
+            <text>
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Başarılı',
+                        text: '@Html.Raw(TempData["Success"])'
+                    }).then(() => {
+                        document.querySelector('form').reset();
+                        input.value = today; // Kayıt tarihi tekrar bugünün tarihi olarak ayarlanır
+                    });
+            </text>
+        }
+                });
+    </script>
+}

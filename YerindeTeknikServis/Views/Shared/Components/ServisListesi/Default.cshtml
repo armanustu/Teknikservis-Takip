@@ -1,0 +1,131 @@
+﻿@model List<ServisListeViewModel>
+<link href="~/css/servisdetay_tumliste.css" rel="stylesheet" />
+<table id="TumServislerListesi" class="table table-bordered">
+    <thead>
+     <tr>
+            <th>No</th>
+            <th>Servis Konusu</th>
+            <th>Tarih/Saat</th>
+            <th>Müşteri Adı</th>
+            <th>Departman</th>
+            <th>Servis Tipi</th>
+            <th>Servis Durumu</th>
+            <th>İşlemler</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {     
+                <tr>
+                <td><span class="badge badge-servis-no">@item.ServisID</span></td>
+                <td>@item.ServisKonusu</td>
+                <td><span class="badge badge-tarih">@item.DateTime?.ToString("dd.MM.yyyy HH:mm")</span></td>
+                <td>@item.MusteriAdi</td>
+                <td>@item.DepartmanAdi</td>
+                <td>@item.KategoriServisTypeAdi</td>
+                <td>
+                        @if (!string.IsNullOrEmpty(item.ServisDurumAdi))
+
+                        {
+                            var durumClass = "durum-" + item.ServisDurumAdi.Replace(" ", "");
+                        <span class="servis-durumu @durumClass">@item.ServisDurumAdi</span>
+                        }
+
+                        else
+                        {
+                        <span class="servis-durumu durum-default">Belirtilmemiş</span>
+                        }
+                <td>
+                    <a href="/Admin/Servis/ServisDetay/@item.ServisID" class="btn btn-sm btn-detay">
+                        <i class="fas fa-edit"> </i> Detay
+                    </a>
+                </td>             
+              </tr>
+        }
+    </tbody>
+</table>
+<script>
+    $(document).ready(function () {
+        var reportModel = {
+            copyText: '📋 Kopyala',
+            copyTitle: 'Tüm Servisler',
+            excelText: '📊 Excel Aktar',
+            excelTitle: 'Tüm Servisler',
+            pdfText: '📄 PDF Aktar',
+            pdfTitle: 'Tüm Servisler',
+            printText: '🖨️ Yazdır',
+            printTitle: 'Tüm Servisler'
+        };
+
+        var table = $('#TumServislerListesi').DataTable({
+            dom: 'Blfrtip', // 'l' eklendi - length (dropdown) için
+            responsive: false,
+            scrollX: false,
+            autoWidth: false,
+            language: {
+                url: 'https://cdn.datatables.net/plug-ins/1.13.1/i18n/tr.json'
+            },
+            buttons: [
+                {
+                    extend: 'copy',
+                    text: reportModel.copyText,
+                    title: reportModel.copyTitle
+                },
+                {
+                    extend: 'excel',
+                    text: reportModel.excelText,
+                    title: reportModel.excelTitle
+                },
+                {
+                    extend: 'pdfHtml5',
+                    text: reportModel.pdfText,
+                    title: reportModel.pdfTitle,
+                    exportOptions: { columns: ':visible' },
+                    customize: function (doc) {
+                        var tableIndex = doc.content.findIndex(function (item) {
+                            return item.table !== undefined;
+                        });
+                        var colCount = doc.content[tableIndex].table.body[0].length;
+                        doc.content[tableIndex].table.widths = Array(colCount).fill('*');
+                    }
+                },
+                {
+                    extend: 'print',
+                    text: reportModel.printText,
+                    title: reportModel.printTitle
+                }
+            ],
+            columnDefs: [
+                {
+                    targets: '_all',
+                    className: 'text-center'
+                }
+            ],
+            drawCallback: function () {
+                $(this.api().table().container()).css('width', '100%');
+                $(this.api().table().node()).css('width', '100%');
+            }
+        });
+
+        // Window resize eventi - tabloyu yeniden boyutlandır
+        $(window).resize(function () {
+            table.columns.adjust();
+            $('#TumServislerListesi').css('width', '100%');
+            $('#TumServislerListesi_wrapper').css('width', '100%');
+        });
+
+        // Sayfa yüklendikten sonra tablo boyutunu ayarla
+        setTimeout(function () {
+            table.columns.adjust();
+            $('#TumServislerListesi').css('width', '100%');
+            $('#TumServislerListesi_wrapper').css('width', '100%');
+        }, 100);
+    });
+</script>
+
+
+
+
+
+

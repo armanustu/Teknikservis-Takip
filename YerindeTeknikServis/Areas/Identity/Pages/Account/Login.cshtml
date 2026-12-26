@@ -1,0 +1,919 @@
+﻿@page
+@model YerindeTeknikServis.Areas.Identity.Pages.Account.LoginModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Giriş Yap";
+}
+
+@* <!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Teknolojik Bilgisayar</title>
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .login-container {
+            max-width: 450px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+            .login-logo img {
+                width: 80px;
+                height: 80px;
+                margin-bottom: 15px;
+            }
+
+        .login-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .login-subtitle {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+            .form-label i {
+                margin-right: 8px;
+                color: #3498db;
+            }
+
+        .form-control {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 12px 15px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+            .form-control:focus {
+                border-color: #3498db;
+                box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+            }
+
+        .btn-login {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            color: white;
+            font-weight: 600;
+            width: 100%;
+        }
+
+            .btn-login:hover {
+                background: linear-gradient(135deg, #2980b9, #3498db);
+            }
+
+        .login-footer {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+            .login-footer a {
+                color: #3498db;
+                text-decoration: none;
+            }
+
+                .login-footer a:hover {
+                    color: #2980b9;
+                }
+
+        .loading-spinner {
+            display: none;
+            position: absolute;
+            right: 15px;
+            top: 12px;
+        }
+
+        .btn-login.loading {
+            position: relative;
+            color: transparent;
+        }
+
+        /* Checkbox stil düzeltmeleri */
+        .form-check {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .form-check-input {
+            margin-right: 0.5rem;
+            transform: scale(1.2);
+        }
+
+        .form-check-label {
+            color: #2c3e50;
+            font-weight: 500;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        @@keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .login-container {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+
+            .login-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-logo">
+            <img src="https://img.icons8.com/fluency/96/laptop.png" alt="Logo" />
+            <div class="login-title">Teknolojik Bilgisayar</div>
+            <div class="login-subtitle">Teknik Servis Giriş Paneli</div>
+        </div>
+
+        <form method="post" id="loginForm" autocomplete="off">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert" style="display: none;"></div>
+
+            <div class="form-group">
+                <label asp-for="Input.UserName" class="form-label"><i class="fas fa-user"></i> Kullanıcı Adı</label>
+                <input asp-for="Input.UserName" class="form-control" placeholder="Kullanıcı adınızı girin"
+                       autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly');" />
+                <span asp-validation-for="Input.UserName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Input.Password" class="form-label"><i class="fas fa-lock"></i> Şifre</label>
+                <input asp-for="Input.Password" class="form-control" placeholder="Şifrenizi girin"
+                       type="password" autocomplete="new-password"
+                       readonly onfocus="this.removeAttribute('readonly');" />
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+
+            <!-- Checkbox düzeltildi -->
+            <div class="form-check mb-3">
+                <input asp-for="Input.RememberMe" class="form-check-input" type="checkbox" />
+                <label asp-for="Input.RememberMe" class="form-check-label">
+                    <i class="fas fa-user-check"></i> Beni Hatırla
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-login" id="loginBtn">
+                <i class="fas fa-sign-in-alt"></i> Giriş Yap
+                <span class="loading-spinner">
+                    <span class="spinner-border spinner-border-sm text-light"></span>
+                </span>
+            </button>
+
+            <div class="login-footer mt-3">
+                <p><a asp-page="./ForgotPassword"><i class="fas fa-key"></i> Şifremi unuttum?</a></p>
+                <small>Yeni üye kaydı için admin ile iletişime geçiniz.</small>
+            </div>
+        </form>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            toastr.options = {
+                "closeButton": true,
+                "progressBar": true,
+                "positionClass": "toast-top-right",
+                "timeOut": "4000"
+            };
+
+            // Boş alan kontrolü
+            $('#loginForm').submit(function (e) {
+                var username = $('#Input_UserName').val().trim();
+                var password = $('#Input_Password').val().trim();
+
+                if (!username || !password) {
+                    e.preventDefault();
+                    toastr.error('Kullanıcı adı ve şifre boş bırakılamaz.');
+                    return false;
+                }
+
+                const loginBtn = $('#loginBtn');
+                loginBtn.addClass('loading');
+                loginBtn.find('.loading-spinner').show();
+                loginBtn.prop('disabled', true);
+
+                // RememberMe değerini korumak için sadece username ve password'u temizle
+                setTimeout(function () {
+                    // Checkbox değerini koruyalım
+                    var rememberMeChecked = $('#Input_RememberMe').is(':checked');
+                    $('#Input_UserName').val('');
+                    $('#Input_Password').val('');
+                    // Checkbox değerini geri yükle
+                    $('#Input_RememberMe').prop('checked', rememberMeChecked);
+                }, 100);
+
+                return true;
+            });
+
+            // Sayfa yüklendiğinde form alanlarını temizle (checkbox hariç)
+            $('#Input_UserName').val('');
+            $('#Input_Password').val('');
+
+            // Checkbox event handler'ı ekle (debug için)
+            $('#Input_RememberMe').change(function () {
+                console.log('RememberMe checkbox changed:', $(this).is(':checked'));
+            });
+        });
+    </script>
+</body>
+</html> *@
+
+
+
+@* <!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Teknolojik Bilgisayar</title>
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .login-container {
+            max-width: 450px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-logo img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 15px;
+        }
+
+        .login-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .login-subtitle {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-label i {
+            margin-right: 8px;
+            color: #3498db;
+        }
+
+        .form-control {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 12px 15px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+        }
+
+        .form-control.is-invalid {
+            border-color: #dc3545;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            color: white;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        .btn-login:hover {
+            background: linear-gradient(135deg, #2980b9, #3498db);
+        }
+
+        .login-footer {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .login-footer a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .login-footer a:hover {
+            color: #2980b9;
+        }
+
+        .loading-spinner {
+            display: none;
+            position: absolute;
+            right: 15px;
+            top: 12px;
+        }
+
+        .btn-login.loading {
+            position: relative;
+            color: transparent;
+        }
+
+        /* Checkbox stil düzeltmeleri */
+        .form-check {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .form-check-input {
+            margin-right: 0.5rem;
+            transform: scale(1.2);
+        }
+
+        .form-check-label {
+            color: #2c3e50;
+            font-weight: 500;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* Validation mesajları için stil */
+        .text-danger {
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: block;
+        }
+
+        .alert {
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Success mesajı için özel stil */
+        .alert-success {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+
+        @@keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .login-container {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+
+            .login-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-logo">
+            <img src="https://img.icons8.com/fluency/96/laptop.png" alt="Logo" />
+            <div class="login-title">Teknolojik Bilgisayar</div>
+            <div class="login-subtitle">Teknik Servis Giriş Paneli</div>
+        </div>
+
+        <!-- Success mesajı için TempData kontrolü -->
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        }
+
+        <form method="post" id="loginForm" autocomplete="off">
+            <!-- Validation summary - artık gizli değil -->
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="form-group">
+                <label asp-for="Input.UserName" class="form-label"><i class="fas fa-user"></i> Kullanıcı Adı</label>
+                <input asp-for="Input.UserName" class="form-control" placeholder="Kullanıcı adınızı girin"
+                       autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly');" />
+                <span asp-validation-for="Input.UserName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Input.Password" class="form-label"><i class="fas fa-lock"></i> Şifre</label>
+                <input asp-for="Input.Password" class="form-control" placeholder="Şifrenizi girin"
+                       type="password" autocomplete="new-password"
+                       readonly onfocus="this.removeAttribute('readonly');" />
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+
+            <!-- Checkbox düzeltildi -->
+            <div class="form-check mb-3">
+                <input asp-for="Input.RememberMe" class="form-check-input" type="checkbox" />
+                <label asp-for="Input.RememberMe" class="form-check-label">
+                    <i class="fas fa-user-check"></i> Beni Hatırla
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-login" id="loginBtn">
+                <i class="fas fa-sign-in-alt"></i> Giriş Yap
+                <span class="loading-spinner">
+                    <span class="spinner-border spinner-border-sm text-light"></span>
+                </span>
+            </button>
+
+            <div class="login-footer mt-3">
+                <p><a asp-page="./ForgotPassword"><i class="fas fa-key"></i> Şifremi unuttum?</a></p>
+                <small>Yeni üye kaydı için admin ile iletişime geçiniz.</small>
+            </div>
+        </form>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Toastr ayarları
+            toastr.options = {
+                "closeButton": true,
+                "progressBar": true,
+                "positionClass": "toast-top-right",
+                "timeOut": "4000"
+            };
+
+            // Success mesajı varsa toastr ile göster
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <text>toastr.success('@TempData["SuccessMessage"]');</text>
+            }
+
+            // Form submit olayı
+            $('#loginForm').submit(function (e) {
+                var username = $('#Input_UserName').val().trim();
+                var password = $('#Input_Password').val().trim();
+
+                if (!username || !password) {
+                    e.preventDefault();
+                    toastr.error('Kullanıcı adı ve şifre boş bırakılamaz.');
+                    return false;
+                }
+
+                const loginBtn = $('#loginBtn');
+                loginBtn.addClass('loading');
+                loginBtn.find('.loading-spinner').show();
+                loginBtn.prop('disabled', true);
+
+                // Loading durumunu kaldırmak için timeout (hata durumunda)
+                setTimeout(function() {
+                    if (loginBtn.hasClass('loading')) {
+                        loginBtn.removeClass('loading');
+                        loginBtn.find('.loading-spinner').hide();
+                        loginBtn.prop('disabled', false);
+                    }
+                }, 5000);
+
+                return true;
+            });
+
+            // Sayfa yüklendiğinde form alanlarını temizle (checkbox hariç)
+            var rememberMeChecked = $('#Input_RememberMe').is(':checked');
+            $('#Input_UserName').val('');
+            $('#Input_Password').val('');
+            $('#Input_RememberMe').prop('checked', rememberMeChecked);
+
+            // Checkbox event handler'ı
+            $('#Input_RememberMe').change(function () {
+                console.log('RememberMe checkbox changed:', $(this).is(':checked'));
+            });
+
+            // Validation hatalarını client-side göstermek için
+            $('form').on('submit', function() {
+                setTimeout(function() {
+                    $('.text-danger').each(function() {
+                        if ($(this).text().trim() !== '') {
+                            $(this).prev('.form-control').addClass('is-invalid');
+                        }
+                    });
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html> *@
+
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Teknolojik Bilgisayar</title>
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .login-container {
+            max-width: 450px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-logo img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 15px;
+        }
+
+        .login-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .login-subtitle {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-label i {
+            margin-right: 8px;
+            color: #3498db;
+        }
+
+        .form-control {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 12px 15px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+        }
+
+        .form-control.is-invalid {
+            border-color: #dc3545;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            color: white;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        .btn-login:hover {
+            background: linear-gradient(135deg, #2980b9, #3498db);
+        }
+
+        .login-footer {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .login-footer a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .login-footer a:hover {
+            color: #2980b9;
+        }
+
+        .loading-spinner {
+            display: none;
+            position: absolute;
+            right: 15px;
+            top: 12px;
+        }
+
+        .btn-login.loading {
+            position: relative;
+            color: transparent;
+        }
+
+        /* Checkbox stil düzeltmeleri */
+        .form-check {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .form-check-input {
+            margin-right: 0.5rem;
+            transform: scale(1.2);
+        }
+
+        .form-check-label {
+            color: #2c3e50;
+            font-weight: 500;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* Validation mesajları için stil */
+        .text-danger {
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: block;
+        }
+
+        .alert {
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Success mesajı için özel stil */
+        .alert-success {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+
+        @@keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .login-container {
+                padding: 30px 20px;
+                margin: 20px;
+            }
+
+            .login-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-logo">
+            <img src="https://img.icons8.com/fluency/96/laptop.png" alt="Logo" />
+            <div class="login-title">Teknolojik Bilgisayar</div>
+            <div class="login-subtitle">Teknik Servis Giriş Paneli</div>
+        </div>
+
+        <form method="post" id="loginForm" autocomplete="off">
+            <!-- Validation summary -->
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="form-group">
+                <label asp-for="Input.UserName" class="form-label"><i class="fas fa-user"></i> Kullanıcı Adı</label>
+                <input asp-for="Input.UserName" class="form-control" placeholder="Kullanıcı adınızı girin"
+                       autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly');" />
+                <span asp-validation-for="Input.UserName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Input.Password" class="form-label"><i class="fas fa-lock"></i> Şifre</label>
+                <input asp-for="Input.Password" class="form-control" placeholder="Şifrenizi girin"
+                       type="password" autocomplete="new-password"
+                       readonly onfocus="this.removeAttribute('readonly');" />
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+
+            <!-- Checkbox -->
+            <div class="form-check mb-3">
+                <input asp-for="Input.RememberMe" class="form-check-input" type="checkbox" />
+                <label asp-for="Input.RememberMe" class="form-check-label">
+                    <i class="fas fa-user-check"></i> Beni Hatırla
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-login" id="loginBtn">
+                <i class="fas fa-sign-in-alt"></i> Giriş Yap
+                <span class="loading-spinner">
+                    <span class="spinner-border spinner-border-sm text-light"></span>
+                </span>
+            </button>
+
+            <div class="login-footer mt-3">
+                <p><a asp-page="./ForgotPassword"><i class="fas fa-key"></i> Şifremi unuttum?</a></p>
+                <small>Yeni üye kaydı için admin ile iletişime geçiniz.</small>
+            </div>
+        </form>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Toastr ayarları
+            toastr.options = {
+                "closeButton": true,
+                "progressBar": true,
+                "positionClass": "toast-top-right",
+                "timeOut": "3000",
+                "extendedTimeOut": "1000"
+            };
+
+            // Success mesajı kontrolü ve yönlendirme
+            @if (ViewData["SuccessMessage"] != null)
+            {
+                <text>
+                toastr.success('@ViewData["SuccessMessage"]');
+                
+                @if (ViewData["RedirectUrl"] != null)
+                {
+                    <text>
+                    setTimeout(function() {
+                        window.location.href = '@ViewData["RedirectUrl"]';
+                    }, 2500); // 2.5 saniye bekle
+                    </text>
+                }
+                </text>
+            }
+
+            // Error mesajı kontrolü
+            @if (ViewData["ErrorMessage"] != null)
+            {
+                <text>toastr.error('@ViewData["ErrorMessage"]');</text>
+            }
+
+            // Form submit olayı
+            $('#loginForm').submit(function (e) {
+                var username = $('#Input_UserName').val().trim();
+                var password = $('#Input_Password').val().trim();
+
+                if (!username || !password) {
+                    e.preventDefault();
+                    toastr.error('Kullanıcı adı ve şifre boş bırakılamaz.');
+                    return false;
+                }
+
+                const loginBtn = $('#loginBtn');
+                loginBtn.addClass('loading');
+                loginBtn.find('.loading-spinner').show();
+                loginBtn.prop('disabled', true);
+
+                // Loading durumunu kaldırmak için timeout (hata durumunda)
+                setTimeout(function() {
+                    if (loginBtn.hasClass('loading')) {
+                        loginBtn.removeClass('loading');
+                        loginBtn.find('.loading-spinner').hide();
+                        loginBtn.prop('disabled', false);
+                    }
+                }, 8000);
+
+                return true;
+            });
+
+            // Sayfa yüklendiğinde form alanlarını temizle (checkbox hariç)
+            var rememberMeChecked = $('#Input_RememberMe').is(':checked');
+            if (!@Json.Serialize(ViewData["KeepForm"] ?? false)) {
+                $('#Input_UserName').val('');
+                $('#Input_Password').val('');
+            }
+            $('#Input_RememberMe').prop('checked', rememberMeChecked);
+
+            // Checkbox event handler'ı
+            $('#Input_RememberMe').change(function () {
+                console.log('RememberMe checkbox changed:', $(this).is(':checked'));
+            });
+
+            // Validation hatalarını client-side göstermek için
+            $('form').on('submit', function() {
+                setTimeout(function() {
+                    $('.text-danger').each(function() {
+                        if ($(this).text().trim() !== '') {
+                            $(this).prev('.form-control').addClass('is-invalid');
+                        }
+                    });
+                }, 100);
+            });
+
+            // Enter tuşu ile form gönderme
+            $('#Input_UserName, #Input_Password').keypress(function(e) {
+                if (e.which === 13) { // Enter tuşu
+                    $('#loginForm').submit();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

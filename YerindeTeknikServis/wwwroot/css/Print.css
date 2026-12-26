@@ -1,0 +1,359 @@
+﻿body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    padding: 30px 0;
+}
+
+.form-container {
+    width: 800px;
+    background-color: #fff;
+    border: 1px solid #c0c0c0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.main-title {
+    text-align: center;
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: normal;
+}
+
+/* --- Yeni/Güncellenen Kısım: form-header ve logo-area --- */
+.form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; /* Üstten hizala */
+    border-bottom: 1px solid #000;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    position: relative; /* İçindeki logo ve tablonun konumlanması için */
+}
+
+.form-sub-title {
+    font-size: 18px;
+    color: #000;
+    margin: 0;
+    width: calc(100% - 220px); /* Logo alanının genişliğini çıkar */
+}
+
+.logo-area-wrapper {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%; /* Kapsayıcı div'in yüksekliğini kapla */
+    display: flex;
+    align-items: flex-start; /* İçindeki logo alanını üstten hizala */
+}
+
+.logo-area {
+    width: 224px; /* LOGO AREA genişliği */
+    height: 124px; /* LOGO AREA yüksekliği */
+    border: 1px solid #a0a0a0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    color: #555;
+    background-color: #f8f8f8;
+    margin-right: 0px;
+    /* margin-bottom:40px; */
+    /* Alttaki tablodan boşluk bırak */
+}
+/* --- Yeni/Güncellenen Kısım Sonu --- */
+
+.section-title {
+    background-color: #e0e0e0;
+    padding: 8px 15px;
+    font-weight: bold;
+    color: #333;
+    margin-top: 25px;
+    margin-bottom: 5px;
+    border: 1px solid #c0c0c0;
+    border-bottom: none;
+}
+
+/* Bilgi Tablosu Stil Güncellemesi */
+.info-table {
+    width: calc(100% - 220px); /* Logodan kalan alanı kapla */
+    border-collapse: collapse;
+    margin-bottom: 15px; /* Alt boşluk */
+}
+
+    .info-table th,
+    .info-table td {
+        border: 1px solid #c0c0c0;
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+        height: 30px; /* Daha az yükseklik */
+        box-sizing: border-box;
+    }
+
+    .info-table th {
+        background-color: #f2f2f2;
+        font-weight: normal;
+        color: #333;
+        width: 100px; /* Etiketler için daha dar */
+        white-space: nowrap;
+    }
+
+    .info-table td:not(:first-child) { /* İlk td (input hücresi) dışındaki td'ler */
+        background-color: #fff;
+        min-width: 150px; /* Daha geniş */
+    }
+
+/* Diğer tablo stilleri (eski CSS'den devam) */
+.section-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+}
+
+    .section-table td,
+    .section-table th {
+        border: 1px solid #c0c0c0;
+        padding: 8px 12px;
+        text-align: left;
+        vertical-align: top;
+        height: 25px;
+        box-sizing: border-box;
+    }
+
+    .section-table .label {
+        background-color: #f2f2f2;
+        font-weight: normal;
+        color: #333;
+        width: 120px;
+        white-space: nowrap;
+    }
+
+    .section-table .input-cell {
+        background-color: #fff;
+        min-width: 150px;
+    }
+
+.customer-details .label {
+    width: 120px;
+}
+
+.customer-details .phone-label {
+    width: 150px;
+}
+
+.customer-details .input-cell {
+    min-width: 180px;
+}
+
+.highlighted-field {
+    background-color: #d0ffc0;
+    border: 1px solid #60b060;
+}
+
+.customer-details .address-label {
+    height: 50px;
+    vertical-align: middle;
+}
+
+.customer-details .input-cell[colspan="3"][rowspan="2"] {
+    height: 50px;
+}
+
+.service-device-details .long-label {
+    width: 150px;
+}
+
+.service-device-details .input-cell {
+    min-width: 180px;
+}
+
+.service-device-details .device-info-header {
+    background-color: #e6f2ff;
+    color: #000;
+    font-weight: bold;
+    text-align: center;
+    width: 280px;
+}
+
+.service-device-details .device-label {
+    width: 100px;
+}
+
+.service-device-details .large-input {
+    height: 70px;
+    vertical-align: top;
+}
+
+.final-sections .long-label {
+    width: 150px;
+}
+
+.final-sections .large-input.full-width {
+    height: 70px;
+    width: auto;
+}
+
+.text-area-footer {
+    border: 1px solid #c0c0c0;
+    padding: 15px 10px;
+    text-align: center;
+    font-weight: bold;
+    color: #777;
+    background-color: #f8f8f8;
+    margin-top: 20px;
+    height: 50%;
+}
+
+/* Yazdırma butonu stilleri */
+.print-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    z-index: 1000;
+}
+
+    .print-button:hover {
+        background-color: #0056b3;
+    }
+
+/* Yazdırma sırasında butonu gizle */
+@media print {
+    .print-button {
+        display: none !important;
+    }
+
+    *, *:before, *:after {
+        -webkit-print-color-adjust: exact !important;
+        color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    @page {
+        margin: 1cm;
+        size: A4;
+    }
+
+    html {
+        background: white !important;
+    }
+
+    body {
+        background: white !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+        justify-content: initial !important;
+        font-family: Arial, sans-serif !important;
+    }
+
+    .form-container {
+        box-shadow: none !important;
+        border: 1px solid #c0c0c0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        padding: 20px !important;
+        margin: 0 !important;
+        background: white !important;
+        display: block !important;
+        page-break-inside: avoid;
+    }
+
+    .main-title {
+        background: blue !important;
+        color: white !important;
+        padding: 10px !important;
+        border-radius: 5px !important;
+        text-align: center !important;
+        font-size: 20px !important;
+        margin-bottom: 20px !important;
+        -webkit-print-color-adjust: exact !important;
+    }
+
+    .section-title {
+        background: #e0e0e0 !important;
+        padding: 8px 15px !important;
+        font-weight: bold !important;
+        color: #333 !important;
+        border: 1px solid #c0c0c0 !important;
+        border-bottom: none !important;
+        -webkit-print-color-adjust: exact !important;
+    }
+
+    .highlighted-field {
+        background: #d0ffc0 !important;
+        border: 1px solid #60b060 !important;
+        -webkit-print-color-adjust: exact !important;
+    }
+
+    .info-table th {
+        background: #f2f2f2 !important;
+        -webkit-print-color-adjust: exact !important;
+    }
+
+    .section-table .label {
+        background: #f2f2f2 !important;
+        -webkit-print-color-adjust: exact !important;
+    }
+
+    .device-info-header {
+        background: #e6f2ff !important;
+        color: #000 !important;
+        font-weight: bold !important;
+        -webkit-print-color-adjust: exact !important;
+    }
+
+    .logo-area {
+        background: #f8f8f8 !important;
+        border: 1px solid #a0a0a0 !important;
+        -webkit-print-color-adjust: exact !important;
+    }
+
+    .text-area-footer {
+        background: #f8f8f8 !important;
+        border: 1px solid #c0c0c0 !important;
+        -webkit-print-color-adjust: exact !important;
+    }
+
+    /* Tablo ve hücre stilleri */
+    table {
+        border-collapse: collapse !important;
+        width: 100% !important;
+    }
+
+    table, th, td {
+        border: 1px solid #c0c0c0 !important;
+    }
+
+    th, td {
+        padding: 8px 12px !important;
+        text-align: left !important;
+        vertical-align: top !important;
+    }
+
+    /* Textarea stili */
+    textarea {
+        border: 1px solid #c0c0c0 !important;
+        background: white !important;
+        font-family: Arial, sans-serif !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Form başlığı */
+    h4 {
+        text-align: center !important;
+        color: black !important;
+    }
+}
